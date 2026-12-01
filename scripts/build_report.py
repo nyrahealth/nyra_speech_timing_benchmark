@@ -29,6 +29,7 @@ NAMES = {
     "mfa-english_us_arpa-beam400-4000": "mfa_arpa_widebeam",
     "mfa-english_us_arpa": "mfa_arpa",
     "mwa-buckeye": "mwa_buckeye", "mwa-timit": "mwa_timit",
+    "nyra_fa-nyra_forced_aligner_en": "nyra_fa_wavlm",  # first English model, superseded by 0.3.0
     "nyra_fa-": "nyra_fa", "nyra_fa_pro-": "nyra_fa_pro", "qwen_fa-": "qwen_fa",
     "mfa-": "mfa", "ctc_segmentation-": "ctc_segmentation", "nemo_fa-": "nemo_fa",
     "crisperwhisper-transformers-large-v2_verbatimize_longform_with_timing_release":
@@ -71,7 +72,7 @@ LABELS = {
 # Rows left out of the README headline (kept in docs/RESULTS.md).
 NOT_IN_HEADLINE = {"assemblyai_u2_disfl"}
 # Rows left out of every report.
-EXCLUDED = {"nyra_fa_pro"}
+EXCLUDED = {"nyra_fa_pro", "nyra_fa_wavlm"}
 
 
 def display(model: str) -> str:
@@ -188,6 +189,7 @@ def noise_rows() -> Dict[str, Dict]:
             continue
         data.setdefault(display(r["model"]), {})[snr] = {
             "f1": o["f1_standard"]["50ms"]["f1"],
+            "f1_100": o["f1_standard"]["100ms"]["f1"],
             "acc": o["f1_matched"]["50ms"]["f1"],
             "recall": o["word_recall"],
         }
@@ -206,7 +208,7 @@ def noise_table(data: Dict[str, Dict], key: str) -> str:
 # Label offsets (points) that keep neighbouring annotations apart.
 SPEED_LABEL_OFFSET = {
     "nyra_fa": (-8, 0, "right"), "qwen_fa": (7, 0, "left"),
-    "ctc_segmentation": (0, -11, "center"), "nemo_fa": (7, 0, "left"),
+    "ctc_segmentation": (7, 0, "left"), "nemo_fa": (7, 0, "left"),
     "elevenlabs_fa": (7, -6, "left"), "mfa": (7, 0, "left"), "mfa_widebeam": (-4, -10, "left"),
     "mfa_arpa": (-4, -10, "left"), "mfa_arpa_widebeam": (7, 0, "left"),
     "fish_transcribe_1_pro": (-6, 6, "right"), "crisperwhisper_2.0_large": (7, 0, "left"),
@@ -307,6 +309,7 @@ def main() -> None:
                   "### F1 (recognition and timing combined)\n", f1_table(rows), ""]
     parts += ["## Noise robustness (TIMIT + Gaussian noise)\n",
               "### F1@50ms\n", noise_table(noise, "f1"), "",
+              "### F1@100ms\n", noise_table(noise, "f1_100"), "",
               "### Acc@50ms (matched words only)\n", noise_table(noise, "acc"), "",
               "### Word recall\n", noise_table(noise, "recall"), ""]
     with open(os.path.join(ROOT, "docs", "RESULTS.md"), "w") as f:
@@ -316,7 +319,10 @@ def main() -> None:
         for ds, title in DATASETS[:2]:
             print(f"### {title}\n")
             print(acc_table(clean_rows(ds), True))
+        print("**F1@50ms**\n")
         print(noise_table(noise, "f1"))
+        print("\n**F1@100ms**\n")
+        print(noise_table(noise, "f1_100"))
 
 
 if __name__ == "__main__":
