@@ -48,6 +48,11 @@ DATASETS: Dict[str, DatasetSpec] = {
         labels_file="eval_chunks.json",
         data_format="buckeye_chunks",
     ),
+    # Non-English sets live under their own language folder: pass
+    # --data-root .../french_speech or .../dutch_speech.
+    # Built with scripts/prepare_rhapsodie.py and scripts/prepare_ifa.py.
+    "rhapsodie_fr": DatasetSpec(name="rhapsodie_fr", rel_path="rhapsodie_fr"),
+    "ifa_nl": DatasetSpec(name="ifa_nl", rel_path="ifa_nl"),
 }
 
 
