@@ -87,7 +87,7 @@ The best systems sit in the upper right.
 | `nyra_fa` (nyra labs) | forced aligner | local | 99.9 | 73.7 | 74.3 | 34.4 | 70.4 | 87.3 | 93.2 | 600× |
 | `mfa` (MFA 3.3.9, `english_us_arpa` 3.0.0, wide beam) | forced aligner | local | 100.0 | 121.5 | 67.1 | 28.8 | 58.3 | 76.3 | 85.7 | 0.4× |
 | `mfa` (MFA 3.3.9, `english_us_arpa` 3.0.0, default beam) | forced aligner | local | 91.2 | 189.0 | 66.3 | 28.5 | 57.6 | 75.4 | 84.3 | 0.3× |
-| `olign_v1.2.2` (Olewave) | forced aligner | hosted API | 99.4 | 252.1 | 62.7 | 25.0 | 52.4 | 70.2 | 80.3 | 5.0× |
+| `olign_v1.2.2` (Olewave) | forced aligner | hosted API | 96.1 | 156.5 | 64.9 | 25.8 | 54.2 | 72.6 | 83.0 | 5.0× |
 | `mfa` (MFA 3.3.9, `english_mfa` 3.1.0, wide beam) | forced aligner | local | 100.0 | 160.3 | 61.6 | 22.3 | 49.3 | 68.2 | 80.9 | 0.8× |
 | `mfa` (MFA 3.3.9, `english_mfa` 3.1.0, default beam) | forced aligner | local | 93.1 | 227.6 | 61.2 | 21.7 | 49.2 | 67.8 | 80.1 | 0.9× |
 | `fish_transcribe_1_pro` (Fish Audio) | ASR system | hosted API | 90.3 | 91.8 | 63.3 | 16.6 | 49.2 | 75.8 | 87.9 | 21× |
@@ -222,24 +222,15 @@ Hosted APIs change over time; all hosted results are from October–November
 2026 (earlier June 2026 runs are in `predictions/archive_2026-06/`). Olign
 jobs failed on one Buckeye and one FluencyBank clip, and `nemotron_transcribe`'s
 timestamp alignment on one FluencyBank clip, also on retry; their words count as missed.
-The Olign results were produced by Olign v1.0.11 (the stored raw responses carry
-`X-Olign-Version`). Olign v1.1.0 (2026-11-07) gives words outside its dictionary
-their pronunciation from a pronunciation model, and v1.1.1 (2026-11-09) and
-v1.1.2 (2026-11-10) change how recordings longer than 15 s, and recordings of
-any length sent without a transcript, are handled at their start and end. A
-recording of 15 s or less sent with a transcript is aligned in one pass and is
-unchanged by those two releases. v1.1.3 (2026-11-11) changes where a word next
-to a pause ends or begins, so the word before a pause no longer runs into the
-pause and pauses come back closer to their full length. v1.2.2 (2026-11-25)
-aligns a recording longer than 15 s sent with a plain-text transcript in a new
-way: it first finds every transcript word across the whole recording, then
-aligns the recording in pieces of about 8 to 15 s. It also reads stretches of
-exact digital silence (all-zero samples for 50 ms or more) with a faint noise
-floor, in recordings of any length; no Buckeye chunk or TIMIT utterance here
-holds one. v1.1.4, v1.1.5 and v1.2.1 leave word times unchanged. Since v1.2.1 a
-job returns phone times only when it asks for them (`timestamps=phone`); this
-adapter reads word times only. Results from the current service may therefore
-differ from the rows above.
+The Olign results were produced by Olign v1.2.2 (the stored raw responses carry
+`X-Olign-Version`); rows published before December 2026 came from v1.0.11.
+Since v1.1.0 words outside Olign's dictionary get their pronunciation from a
+pronunciation model, v1.1.3 changed where a word next to a pause ends or
+begins, and v1.2.2 aligns recordings longer than 15 s in pieces of about 8 to
+15 s after locating every transcript word across the whole recording. A
+transcript word Olign judges was not said comes back with `"spoken": false`
+and zero duration; it is not a timing prediction, so it is dropped and counts
+as a missed word (183 words on FluencyBank, none on Buckeye or TIMIT).
 
 ## 🧪 Systems evaluated
 
