@@ -55,7 +55,7 @@ The best systems sit in the upper right.
 | System | Type | Deployment | Word recall | MAE (ms) | mIoU | Acc@25ms | Acc@50ms | Acc@100ms | Acc@200ms | Speed (× real time) |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | `nyra_fa` (nyra labs) | forced aligner | local | 100.0 | 18.4 | 83.4 | 65.7 | 90.7 | 97.9 | 99.4 | 600× |
-| `olign_v1` (Olewave) | forced aligner | hosted API | 99.9 | 22.2 | 85.7 | 69.9 | 87.9 | 95.4 | 98.0 | 5.0× |
+| `olign_v1.2.2` (Olewave) | forced aligner | hosted API | 99.9 | 22.2 | 85.7 | 69.9 | 87.9 | 95.4 | 98.0 | 5.0× |
 | `mfa` (MFA 3.3.9, `english_us_arpa` 3.0.0, wide beam) | forced aligner | local | 99.9 | 25.3 | 82.6 | 61.4 | 86.8 | 95.7 | 98.3 | 0.4× |
 | `mfa` (MFA 3.3.9, `english_us_arpa` 3.0.0, default beam) | forced aligner | local | 99.4 | 49.2 | 81.0 | 60.1 | 84.9 | 93.8 | 96.5 | 0.3× |
 | `fusealign` (Zyphra) | forced aligner | local | 100.0 | 26.2 | 78.1 | 39.3 | 83.2 | 97.4 | 99.4 | 752× |
@@ -87,7 +87,7 @@ The best systems sit in the upper right.
 | `nyra_fa` (nyra labs) | forced aligner | local | 99.9 | 73.7 | 74.3 | 34.4 | 70.4 | 87.3 | 93.2 | 600× |
 | `mfa` (MFA 3.3.9, `english_us_arpa` 3.0.0, wide beam) | forced aligner | local | 100.0 | 121.5 | 67.1 | 28.8 | 58.3 | 76.3 | 85.7 | 0.4× |
 | `mfa` (MFA 3.3.9, `english_us_arpa` 3.0.0, default beam) | forced aligner | local | 91.2 | 189.0 | 66.3 | 28.5 | 57.6 | 75.4 | 84.3 | 0.3× |
-| `olign_v1` (Olewave) | forced aligner | hosted API | 99.4 | 252.1 | 62.7 | 25.0 | 52.4 | 70.2 | 80.3 | 5.0× |
+| `olign_v1.2.2` (Olewave) | forced aligner | hosted API | 99.4 | 252.1 | 62.7 | 25.0 | 52.4 | 70.2 | 80.3 | 5.0× |
 | `mfa` (MFA 3.3.9, `english_mfa` 3.1.0, wide beam) | forced aligner | local | 100.0 | 160.3 | 61.6 | 22.3 | 49.3 | 68.2 | 80.9 | 0.8× |
 | `mfa` (MFA 3.3.9, `english_mfa` 3.1.0, default beam) | forced aligner | local | 93.1 | 227.6 | 61.2 | 21.7 | 49.2 | 67.8 | 80.1 | 0.9× |
 | `fish_transcribe_1_pro` (Fish Audio) | ASR system | hosted API | 90.3 | 91.8 | 63.3 | 16.6 | 49.2 | 75.8 | 87.9 | 21× |
@@ -122,7 +122,7 @@ trained on TIMIT (in-domain).
 | System | clean | 30 dB | 20 dB | 10 dB | 5 dB | 0 dB |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | `nyra_fa` (nyra labs) | 86.5 | 86.5 | 86.7 | 84.5 | 79.0 | 62.6 |
-| `olign_v1` (Olewave) | 86.1 | 86.4 | 84.9 | 79.8 | 66.1 | 32.7 |
+| `olign_v1.2.2` (Olewave) | 86.1 | 86.4 | 84.9 | 79.8 | 66.1 | 32.7 |
 | `mfa` (MFA 3.3.9, `english_us_arpa` 3.0.0, wide beam) | 84.5 | 85.7 | 81.5 | 59.1 | 40.2 | 19.9 |
 | `mfa` (MFA 3.3.9, `english_us_arpa` 3.0.0, default beam) | 84.4 | 85.8 | 81.5 | 58.9 | 39.5 | 17.3 |
 | `fusealign` (Zyphra) | 80.6 | 82.6 | 82.7 | 82.9 | 82.3 | 81.2 |
@@ -152,7 +152,7 @@ trained on TIMIT (in-domain).
 | System | clean | 30 dB | 20 dB | 10 dB | 5 dB | 0 dB |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | `nyra_fa` (nyra labs) | 97.9 | 97.9 | 97.8 | 96.6 | 93.5 | 83.2 |
-| `olign_v1` (Olewave) | 96.9 | 96.8 | 96.7 | 94.3 | 84.9 | 51.6 |
+| `olign_v1.2.2` (Olewave) | 96.9 | 96.8 | 96.7 | 94.3 | 84.9 | 51.6 |
 | `mfa` (MFA 3.3.9, `english_us_arpa` 3.0.0, wide beam) | 96.9 | 96.7 | 93.7 | 80.8 | 63.7 | 37.9 |
 | `mfa` (MFA 3.3.9, `english_us_arpa` 3.0.0, default beam) | 96.8 | 96.7 | 93.7 | 80.6 | 61.9 | 31.6 |
 | `fusealign` (Zyphra) | 96.2 | 97.3 | 97.3 | 97.1 | 96.8 | 96.4 |
@@ -240,7 +240,7 @@ timestamp alignment on one FluencyBank clip, also on retry; their words count as
 | `mwa_buckeye` (MLSpeech) | forced aligner | [Multilingual-Word-Aligner](https://github.com/MLSpeech/Multilingual-Word-Aligner) (Interspeech 2026, CC BY-NC), `buckeye` model, trained on Buckeye (in-domain for Buckeye) | local |
 | `mwa_timit` (MLSpeech) | forced aligner | same aligner, `timit` model, trained on TIMIT (in-domain for TIMIT) | local |
 | Cue (ElevenLabs) | forced aligner | ElevenLabs `POST /v1/forced-alignment` (`--model elevenlabs_fa`) | hosted API |
-| `olign_v1` (Olewave) | forced aligner | [Olign](https://github.com/olewave/olign-client) v1 API (Olign 1.2.2) | hosted API |
+| `olign_v1.2.2` (Olewave) | forced aligner | [Olign](https://github.com/olewave/olign-client) v1 API, service version 1.2.2 (`--model olign_v1`) | hosted API |
 | `crisperwhisper_2.0_large` (nyra labs) | ASR system | `nyralabs/CrisperWhisper2.0_large` | local |
 | `whisperx` | ASR system | WhisperX, `large-v3-turbo` + wav2vec2 alignment | local |
 | `canary` (NVIDIA) | ASR system | `nvidia/canary-1b-v2` | local |

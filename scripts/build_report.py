@@ -57,7 +57,7 @@ LABELS = {
     "fusealign": "`fusealign` (Zyphra)",
     "mwa_buckeye": "`mwa_buckeye` (MLSpeech)",
     "mwa_timit": "`mwa_timit` (MLSpeech)",
-    "olign_v1": "`olign_v1` (Olewave)",
+    "olign_v1": "`olign_v1.2.2` (Olewave)",
     "nemo_fa": "`nemo_fa` (NVIDIA)",
     "canary": "`canary` (NVIDIA)",
     "nemotron_transcribe": "`nemotron_transcribe` (NVIDIA)",
