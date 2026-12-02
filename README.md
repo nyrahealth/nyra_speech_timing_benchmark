@@ -286,20 +286,6 @@ Acc@50ms and word recall per SNR are in
 
 Exact definitions are in [Metric definitions](#-metric-definitions).
 
-Hosted APIs change over time; all hosted results are from October–November
-2026 (earlier June 2026 runs are in `predictions/archive_2026-06/`). Olign
-jobs failed on one Buckeye and one FluencyBank clip, and `nemotron_transcribe`'s
-timestamp alignment on one FluencyBank clip, also on retry; their words count as missed.
-The Olign results were produced by Olign v1.2.2 (the stored raw responses carry
-`X-Olign-Version`); rows published before December 2026 came from v1.0.11.
-Since v1.1.0 words outside Olign's dictionary get their pronunciation from a
-pronunciation model, v1.1.3 changed where a word next to a pause ends or
-begins, and v1.2.2 aligns recordings longer than 15 s in pieces of about 8 to
-15 s after locating every transcript word across the whole recording. A
-transcript word Olign judges was not said comes back with `"spoken": false`
-and zero duration; it is not a timing prediction, so it is dropped and counts
-as a missed word (183 words on FluencyBank, none on Buckeye or TIMIT).
-
 ## 🧪 Systems evaluated
 
 <details>
