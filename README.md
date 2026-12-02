@@ -40,6 +40,10 @@ The ten best systems on Buckeye (best configuration of each); the chart above sh
 **MAE** is the mean absolute error of word start and end times, **Acc@50ms** the share of words
 whose start and end are both within 50 ms of the hand-labelled reference.
 
+**Why Buckeye decides the ranking.** Buckeye is spontaneous conversational speech with
+hand-labelled word boundaries. Of the three test sets it is, in our opinion, the closest to the
+audio these systems meet in real use, so it sets the order of the leaderboard.
+
 | | System | Type | MAE (ms) | Acc@50ms | Speed (× real time) |
 | ---: | --- | --- | ---: | ---: | ---: |
 | 1 | `nyra_fa` (nyra labs) | forced aligner, local | 18.4 | 90.7 | 600× |
@@ -73,7 +77,8 @@ or [add it yourself](#-add-your-system).
 
 ## 🏆 Leaderboard
 
-Per-word timing on the full test sets, sorted by Acc@50ms. Forced aligners are given the
+Per-word timing on the full test sets, sorted by Acc@50ms. Buckeye comes first and is open by
+default because it sets the ranking (see [Top systems](#top-systems)). Forced aligners are given the
 transcript; ASR systems are timed on the words they recognised, so read their accuracy together
 with **word recall**. **Speed** is how many times faster than real time a system processes one
 clip. Column definitions are in [How to read the numbers](#-how-to-read-the-numbers); TIMIT, F1
@@ -155,6 +160,12 @@ All local systems ran on a single NVIDIA L40 GPU except `fusealign`, which was t
 ## 🔊 Noise robustness
 
 TIMIT test set (1,626 utterances) with white Gaussian noise added, from clean down to 0 dB SNR.
+
+**Why TIMIT for noise.** TIMIT is clean read speech with hand-labelled word boundaries, which
+is the easier case for every system. Starting from an easy baseline isolates the effect of the
+noise: what a system loses as the SNR drops comes from the noise and not from the difficulty of
+the speech.
+
 Under noise many systems stop recognising words, so this view uses **F1**, which counts a word
 only if it is both recognised and timed within the collar (missed and hallucinated words count
 as errors). The chart shows the six best systems on clean audio.
