@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use this benchmark or its results, please cite it."
+title: "Nyra Speech Timing Benchmark"
+type: software
+authors:
+  - name: "nyra labs"
+url: "https://github.com/nyrahealth/nyra_speech_timing_benchmark"
+date-released: "2026-11-02"

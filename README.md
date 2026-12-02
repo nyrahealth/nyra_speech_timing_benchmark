@@ -1,54 +1,94 @@
-# 🎙️ Nyra Speech Timing Benchmark
+<h1 align="center">🎙️ Nyra Speech Timing Benchmark</h1>
 
-How precisely do speech systems place **word boundaries**? This benchmark
-scores word-level timestamps against hand-labelled references on
-conversational speech (Buckeye), stuttered speech (FluencyBank) and read speech
-under noise (TIMIT), for open-source forced aligners, ASR models and hosted
-speech APIs, and measures how fast each system runs.
+<p align="center">
+  <b>How precisely do speech systems place word boundaries?</b><br>
+  25 forced aligners, ASR models and hosted speech APIs, scored against hand-labelled word times.
+</p>
+
+<p align="center">
+  <a href="https://github.com/nyrahealth/nyra_speech_timing_benchmark/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/nyrahealth/nyra_speech_timing_benchmark?style=flat&logo=github&label=stars&color=2f46ff"></a>
+  <img alt="25 systems" src="https://img.shields.io/badge/systems-25-2f46ff">
+  <img alt="Test sets" src="https://img.shields.io/badge/test%20sets-Buckeye%20%C2%B7%20FluencyBank%20%C2%B7%20TIMIT-0a1650">
+  <a href="https://github.com/nyrahealth/nyra_speech_timing_benchmark/commits/main"><img alt="Last update" src="https://img.shields.io/github/last-commit/nyrahealth/nyra_speech_timing_benchmark?label=updated&color=0a1650"></a>
+  <a href="#-add-your-system"><img alt="New systems welcome" src="https://img.shields.io/badge/new%20systems-welcome-1baf7a"></a>
+</p>
 
 <p align="center">
   <a href="#-leaderboard">🏆 Leaderboard</a> ·
-  <a href="#-accuracy-vs-speed">⚡ Accuracy vs. speed</a> ·
-  <a href="#-buckeye-conversational-speech-2008-clips-80507-words">💬 Buckeye</a> ·
-  <a href="#-fluencybank-stuttered-speech-300-clips-5487-words">🔁 FluencyBank</a> ·
-  <a href="#-noise-robustness">🔊 Noise</a>
-  <br>
+  <a href="#-noise-robustness">🔊 Noise</a> ·
   <a href="#-how-to-read-the-numbers">📖 Reading the numbers</a> ·
-  <a href="#-metric-definitions">📐 Metrics</a> ·
-  <a href="#-systems-evaluated">🧪 Systems</a> ·
-  <a href="#-datasets">📚 Datasets</a>
-  <br>
-  <a href="#-install">📦 Install</a> ·
-  <a href="#-running-locally">💻 Run locally</a> ·
-  <a href="#-hosted-api-providers">🌐 Hosted APIs</a> ·
-  <a href="#-submitting-to-the-leaderboard">📤 Submit your system</a>
+  <a href="#-add-your-system">📤 Add your system</a> ·
+  <a href="#-quick-start">💻 Quick start</a> ·
+  <a href="#-citation">📝 Cite</a>
 </p>
+
+> **Most hosted speech APIs time fewer than half of the words to within 50 ms. The best forced aligners reach 90%.**
+> Word timestamps drive subtitles, audio editing, dubbing and speech therapy tools, yet they are
+> rarely measured. This benchmark measures them on conversational speech (Buckeye), stuttered
+> speech (FluencyBank) and read speech under noise (TIMIT), and also how fast each system runs.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/img/accuracy_vs_speed_dark.png">
+    <img src="docs/img/accuracy_vs_speed_light.png" alt="Share of words timed within 50 ms against processing speed for every system on Buckeye" width="860">
+  </picture>
+</p>
+
+### Top systems
+
+Best configuration of each system, ranked on Buckeye. **Acc@50ms** is the share of words whose
+start and end are both within 50 ms of the hand-labelled reference.
+
+| | System | Type | Buckeye Acc@50ms | FluencyBank Acc@50ms | Speed (× real time) |
+| ---: | --- | --- | ---: | ---: | ---: |
+| 1 | `nyra_fa` (nyra labs) | forced aligner, local | 90.7 | 70.4 | 600× |
+| 2 | `olign_v1.2.2` (Olewave) | forced aligner, hosted API | 87.9 | 54.2 | 5.0× |
+| 3 | `mfa` (MFA 3.3.9, `english_us_arpa` 3.0.0, wide beam) | forced aligner, local | 86.8 | 58.3 | 0.4× |
+| 4 | `fusealign` (Zyphra) | forced aligner, local | 83.2 | 82.2 | 752× |
+| 5 | `fish_transcribe_1_pro` (Fish Audio) | ASR system, hosted API | 75.8 | 49.2 | 21× |
+
+All 24 rows, more metrics and the second test set are in the [leaderboard](#-leaderboard) below.
+
+<p align="center">
+  ⭐ <b><a href="https://github.com/nyrahealth/nyra_speech_timing_benchmark">Star the repository</a> to follow new systems as we add them.</b>
+</p>
+
+### Who runs this
+
+[nyra labs](https://huggingface.co/nyralabs) builds this benchmark and has two systems on it (`nyra_fa` and
+`crisperwhisper_2.0_large`), so check our work:
+
+- **Every prediction is in the repository**, together with the raw responses of the hosted APIs,
+  so anyone can rescore every row with `nyra-timing score`.
+- **We lose in places, and the tables show it.** `fusealign` is clearly ahead on stuttered speech
+  (82.2 against 70.4 Acc@50ms) and in heavy noise (81.2 against 62.6 F1@50ms at 0 dB).
+  `olign_v1.2.2` has the best Acc@25ms and mIoU on Buckeye, and `fish_transcribe_1_pro` is the
+  best ASR system on both test sets.
+- **Every system runs through the same adapter interface and scorer**, and yours can too:
+  see [Add your system](#-add-your-system).
+
+## 🆕 Latest additions
+
+| Date | What changed |
+| --- | --- |
+| 1 Dec 2026 | `nyra_fa` re-evaluated with `nyra-forced-aligner` 0.3.0. Olign re-evaluated with service version 1.2.2; words it reports as not spoken now count as missed. F1@100ms noise table. Dutch (`ifa_nl`) and French (`rhapsodie_fr`) test sets with their preparation scripts. |
+| 19 Nov 2026 | FuseAlign re-evaluated with the `ns4-step60000` checkpoint, now also on FluencyBank. MFA `english_us_arpa` rows added. |
+| 11 Nov 2026 | FuseAlign (Zyphra) added. |
+| 2 Nov 2026 | First public release. |
+
+Missing a system? [Request it](https://github.com/nyrahealth/nyra_speech_timing_benchmark/issues/new?template=benchmark-request.yml)
+or [add it yourself](#-add-your-system).
 
 ## 🏆 Leaderboard
 
-Per-word timing on the full test sets. **Acc@X** = share of words whose start
-*and* end are both within X of the reference. Forced aligners are given the
-transcript; ASR systems are timed on the words they recognised, so read their
-accuracy together with **word recall**. **Speed** = how many times faster than
-real time a system processes one clip (higher is faster, see [How to read the numbers](#-how-to-read-the-numbers)).
-Exact definitions of all metrics are in [Metric definitions](#-metric-definitions).
-All local systems ran on a single NVIDIA L40 GPU except `fusealign`, which was timed on an
-NVIDIA H100 80GB (on that H100 `mms_fa` runs at 432× real time against 362× on the L40;
-`results_speed_h100/`). That run used the earlier `cjkft-step2500` checkpoint, which has the
-same network as the current one (only the weights differ); for hosted APIs, speed
-includes uploading the audio and the network round trip. Full tables, including TIMIT
-and F1, are in [`docs/RESULTS.md`](docs/RESULTS.md).
+Per-word timing on the full test sets, sorted by Acc@50ms. Forced aligners are given the
+transcript; ASR systems are timed on the words they recognised, so read their accuracy together
+with **word recall**. **Speed** is how many times faster than real time a system processes one
+clip. Column definitions are in [How to read the numbers](#-how-to-read-the-numbers); TIMIT, F1
+and medians are in [`docs/RESULTS.md`](docs/RESULTS.md).
 
-### ⚡ Accuracy vs. speed
-
-![Buckeye: word-boundary error vs. speed](docs/speed_vs_mae_buckeye.png)
-
-Each point is one system on Buckeye: mean absolute boundary error (up = more
-accurate) against processing speed (right = faster, log scale). Blue circles
-are forced aligners, orange squares ASR systems; hollow markers are hosted APIs.
-The best systems sit in the upper right.
-
-### 💬 Buckeye (conversational speech, 2,008 clips, 80,507 words)
+<details open>
+<summary><b>💬 Buckeye: conversational speech, 2,008 clips, 80,507 words</b></summary>
 
 `mwa_buckeye` was trained on Buckeye recordings (in-domain).
 
@@ -79,7 +119,10 @@ The best systems sit in the upper right.
 | `canary` (NVIDIA) | ASR system | local | 88.2 | 107.2 | 30.4 | 2.7 | 10.0 | 33.6 | 79.6 | 18× |
 | `whisperx` | ASR system | local | 88.1 | 89.8 | 42.0 | 1.0 | 8.7 | 54.0 | 93.7 | 30× |
 
-### 🔁 FluencyBank (stuttered speech, 300 clips, 5,487 words)
+</details>
+
+<details>
+<summary><b>🔁 FluencyBank: stuttered speech, 300 clips, 5,487 words (click to open)</b></summary>
 
 | System | Type | Deployment | Word recall | MAE (ms) | mIoU | Acc@25ms | Acc@50ms | Acc@100ms | Acc@200ms | Speed (× real time) |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -108,16 +151,40 @@ The best systems sit in the upper right.
 | `deepgram_nova3` (Deepgram) | ASR system | hosted API | 83.6 | 158.0 | 40.9 | 1.0 | 4.6 | 22.5 | 72.2 | 65× |
 | `xai_grok_stt` (xAI) | ASR system | hosted API | 84.7 | 145.6 | 37.7 | 0.3 | 1.4 | 31.8 | 84.9 | 36× |
 
+</details>
+
+<details>
+<summary><b>⚙️ Hardware behind the speed column</b></summary>
+
+All local systems ran on a single NVIDIA L40 GPU except `fusealign`, which was timed on an NVIDIA H100 80GB (on that H100 `mms_fa` runs at 432× real time against 362× on the L40; `results_speed_h100/`). That run used the earlier `cjkft-step2500` checkpoint, which has the same network as the current one (only the weights differ). `mfa` runs on the CPU. For hosted APIs, speed includes uploading the audio and the network round trip.
+
+</details>
+
 ## 🔊 Noise robustness
 
-TIMIT test set (1,626 utterances) with white Gaussian noise added at 30–0 dB
-SNR. Under noise many systems stop recognising words, so this view uses
-**F1@50ms** and **F1@100ms**, which count a word only if it is both recognised
-and timed within 50 ms or 100 ms (missed and hallucinated words count as
-errors). `mwa_timit` was
-trained on TIMIT (in-domain).
+TIMIT test set (1,626 utterances) with white Gaussian noise added, from clean down to 0 dB SNR.
+Under noise many systems stop recognising words, so this view uses **F1**, which counts a word
+only if it is both recognised and timed within the collar (missed and hallucinated words count
+as errors). The chart shows the six best systems on clean audio.
 
-**F1@50ms**
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/img/noise_robustness_dark.png">
+    <img src="docs/img/noise_robustness_light.png" alt="F1 at 50 ms from clean audio down to 0 dB SNR for the six best systems on TIMIT" width="860">
+  </picture>
+</p>
+
+<details>
+<summary><b>F1@50ms, all systems (click to open)</b></summary>
+
+`mwa_timit` was trained on TIMIT (in-domain).
+
+
+
+</details>
+
+<details>
+<summary><b>F1@100ms, all systems (click to open)</b></summary>
 
 | System | clean | 30 dB | 20 dB | 10 dB | 5 dB | 0 dB |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -177,6 +244,8 @@ trained on TIMIT (in-domain).
 | `whisperx` | 59.5 | 56.7 | 54.3 | 49.2 | 40.0 | 14.1 |
 | `canary` (NVIDIA) | 41.1 | 41.1 | 41.0 | 40.7 | 40.3 | 36.7 |
 
+</details>
+
 Acc@50ms and word recall per SNR are in
 [`docs/RESULTS.md`](docs/RESULTS.md#noise-robustness-timit--gaussian-noise).
 
@@ -234,6 +303,9 @@ as a missed word (183 words on FluencyBank, none on Buckeye or TIMIT).
 
 ## 🧪 Systems evaluated
 
+<details>
+<summary><b>All 25 systems with model and API versions (click to open)</b></summary>
+
 | System | Type | Model / API | Deployment |
 | --- | --- | --- | --- |
 | `nyra_fa` (nyra labs) | forced aligner | `nyralabs/nyra_forced_aligner_multilingual` (English), `nyra-forced-aligner` 0.3.0 | local |
@@ -262,6 +334,8 @@ as a missed word (183 words on FluencyBank, none on Buckeye or TIMIT).
 | `cartesia_ink_whisper` (Cartesia) | ASR system | Cartesia `ink-whisper`, batch `/stt` (returns back-to-back words: no pauses, first word from the start of the clip) | hosted API |
 | `deepgram_nova3` (Deepgram) | ASR system | Deepgram `nova-3` | hosted API |
 
+</details>
+
 ## 📚 Datasets
 
 | Dataset | Split | Clips | Scored words | Content |
@@ -275,54 +349,11 @@ ships code, text-free manifests, every system's predictions and the scored
 results. External systems take part by
 [contributing an adapter](#-submitting-to-the-leaderboard).
 
-## 📦 Install
+## 📤 Add your system
 
-```bash
-pip install -e .
-pip install -e ".[noise]"      # noise rendering / robustness runs
-pip install -e ".[whisperx]"   # optional: built-in WhisperX adapter
-pip install -e ".[fusealign]"  # optional: FuseAlign adapter
-```
-
-This installs the `nyra-timing` CLI. `numpy` is the only dependency of the
-scorer; noise rendering additionally uses `soundfile` and `scipy`. Tests:
-`pip install -e ".[test]" && pytest tests`. Rebuild the tables and plot with
-`python scripts/build_report.py`.
-
-## 🔧 Noise protocol
-
-- Noise types: `gaussian` (white Gaussian noise) or any **noise category**: a
-  directory of noise files under `--noise-dir` (e.g. `noise/babble/*.wav`). For
-  a category, each sample gets a random excerpt of a random file from that
-  directory, resampled to the speech rate and looped if shorter.
-- SNR is set over the whole sample:
-  \(\mathrm{SNR} = 10\log_{10}(P_\text{speech}/P_\text{noise})\) with
-  \(P=\overline{x^2}\).
-- Noise is deterministic per sample: the RNG is seeded from
-  `(noise_seed, noise type, sample key)` and not the SNR, so all SNRs of a sweep
-  share one noise realisation and only its gain changes. A mix that would clip
-  is scaled down as a whole (SNR unchanged).
-- Clean runs pass the original audio through untouched.
-
-```bash
-# Sweep one model over a noise x SNR grid (model loaded once).
-nyra-timing robustness --dataset timit --model mfa \
-  --noise gaussian --snrs clean,30,20,10,5,0 \
-  --out results_robustness --save-predictions predictions_robustness
-
-# Your own noise categories: noise/<category>/*.wav
-nyra-timing robustness --dataset timit --model qwen_fa \
-  --noise-dir /path/to/noise --noise babble,music,street --snrs clean,20,10,5,0 \
-  --out results_robustness
-
-# Write the noisy audio to disk, e.g. to listen to it or test outside the CLI.
-nyra-timing make-noisy --dataset timit --noise gaussian --snrs 20,10,5,0 --out-dir noisy/
-
-# Tables: one row per model, one column per condition.
-nyra-timing compare results_robustness/*.json --pivot word_recall
-```
-
-## 📤 Submitting to the leaderboard
+**Built an aligner or a speech API with word timestamps? Put it on the leaderboard.**
+[Open a request](https://github.com/nyrahealth/nyra_speech_timing_benchmark/issues/new?template=benchmark-request.yml) and we will
+look into it, or contribute the adapter yourself as described here.
 
 The corpora cannot be redistributed, so we run every system ourselves on the
 private ground truth. To get your system on the leaderboard, **contribute an
@@ -397,186 +428,43 @@ checks a file without ground truth (unknown keys, negative or non-finite times,
 `end < start`, times past the end of the audio). See
 [`examples/predictions_example.json`](examples/predictions_example.json).
 
-## 💻 Running locally
-
-### Scoring a predictions file
+## 💻 Quick start
 
 ```bash
-nyra-timing score --predictions my_preds.json --out results/        # dataset from the file
-nyra-timing score --predictions predictions/*.json --out results/   # several at once
+pip install -e .
+pip install -e ".[noise]"      # noise rendering / robustness runs
 ```
 
-### Running a built-in model adapter
+This installs the `nyra-timing` CLI. `numpy` is the only dependency of the scorer. The built-in
+adapters, their optional dependencies, environment notes and the hosted API keys are described in
+[`docs/SETUP.md`](docs/SETUP.md).
 
 ```bash
+# Score predictions you already have (dataset is read from the file)
+nyra-timing score --predictions my_preds.json --out results/
+
+# Run a built-in adapter
 nyra-timing run --dataset timit --model mfa --num-samples 50 --out results/ --save-predictions predictions/
+
+# Compare result files
+nyra-timing compare results_full/*.json results_api/*.json
 ```
 
-| model | kind | model id | optional dependency |
-| --- | --- | --- | --- |
-| `whisperx` | ASR + alignment | `large-v3-turbo` + wav2vec2 | `whisperx` |
-| `canary` | free ASR w/ timestamps | `nvidia/canary-1b-v2` | `nemo_toolkit[asr]` |
-| `nemotron_transcribe` | free ASR w/ timestamps | `nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B-FP8` | a vLLM server with NeMo Speech (see below) |
-| `nemo_fa` | forced aligner | `stt_en_conformer_ctc_large` | `nemo_toolkit[asr]` |
-| `ctc_segmentation` | forced aligner | `wav2vec2-base-960h` | `torchaudio`, `ctc-segmentation` |
-| `qwen_fa` | forced aligner | `Qwen/Qwen3-ForcedAligner-0.6B` | `qwen-asr` |
-| `fusealign` | forced aligner | `Zyphra/fusealign` (`fusealign-multilingual-ns4-step60000`) | `fusealign-hub` (git, pinned in the `fusealign` extra) |
-| `mfa` | forced aligner | `english_mfa` | MFA binary + `english_mfa` model/dict |
-| `mfa_widebeam` | forced aligner | `english_mfa`, beam 400 / retry beam 4000 | MFA binary + `english_mfa` model/dict |
-| `mfa_arpa` | forced aligner | `english_us_arpa` | MFA binary + `english_us_arpa` model/dict |
-| `mfa_arpa_widebeam` | forced aligner | `english_us_arpa`, beam 400 / retry beam 4000 | MFA binary + `english_us_arpa` model/dict |
-| `crisperwhisper` | free ASR w/ attention timing | CrisperWhisper 2.0 large (`nyralabs/CrisperWhisper2.0_large`; local `large-v2_verbatimize_longform_with_timing_release`) | local `crisperwhisper` with `transformers` or `ct2` extras |
-| `nyra_fa` | forced aligner | `nyralabs/nyra_forced_aligner_en` | `nyra-forced-aligner`, `espeak-ng` |
-| `mms_fa` | forced aligner | torchaudio `MMS_FA` bundle | `torchaudio` |
-| `mwa_buckeye` / `mwa_timit` | forced aligner | Multilingual-Word-Aligner, `buckeye` / `timit` model | MWA checkout in a separate venv (see below) |
+As a library:
 
-**Forced aligners** (`nemo_fa`, `ctc_segmentation`, `qwen_fa`, `mfa`,
-`nyra_fa`, `mms_fa`, `fusealign`, `mwa_*`) consume the
-ground-truth words and only predict their timings; the `run` command passes the
-reference text automatically. **Free ASR** models (`whisperx`, `canary`, `nemotron_transcribe`,
-`crisperwhisper`) emit their own words, which are then text-aligned to the
-ground truth before scoring. `crisperwhisper` reads per-word times off the
-decoder cross-attention via a Viterbi over the encoder frames, with the
-mel-energy blank reshaped (`blank_gamma=3`, `blank_penalty=3`) so it does not
-collapse words on conversational speech.
+```python
+from nyra_timing_benchmark import load_ground_truth, load_predictions, evaluate_dataset
 
-Adapters import their heavy dependencies lazily, so a missing/incompatible
-dependency only fails when that model is requested (with a clear message).
-
-#### Environment notes for `ctc_segmentation` and `qwen_fa`
-
-- **`ctc_segmentation`**: the wheel must match the active NumPy ABI. Rebuild it in
-  place against NumPy 2:
-  ```bash
-  pip install --force-reinstall --no-deps --no-build-isolation --no-cache-dir ctc-segmentation
-  ```
-- **`qwen_fa`**: `qwen_asr` (0.0.6) needs an older `transformers` (~4.57) than the
-  one NeMo/WhisperX require (5.x). Use a dedicated venv that reuses the system
-  torch:
-  ```bash
-  python -m venv --system-site-packages /path/to/qwen_venv
-  /path/to/qwen_venv/bin/pip install "transformers==4.57.1"
-  /path/to/qwen_venv/bin/python -m nyra_timing_benchmark.cli run --dataset timit --model qwen_fa
-  ```
-  The adapter also installs a small compatibility shim so `qwen_asr`'s
-  `@check_model_inputs()` decorator works on either transformers signature.
-- **`fusealign`**: needs `transformers` ≥ 4.57 (Dia's text encoder) and `torch` ≥ 2.5.
-  Use a dedicated venv (the runs here: Python 3.12, torch/torchaudio 2.8.0,
-  transformers 4.57.3) and `pip install -e '.[fusealign]'`. The first load downloads
-  the 1.34 GB checkpoint from `Zyphra/fusealign`. Clips over 30 s (only in
-  FluencyBank) use the package's long-form path, which runs Whisper large-v3 for
-  anchors.
-- **`whisperx`**: PyTorch ≥2.6 defaults `torch.load(weights_only=True)`, which
-  rejects pyannote's VAD checkpoint. The adapter allowlists the needed
-  `omegaconf` globals and forces `weights_only=False` for the (trusted, local)
-  VAD checkpoint at load time, so no manual intervention is required.
-- **`mfa`** falls back to `soundfile` + `scipy` for audio prep when `torchaudio`
-  is not installed.
-- **`mwa_buckeye` / `mwa_timit`**: MWA needs an older `transformers`; the
-  adapter runs it in worker subprocesses of a dedicated venv:
-  ```bash
-  git clone https://github.com/MLSpeech/Multilingual-Word-Aligner /path/to/mwa
-  python -m venv --system-site-packages /path/to/mwa_venv
-  /path/to/mwa_venv/bin/pip install "transformers==4.42.4" "tokenizers==0.19.1" \
-    "huggingface-hub==0.23.4" uroman praatio seaborn
-  MWA_PYTHON=/path/to/mwa_venv/bin/python MWA_REPO=/path/to/mwa MWA_WORKERS=7 \
-    nyra-timing run --dataset timit --model mwa_buckeye
-  ```
-  MWA predicts only word end boundaries, so each word starts where the
-  previous one ends and the first word starts at 0 s (pauses are attributed to
-  the following word). Its dynamic-programming step runs on the CPU;
-  `MWA_WORKERS` runs several worker processes in parallel (the speed test uses one).
-  Characters outside `[a-z']` are dropped from the words it is given.
-
-#### `nemotron_transcribe`
-
-The adapter is a client of a local vLLM server (`NEMOTRON_URL`, default
-`http://127.0.0.1:8011`). Each clip is sent with NVIDIA's verbatim prompt
-("Audio transcription. Language: as spoken. Wording: verbatim, including
-fillers and repetitions. Formatting: punctuation and capitalization. Output:
-transcript only."), temperature 0, reasoning off and
-`capture_ctc_timestamps`. Set up vLLM 0.32.0 and NeMo Speech as in the
-[model card](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B)
-and serve the FP8 checkpoint (the BF16 weights do not fit in 48 GB):
-
-```bash
-VLLM_PLUGINS=nemo_speechlm VLLM_USE_V2_MODEL_RUNNER=0 \
-vllm serve ./NVIDIA-Nemotron-3.5-Transcribe-30B-A4B-FP8 \
-  --served-model-name nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B-FP8 --port 8011 \
-  --trust-remote-code --dtype bfloat16 --gpu-memory-utilization 0.92 \
-  --max-model-len 8192 --max-num-batched-tokens 4096 --max-num-seqs 32 \
-  --enable-chunked-prefill --no-enable-prefix-caching --mamba-cache-mode none \
-  --mm-processor-cache-gb 0 --no-async-scheduling \
-  --limit-mm-per-prompt '{"audio":{"count":1,"length":120000000}}' \
-  --reasoning-parser nemotron_v3 --trust-request-mm-kwargs \
-  --middleware nemo.collections.speechlm2.vllm.salm.ctc_serving.ctc_timestamp_middleware
+gt = load_ground_truth("timit", data_root="/path/to/english_speech")
+pred = load_predictions("my_preds.json")
+result = evaluate_dataset(gt, pred.predictions, model="my_model", dataset="timit",
+                          condition=pred.condition, metadata=pred.metadata)
+o = result.overall
+print(o["mae_ms"]["overall"], o["median_ae_ms"]["overall"], o["median_iou"], o["word_recall"])
 ```
 
-On the L40 used here, speculative decoding is off: its ReplaySSM kernels need
-a Hopper GPU (sm_90). Decoding is greedy, so this does not change the output,
-only the speed. With an NVIDIA driver older than CUDA 12.8, use the `+cu129`
-vLLM wheel from the vLLM release page, a CUDA 12.9 `nvcc` as `CUDA_HOME` for
-FlashInfer's JIT kernels, and remove `--compress-mode=size` and
-`-Xfatbin=-compress-all` from `flashinfer/jit/core.py` (older drivers cannot
-load size-compressed kernels).
-
-#### `whisperx` and `canary`
-
-In the `finetune_whisper` env, `ctranslate2` resolves to an unbuilt source
-checkout; use the wheel from a side directory and torch's bundled cuDNN 9:
-
-```bash
-pip install --no-deps --target /tmp/ct2_pkgs ctranslate2==4.6.0
-SP=$CONDA_PREFIX/lib/python3.11/site-packages/nvidia
-PYTHONPATH=/tmp/ct2_pkgs LD_LIBRARY_PATH=$SP/cudnn/lib:$SP/cublas/lib \
-  nyra-timing run --model whisperx --dataset timit
-```
-
-Canary (`nvidia/canary-1b-v2`, loaded as `EncDecMultiTaskModel`) unpacks
-more than 12 GB into `TMPDIR` on every load; point `TMPDIR` at a large disk.
-Cap `OMP_NUM_THREADS` (e.g. 4) when running several GPU models in parallel.
-
-## 🌐 Hosted API providers
-
-Every hosted API is a built-in adapter, so `run`, `robustness` and `speed` work
-for them like for local models; with `--save-predictions` the raw provider
-responses are also stored under `<dir>/raw/`. Requests run concurrently with
-retries (except in `speed`).
-
-| `--model` | Provider / endpoint | Key |
-| --- | --- | --- |
-| `elevenlabs_fa` | ElevenLabs `POST /v1/forced-alignment` (reference words as `text`) | `ELEVENLABS_API_KEY` |
-| `olign_v1` | Olewave `POST /olign/v1` (reference words as `transcript`), job polled every second, and words it reports as not spoken (`"spoken": false`, zero duration) count as missed | `OLIGN_KEY` |
-| `fish_transcribe_1_pro` | Fish Audio `POST /v1/asr`, header `model: transcribe-1-pro` | `FISH_API_KEY` |
-| `mai_transcribe_2` | OpenRouter `/audio/transcriptions`, `microsoft/mai-transcribe-2`, `transcribeStyle=verbatim` | `OPENROUTER_API_KEY` |
-| `assemblyai_u35_pro` | AssemblyAI async, `universal-3-5-pro` + verbatim prompt | `ASSEMBLYAI_API_KEY` |
-| `assemblyai_u2_disfl` | AssemblyAI async, `universal-2`, `disfluencies=true` | `ASSEMBLYAI_API_KEY` |
-| `cartesia_ink_whisper` | Cartesia batch `/stt`, `ink-whisper` | `CARTESIA_API_KEY` |
-| `xai_grok_stt` | xAI Grok STT | `XAI_API_KEY` |
-| `deepgram_nova3` | Deepgram `nova-3` | `DEEPGRAM_API_KEY` |
-
-Keys are read from the environment or the research repo `.env` (`NYRA_ENV_FILE`).
-`generation/` holds the standalone per-provider scripts used for the first runs
-(see [`generation/README.md`](generation/README.md)). Providers without
-word-level timestamps are not benchmarked: Cartesia `ink-2`, Inworld STT-1
-(empty `wordTimestamps`) and Azure MAI-Transcribe-1.5 (segment-level only).
-
-```bash
-nyra-timing run --dataset buckeye --model fish_transcribe_1_pro \
-  --out results_api --save-predictions predictions
-# Resume after API errors: only missing samples are re-requested.
-nyra-timing run --dataset buckeye --model fish_transcribe_1_pro \
-  --out results_api --save-predictions predictions --resume
-```
-
-## 📊 Comparing models
-
-```bash
-nyra-timing compare results_full/*.json results_api/*.json                       # console table
-nyra-timing compare results_full/*.json results_api/*.json --markdown \
-  --collar-labels 50ms,100ms,200ms --output leaderboard.md                       # README tables
-nyra-timing compare results_robustness/*.json --pivot medae                      # models x conditions
-```
+Tests: `pip install -e ".[test]" && pytest tests`. Rebuild the tables and figures with
+`python scripts/build_report.py --headline`.
 
 ## 📐 Metric definitions
 
@@ -640,15 +528,51 @@ TIMIT/FluencyBank per-word medians move in 5 ms steps — differences below
 Default collars: `0.025, 0.05, 0.1, 0.2, 0.3, 0.4, 0.5` seconds. Override with
 `--collars 0.05,0.1,0.2`.
 
-## 🐍 Library use
+### Noise protocol
 
-```python
-from nyra_timing_benchmark import load_ground_truth, load_predictions, evaluate_dataset
+- Noise types: `gaussian` (white Gaussian noise) or any **noise category**: a
+  directory of noise files under `--noise-dir` (e.g. `noise/babble/*.wav`). For
+  a category, each sample gets a random excerpt of a random file from that
+  directory, resampled to the speech rate and looped if shorter.
+- SNR is set over the whole sample:
+  \(\mathrm{SNR} = 10\log_{10}(P_\text{speech}/P_\text{noise})\) with
+  \(P=\overline{x^2}\).
+- Noise is deterministic per sample: the RNG is seeded from
+  `(noise_seed, noise type, sample key)` and not the SNR, so all SNRs of a sweep
+  share one noise realisation and only its gain changes. A mix that would clip
+  is scaled down as a whole (SNR unchanged).
+- Clean runs pass the original audio through untouched.
 
-gt = load_ground_truth("timit", data_root="/home/ubuntu/data/english_speech")
-pred = load_predictions("my_preds.json")
-result = evaluate_dataset(gt, pred.predictions, model="my_model", dataset="timit",
-                          condition=pred.condition, metadata=pred.metadata)
-o = result.overall
-print(o["mae_ms"]["overall"], o["median_ae_ms"]["overall"], o["median_iou"], o["word_recall"])
+```bash
+# Sweep one model over a noise x SNR grid (model loaded once).
+nyra-timing robustness --dataset timit --model mfa \
+  --noise gaussian --snrs clean,30,20,10,5,0 \
+  --out results_robustness --save-predictions predictions_robustness
+
+# Your own noise categories: noise/<category>/*.wav
+nyra-timing robustness --dataset timit --model qwen_fa \
+  --noise-dir /path/to/noise --noise babble,music,street --snrs clean,20,10,5,0 \
+  --out results_robustness
+
+# Write the noisy audio to disk, e.g. to listen to it or test outside the CLI.
+nyra-timing make-noisy --dataset timit --noise gaussian --snrs 20,10,5,0 --out-dir noisy/
+
+# Tables: one row per model, one column per condition.
+nyra-timing compare results_robustness/*.json --pivot word_recall
 ```
+
+## 📝 Citation
+
+If you use the benchmark or its results, please cite it:
+
+```bibtex
+@misc{nyra_speech_timing_benchmark,
+  title        = {Nyra Speech Timing Benchmark},
+  author       = {{nyra labs}},
+  year         = {2026},
+  howpublished = {\url{https://github.com/nyrahealth/nyra_speech_timing_benchmark}}
+}
+```
+
+The corpora keep their own licences and citations (Buckeye, FluencyBank, TIMIT); see their
+distributors.

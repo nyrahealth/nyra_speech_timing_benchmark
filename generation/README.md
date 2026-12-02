@@ -18,9 +18,8 @@ Each run writes two artifacts per dataset:
 pip install -r generation/requirements.txt
 ```
 
-API keys are read from the research repo `.env` by default
-(`/home/ubuntu/code/research/.env`); override the location with `NYRA_ENV_FILE`,
-or pass `--api-key` explicitly. Required env vars per provider:
+API keys are read from the environment or from a `.env` file whose path you set
+in `NYRA_ENV_FILE`; you can also pass `--api-key` explicitly. Required env vars per provider:
 
 | script | provider | env var | word timings? |
 | --- | --- | --- | --- |
@@ -42,7 +41,7 @@ provider, so it is a built-in model adapter instead of a script here:
 python generation/generate_deepgram_nova3.py --dataset all
 
 # A single dataset / a few samples for a smoke test.
-python generation/generate_xai_grok_stt.py --dataset timit --max-samples 5 --out-dir /tmp/gentest
+python generation/generate_xai_grok_stt.py --dataset timit --max-samples 5 --out-dir gentest/
 ```
 
 Common flags (see `common.py`): `--dataset {timit,buckeye,all}`, `--split`,
