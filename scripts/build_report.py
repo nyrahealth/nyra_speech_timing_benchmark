@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the leaderboard tables and the noise-robustness plot from stored results.
 
-    python scripts/build_report.py            # writes docs/RESULTS.md + docs/speed_vs_mae_buckeye.png
+    python scripts/build_report.py            # writes docs/RESULTS.md and the figures in docs/
     python scripts/build_report.py --headline # also prints the README headline tables
 
 Inputs: ``results_full/`` (local systems), ``results_api/`` (hosted APIs),
@@ -291,6 +291,202 @@ def speed_plot(rows: List[Dict], path: str) -> None:
         plt.close(fig)
 
 
+# ---------------------------------------------------------------------------
+# README figures (light and dark variants)
+# ---------------------------------------------------------------------------
+
+THEMES = {
+    "light": {"bg": "#ffffff", "ink": "#0a1650", "ink2": "#434c66", "ink3": "#6f758c",
+              "grid": "#e6e8f0", "band": "#f6f7fb", "aligner": "#2f46ff", "asr": "#e8590c",
+              "series": ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#008300"]},
+    "dark": {"bg": "#0d1117", "ink": "#eef0fa", "ink2": "#b9bfd6", "ink3": "#8c93ad",
+             "grid": "#242a45", "band": "#161b2c", "aligner": "#5e6cff", "asr": "#d95926",
+             "series": ["#3987e5", "#d95926", "#199e70", "#c98500", "#d55181", "#008300"]},
+}
+SHORT_LABELS = {"mfa": "mfa", "mfa_widebeam": "mfa wide", "mfa_arpa": "mfa arpa",
+                "mfa_arpa_widebeam": "mfa arpa wide", "elevenlabs_fa": "Cue",
+                "olign_v1": "olign_v1.2.2"}
+OWN = {"nyra_fa", "crisperwhisper_2.0_large"}
+
+
+def family(name: str) -> str:
+    """Configurations of one system share a family (the four MFA rows)."""
+    return "mfa" if name.startswith("mfa") else name
+
+
+def _rc(t: Dict) -> Dict:
+    return {"font.family": "sans-serif", "font.sans-serif": ["DM Sans", "DejaVu Sans"],
+            "font.size": 9, "text.color": t["ink2"], "axes.edgecolor": t["grid"],
+            "axes.labelcolor": t["ink2"], "xtick.color": t["ink3"], "ytick.color": t["ink3"],
+            "figure.facecolor": t["bg"], "axes.facecolor": t["bg"], "savefig.facecolor": t["bg"]}
+
+
+def accuracy_speed_plot(rows: List[Dict], path: str, theme: str = "light",
+                        figsize=(8.6, 5.1), dpi: float = 200,
+                        title: Optional[str] = None) -> None:
+    """Acc@50ms against speed on Buckeye, one point per row."""
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.lines import Line2D
+    from matplotlib.ticker import FixedLocator, NullFormatter
+
+    t = THEMES[theme]
+    rows = sorted((r for r in rows if r["rtf"]), key=lambda r: -r["acc"]["50ms"])
+    with plt.rc_context(_rc(t)):
+        fig, ax = plt.subplots(figsize=figsize, dpi=dpi)
+        ax.set_xscale("log")
+        ax.set_xlim(0.2, 1500)
+        y0 = 0
+        ax.set_ylim(y0, 100)
+        ax.axvspan(0.2, 1, color=t["band"], zorder=0, lw=0)
+        ax.axvline(1, color=t["ink3"], lw=0.8, ls=(0, (3, 4)), zorder=1)
+        ax.text(0.23, y0 + 0.03 * (100 - y0), "slower than\nreal time", fontsize=7.5,
+                color=t["ink3"], linespacing=1.3)
+        ax.text(1380, y0 + 0.03 * (100 - y0), "upper right is better", fontsize=7.5, color=t["ink3"], ha="right",
+                style="italic")
+        ax.xaxis.set_major_locator(FixedLocator([1, 10, 100, 1000]))
+        ax.set_xticklabels(["1×\n1 h of audio in 1 h", "10×\nin 6 min", "100×\nin 36 s",
+                            "1000×\nin 3.6 s"])
+        ax.set_xlabel("Speed (times faster than real time, log scale)")
+        ax.xaxis.set_minor_formatter(NullFormatter())
+        yticks = [v for v in (0, 20, 40, 60, 80, 100) if v >= y0]
+        ax.set_yticks(yticks)
+        ax.set_yticklabels([f"{v}%" for v in yticks])
+        ax.tick_params(axis="both", length=0, pad=6)
+        ax.tick_params(axis="x", which="minor", length=3, color=t["grid"])
+        ax.grid(which="major", color=t["grid"], lw=0.7)
+        ax.set_axisbelow(True)
+        for side in ("top", "right", "left"):
+            ax.spines[side].set_visible(False)
+        ax.set_title(title or "Words timed within 50 ms (Acc@50ms) against speed, Buckeye",
+                     loc="left", color=t["ink"], fontsize=11, fontweight="bold", pad=30)
+
+        for r in rows:
+            c = t["aligner"] if r["aligner"] else t["asr"]
+            ax.scatter(1 / r["rtf"], 100 * r["acc"]["50ms"], s=52,
+                       marker="o" if r["aligner"] else "s", zorder=3,
+                       linewidths=1.6 if r["hosted"] else 1.0,
+                       edgecolors=c if r["hosted"] else t["bg"],
+                       facecolors=t["bg"] if r["hosted"] else c)
+
+        # Labels: best systems first; each tries right, left, above, below of its point.
+        fig.canvas.draw()
+        renderer = fig.canvas.get_renderer()
+        pts = {r["name"]: ax.transData.transform((1 / r["rtf"], 100 * r["acc"]["50ms"]))
+               for r in rows}
+        taken = [(x - 9, y - 9, x + 9, y + 9) for x, y in pts.values()]
+        frame = ax.get_window_extent(renderer)
+        rt = ax.transData.transform((1, y0))[0]  # keep labels off the real-time line
+        taken.append((rt - 3, frame.y0, rt + 3, frame.y1))
+        for r in rows:
+            x, y = pts[r["name"]]
+            own = r["name"] in OWN
+            for dx, dy, ha, va in ((8, 0, "left", "center"), (-8, 0, "right", "center"),
+                                   (0, 8, "center", "bottom"), (0, -8, "center", "top")):
+                txt = ax.annotate(SHORT_LABELS.get(r["name"], r["name"]),
+                                  (1 / r["rtf"], 100 * r["acc"]["50ms"]), xytext=(dx, dy),
+                                  textcoords="offset points", ha=ha, va=va, fontsize=7.5,
+                                  color=t["ink"] if own or r["acc"]["50ms"] >= 0.6 else t["ink2"],
+                                  fontweight="bold" if own else "normal", zorder=4)
+                b = txt.get_window_extent(renderer)
+                box = (b.x0 - 2, b.y0 - 2, b.x1 + 2, b.y1 + 2)
+                inside = box[0] > frame.x0 and box[2] < frame.x1 and box[1] > frame.y0
+                if inside and not any(box[0] < o[2] and box[2] > o[0] and box[1] < o[3]
+                                      and box[3] > o[1] for o in taken):
+                    taken.append(box)
+                    break
+                txt.remove()
+
+        handles = [
+            Line2D([], [], ls="", marker="o", ms=6.5, mfc=t["aligner"], mec=t["aligner"],
+                   label="Forced aligner"),
+            Line2D([], [], ls="", marker="s", ms=6, mfc=t["asr"], mec=t["asr"],
+                   label="ASR system"),
+            Line2D([], [], ls="", marker="o", ms=6, mfc=t["bg"], mec=t["ink3"], mew=1.5,
+                   label="Hollow = hosted API"),
+        ]
+        ax.legend(handles=handles, loc="lower left", bbox_to_anchor=(-0.012, 1.0), ncol=3,
+                  frameon=False, fontsize=8, handletextpad=0.2, columnspacing=1.2,
+                  labelcolor=t["ink2"], borderaxespad=0.3)
+        fig.tight_layout()
+        fig.savefig(path)
+        plt.close(fig)
+
+
+def noise_plot(data: Dict[str, Dict], path: str, theme: str = "light", top: int = 6) -> None:
+    """F1@50ms from clean to 0 dB SNR for the best systems (best configuration each)."""
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    t = THEMES[theme]
+    best: Dict[str, str] = {}
+    for name in sorted(data, key=lambda n: -data[n].get(None, {}).get("f1", 0)):
+        best.setdefault(family(name), name)
+    names = list(best.values())[:top]
+    with plt.rc_context(_rc(t)):
+        fig, ax = plt.subplots(figsize=(8.6, 4.2), dpi=200)
+        xs = list(range(len(SNRS)))
+        ends = []
+        for i, name in enumerate(names):
+            ys = [100 * data[name][s]["f1"] for s in SNRS]
+            ax.plot(xs, ys, color=t["series"][i], lw=2, marker="o", ms=5,
+                    mec=t["bg"], mew=1.2, zorder=3, solid_capstyle="round")
+            ends.append([ys[-1], name, t["series"][i]])
+        # Direct labels at the right end, pushed apart so they do not overlap.
+        ends.sort(key=lambda e: e[0])
+        pos = []
+        for y, _, _ in ends:
+            pos.append(max(y, pos[-1] + 5.5) if pos else y)
+        for (y, name, c), ly in zip(ends, pos):
+            ax.plot([xs[-1] + 0.06, xs[-1] + 0.2], [y, ly], color=c, lw=0.8)
+            ax.text(xs[-1] + 0.24, ly, SHORT_LABELS.get(name, name), va="center", fontsize=8,
+                    color=t["ink"], fontweight="bold" if name in OWN else "normal")
+        ax.set_xlim(-0.2, xs[-1] + 1.35)
+        ax.set_ylim(0, 100)
+        ax.set_xticks(xs)
+        ax.set_xticklabels(["clean" if s is None else f"{s:.0f} dB" for s in SNRS])
+        ax.set_yticks([0, 20, 40, 60, 80, 100])
+        ax.set_yticklabels([f"{v}%" for v in (0, 20, 40, 60, 80, 100)])
+        ax.tick_params(axis="both", length=0, pad=6)
+        ax.grid(axis="y", color=t["grid"], lw=0.7)
+        ax.set_axisbelow(True)
+        for side in ("top", "right", "left"):
+            ax.spines[side].set_visible(False)
+        ax.set_xlabel("Signal-to-noise ratio (white Gaussian noise, more noise →)")
+        ax.set_title("Words recognised and timed within 50 ms (F1@50ms) as noise rises, TIMIT",
+                     loc="left", color=t["ink"], fontsize=11, fontweight="bold", pad=12)
+        fig.tight_layout()
+        fig.savefig(path)
+        plt.close(fig)
+
+
+def top_rows(n: int = 10) -> List[Dict]:
+    """Best configuration per system on Buckeye, ranked by Acc@50ms."""
+    out, seen = [], set()
+    for r in sorted(clean_rows("buckeye"), key=lambda r: -r["acc"]["50ms"]):
+        if family(r["name"]) in seen or r["name"] in NOT_IN_HEADLINE:
+            continue
+        seen.add(family(r["name"]))
+        out.append(r)
+        if len(out) == n:
+            break
+    return out
+
+
+def top_table(n: int = 10) -> str:
+    """Headline table: the systems of top_rows with Buckeye MAE, Acc@50ms and speed."""
+    out = ["| | System | Type | MAE (ms) | Acc@50ms | Speed (× real time) |",
+           "| ---: | --- | --- | ---: | ---: | ---: |"]
+    for i, r in enumerate(top_rows(n), 1):
+        out.append(f"| {i} | {label(r['name'])} | {system_type(r)}, {kind(r)} "
+                   f"| {r['mae']:.1f} | {pct(r['acc']['50ms'])} | {fmt_speed(r['rtf'])} |")
+    return "\n".join(out)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--headline", action="store_true", help="Print the README headline tables.")
@@ -298,8 +494,17 @@ def main() -> None:
     os.makedirs(os.path.join(ROOT, "docs"), exist_ok=True)
 
     noise = noise_rows()
-    speed_plot([r for r in clean_rows("buckeye") if r["name"] not in NOT_IN_HEADLINE],
-               os.path.join(ROOT, "docs", "speed_vs_mae_buckeye.png"))
+    headline_rows = [r for r in clean_rows("buckeye") if r["name"] not in NOT_IN_HEADLINE]
+    speed_plot(headline_rows, os.path.join(ROOT, "docs", "speed_vs_mae_buckeye.png"))
+    img = os.path.join(ROOT, "docs", "img")
+    os.makedirs(img, exist_ok=True)
+    for theme in THEMES:
+        accuracy_speed_plot(headline_rows, os.path.join(img, f"accuracy_vs_speed_{theme}.png"), theme)
+        noise_plot(noise, os.path.join(img, f"noise_robustness_{theme}.png"), theme)
+    # 1280 x 640 image for the repository's social preview (Settings > Social preview).
+    accuracy_speed_plot(headline_rows, os.path.join(img, "social_preview.png"), "light",
+                        figsize=(9.6, 4.8), dpi=1280 / 9.6,
+                        title="Nyra Speech Timing Benchmark: word timing accuracy against speed")
 
     parts = ["# Full results\n",
              "Generated by `scripts/build_report.py`. See the README for metric definitions.\n"]
@@ -316,6 +521,9 @@ def main() -> None:
         f.write("\n".join(parts))
 
     if args.headline:
+        print("### Top systems\n")
+        print(top_table())
+        print()
         for ds, title in DATASETS[:2]:
             print(f"### {title}\n")
             print(acc_table(clean_rows(ds), True))
