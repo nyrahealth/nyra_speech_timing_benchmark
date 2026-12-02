@@ -324,7 +324,7 @@ def _rc(t: Dict) -> Dict:
 def accuracy_speed_plot(rows: List[Dict], path: str, theme: str = "light",
                         figsize=(8.6, 5.1), dpi: float = 200,
                         title: Optional[str] = None) -> None:
-    """Acc@50ms against speed on Buckeye, one point per system."""
+    """Acc@50ms against speed on Buckeye, one point per row."""
     import matplotlib
 
     matplotlib.use("Agg")
@@ -338,26 +338,30 @@ def accuracy_speed_plot(rows: List[Dict], path: str, theme: str = "light",
         fig, ax = plt.subplots(figsize=figsize, dpi=dpi)
         ax.set_xscale("log")
         ax.set_xlim(0.2, 1500)
-        ax.set_ylim(0, 100)
+        # Zoom in when every point is in the upper part (the top-systems chart).
+        y0 = 40 if min(r["acc"]["50ms"] for r in rows) >= 0.45 else 0
+        ax.set_ylim(y0, 100)
         ax.axvspan(0.2, 1, color=t["band"], zorder=0, lw=0)
         ax.axvline(1, color=t["ink3"], lw=0.8, ls=(0, (3, 4)), zorder=1)
-        ax.text(0.23, 3, "slower than\nreal time", fontsize=7.5, color=t["ink3"], linespacing=1.3)
-        ax.text(1380, 3, "upper right is better", fontsize=7.5, color=t["ink3"], ha="right",
+        ax.text(0.23, y0 + 0.03 * (100 - y0), "slower than\nreal time", fontsize=7.5,
+                color=t["ink3"], linespacing=1.3)
+        ax.text(1380, y0 + 0.03 * (100 - y0), "upper right is better", fontsize=7.5, color=t["ink3"], ha="right",
                 style="italic")
         ax.xaxis.set_major_locator(FixedLocator([1, 10, 100, 1000]))
         ax.set_xticklabels(["1×\n1 h of audio in 1 h", "10×\nin 6 min", "100×\nin 36 s",
                             "1000×\nin 3.6 s"])
         ax.set_xlabel("Speed (times faster than real time, log scale)")
         ax.xaxis.set_minor_formatter(NullFormatter())
-        ax.set_yticks([0, 20, 40, 60, 80, 100])
-        ax.set_yticklabels([f"{v}%" for v in (0, 20, 40, 60, 80, 100)])
+        yticks = [v for v in (0, 20, 40, 60, 80, 100) if v >= y0]
+        ax.set_yticks(yticks)
+        ax.set_yticklabels([f"{v}%" for v in yticks])
         ax.tick_params(axis="both", length=0, pad=6)
         ax.tick_params(axis="x", which="minor", length=3, color=t["grid"])
         ax.grid(which="major", color=t["grid"], lw=0.7)
         ax.set_axisbelow(True)
         for side in ("top", "right", "left"):
             ax.spines[side].set_visible(False)
-        ax.set_title(title or "Words timed within 50 ms (Acc@50ms) against speed, Buckeye",
+        ax.set_title(title or "Top 10 systems on Buckeye: words timed within 50 ms (Acc@50ms) against speed",
                      loc="left", color=t["ink"], fontsize=11, fontweight="bold", pad=30)
 
         for r in rows:
@@ -375,6 +379,8 @@ def accuracy_speed_plot(rows: List[Dict], path: str, theme: str = "light",
                for r in rows}
         taken = [(x - 9, y - 9, x + 9, y + 9) for x, y in pts.values()]
         frame = ax.get_window_extent(renderer)
+        rt = ax.transData.transform((1, y0))[0]  # keep labels off the real-time line
+        taken.append((rt - 3, frame.y0, rt + 3, frame.y1))
         for r in rows:
             x, y = pts[r["name"]]
             own = r["name"] in OWN
@@ -459,21 +465,26 @@ def noise_plot(data: Dict[str, Dict], path: str, theme: str = "light", top: int 
         plt.close(fig)
 
 
-def top_table(n: int = 5) -> str:
-    """Headline table: best configuration per system, ranked by Buckeye Acc@50ms."""
-    fb = {r["name"]: r for r in clean_rows("fluency_bank_stutter")}
-    out = ["| | System | Type | Buckeye Acc@50ms | FluencyBank Acc@50ms | Speed (× real time) |",
-           "| ---: | --- | --- | ---: | ---: | ---: |"]
-    seen = set()
+def top_rows(n: int = 10) -> List[Dict]:
+    """Best configuration per system on Buckeye, ranked by Acc@50ms."""
+    out, seen = [], set()
     for r in sorted(clean_rows("buckeye"), key=lambda r: -r["acc"]["50ms"]):
         if family(r["name"]) in seen or r["name"] in NOT_IN_HEADLINE:
             continue
         seen.add(family(r["name"]))
-        other = pct(fb[r["name"]]["acc"]["50ms"]) if r["name"] in fb else "–"
-        out.append(f"| {len(seen)} | {label(r['name'])} | {system_type(r)}, {kind(r)} "
-                   f"| {pct(r['acc']['50ms'])} | {other} | {fmt_speed(r['rtf'])} |")
-        if len(seen) == n:
+        out.append(r)
+        if len(out) == n:
             break
+    return out
+
+
+def top_table(n: int = 10) -> str:
+    """Headline table: the systems of top_rows with Buckeye MAE, Acc@50ms and speed."""
+    out = ["| | System | Type | MAE (ms) | Acc@50ms | Speed (× real time) |",
+           "| ---: | --- | --- | ---: | ---: | ---: |"]
+    for i, r in enumerate(top_rows(n), 1):
+        out.append(f"| {i} | {label(r['name'])} | {system_type(r)}, {kind(r)} "
+                   f"| {r['mae']:.1f} | {pct(r['acc']['50ms'])} | {fmt_speed(r['rtf'])} |")
     return "\n".join(out)
 
 
@@ -487,14 +498,15 @@ def main() -> None:
     headline_rows = [r for r in clean_rows("buckeye") if r["name"] not in NOT_IN_HEADLINE]
     speed_plot(headline_rows, os.path.join(ROOT, "docs", "speed_vs_mae_buckeye.png"))
     img = os.path.join(ROOT, "docs", "img")
+    top = top_rows()  # the hero chart shows the same systems as the README's top table
     os.makedirs(img, exist_ok=True)
     for theme in THEMES:
-        accuracy_speed_plot(headline_rows, os.path.join(img, f"accuracy_vs_speed_{theme}.png"), theme)
+        accuracy_speed_plot(top, os.path.join(img, f"accuracy_vs_speed_{theme}.png"), theme)
         noise_plot(noise, os.path.join(img, f"noise_robustness_{theme}.png"), theme)
     # 1280 x 640 image for the repository's social preview (Settings > Social preview).
-    accuracy_speed_plot(headline_rows, os.path.join(img, "social_preview.png"), "light",
+    accuracy_speed_plot(top, os.path.join(img, "social_preview.png"), "light",
                         figsize=(9.6, 4.8), dpi=1280 / 9.6,
-                        title="Nyra Speech Timing Benchmark: word timing accuracy against speed")
+                        title="Nyra Speech Timing Benchmark: top 10 systems, timing accuracy against speed")
 
     parts = ["# Full results\n",
              "Generated by `scripts/build_report.py`. See the README for metric definitions.\n"]

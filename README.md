@@ -30,42 +30,34 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/img/accuracy_vs_speed_dark.png">
-    <img src="docs/img/accuracy_vs_speed_light.png" alt="Share of words timed within 50 ms against processing speed for every system on Buckeye" width="860">
+    <img src="docs/img/accuracy_vs_speed_light.png" alt="Share of words timed within 50 ms against processing speed for the ten best systems on Buckeye" width="860">
   </picture>
 </p>
 
 ### Top systems
 
-Best configuration of each system, ranked on Buckeye. **Acc@50ms** is the share of words whose
-start and end are both within 50 ms of the hand-labelled reference.
+The ten best systems on Buckeye (best configuration of each), the same ten as in the chart.
+**MAE** is the mean absolute error of word start and end times, **Acc@50ms** the share of words
+whose start and end are both within 50 ms of the hand-labelled reference.
 
-| | System | Type | Buckeye Acc@50ms | FluencyBank Acc@50ms | Speed (× real time) |
+| | System | Type | MAE (ms) | Acc@50ms | Speed (× real time) |
 | ---: | --- | --- | ---: | ---: | ---: |
-| 1 | `nyra_fa` (nyra labs) | forced aligner, local | 90.7 | 70.4 | 600× |
-| 2 | `olign_v1.2.2` (Olewave) | forced aligner, hosted API | 87.9 | 54.2 | 5.0× |
-| 3 | `mfa` (MFA 3.3.9, `english_us_arpa` 3.0.0, wide beam) | forced aligner, local | 86.8 | 58.3 | 0.4× |
-| 4 | `fusealign` (Zyphra) | forced aligner, local | 83.2 | 82.2 | 752× |
-| 5 | `fish_transcribe_1_pro` (Fish Audio) | ASR system, hosted API | 75.8 | 49.2 | 21× |
+| 1 | `nyra_fa` (nyra labs) | forced aligner, local | 18.4 | 90.7 | 600× |
+| 2 | `olign_v1.2.2` (Olewave) | forced aligner, hosted API | 22.2 | 87.9 | 5.0× |
+| 3 | `mfa` (MFA 3.3.9, `english_us_arpa` 3.0.0, wide beam) | forced aligner, local | 25.3 | 86.8 | 0.4× |
+| 4 | `fusealign` (Zyphra) | forced aligner, local | 26.2 | 83.2 | 752× |
+| 5 | `fish_transcribe_1_pro` (Fish Audio) | ASR system, hosted API | 35.5 | 75.8 | 21× |
+| 6 | `qwen_fa` (Qwen) | forced aligner, local | 39.4 | 75.0 | 359× |
+| 7 | `crisperwhisper_2.0_large` (nyra labs) | ASR system, local | 38.8 | 66.1 | 35× |
+| 8 | `mwa_buckeye` (MLSpeech) | forced aligner, local | 108.7 | 58.9 | 0.8× |
+| 9 | `mwa_timit` (MLSpeech) | forced aligner, local | 143.2 | 51.3 | 0.8× |
+| 10 | `xai_grok_stt` (xAI) | ASR system, hosted API | 48.8 | 50.5 | 36× |
 
 All 24 rows, more metrics and the second test set are in the [leaderboard](#-leaderboard) below.
 
 <p align="center">
   ⭐ <b><a href="https://github.com/nyrahealth/nyra_speech_timing_benchmark">Star the repository</a> to follow new systems as we add them.</b>
 </p>
-
-### Who runs this
-
-[nyra labs](https://huggingface.co/nyralabs) builds this benchmark and has two systems on it (`nyra_fa` and
-`crisperwhisper_2.0_large`), so check our work:
-
-- **Every prediction is in the repository**, together with the raw responses of the hosted APIs,
-  so anyone can rescore every row with `nyra-timing score`.
-- **We lose in places, and the tables show it.** `fusealign` is clearly ahead on stuttered speech
-  (82.2 against 70.4 Acc@50ms) and in heavy noise (81.2 against 62.6 F1@50ms at 0 dB).
-  `olign_v1.2.2` has the best Acc@25ms and mIoU on Buckeye, and `fish_transcribe_1_pro` is the
-  best ASR system on both test sets.
-- **Every system runs through the same adapter interface and scorer**, and yours can too:
-  see [Add your system](#-add-your-system).
 
 ## 🆕 Latest additions
 
@@ -179,13 +171,6 @@ as errors). The chart shows the six best systems on clean audio.
 
 `mwa_timit` was trained on TIMIT (in-domain).
 
-
-
-</details>
-
-<details>
-<summary><b>F1@100ms, all systems (click to open)</b></summary>
-
 | System | clean | 30 dB | 20 dB | 10 dB | 5 dB | 0 dB |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | `nyra_fa` (nyra labs) | 86.5 | 86.5 | 86.7 | 84.5 | 79.0 | 62.6 |
@@ -214,7 +199,10 @@ as errors). The chart shows the six best systems on clean audio.
 | `whisperx` | 13.3 | 12.2 | 11.1 | 8.9 | 6.1 | 1.6 |
 | `canary` (NVIDIA) | 12.9 | 12.7 | 12.5 | 12.4 | 12.3 | 11.5 |
 
-**F1@100ms**
+</details>
+
+<details>
+<summary><b>F1@100ms, all systems (click to open)</b></summary>
 
 | System | clean | 30 dB | 20 dB | 10 dB | 5 dB | 0 dB |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
