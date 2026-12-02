@@ -30,13 +30,13 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/img/accuracy_vs_speed_dark.png">
-    <img src="docs/img/accuracy_vs_speed_light.png" alt="Share of words timed within 50 ms against processing speed for the ten best systems on Buckeye" width="860">
+    <img src="docs/img/accuracy_vs_speed_light.png" alt="Share of words timed within 50 ms against processing speed for every system on Buckeye" width="860">
   </picture>
 </p>
 
 ### Top systems
 
-The ten best systems on Buckeye (best configuration of each), the same ten as in the chart.
+The ten best systems on Buckeye (best configuration of each); the chart above shows all of them.
 **MAE** is the mean absolute error of word start and end times, **Acc@50ms** the share of words
 whose start and end are both within 50 ms of the hand-labelled reference.
 
