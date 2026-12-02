@@ -553,7 +553,8 @@ If you use the benchmark or its results, please cite it:
 ```bibtex
 @misc{nyra_speech_timing_benchmark,
   title        = {Nyra Speech Timing Benchmark},
-  author       = {{nyra labs}},
+  author       = {Wagner, Laurin},
+  organization = {nyra labs},
   year         = {2026},
   howpublished = {\url{https://github.com/nyrahealth/nyra_speech_timing_benchmark}}
 }
