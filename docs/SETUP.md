@@ -155,6 +155,7 @@ retries (except in `speed`).
 | `olign_v1` | Olewave `POST /olign/v1` (reference words as `transcript`), job polled every second, and words it reports as not spoken (`"spoken": false`, zero duration) count as missed | `OLIGN_KEY` |
 | `fish_transcribe_1_pro` | Fish Audio `POST /v1/asr`, header `model: transcribe-1-pro` | `FISH_API_KEY` |
 | `mai_transcribe_2` | OpenRouter `/audio/transcriptions`, `microsoft/mai-transcribe-2`, `transcribeStyle=verbatim` | `OPENROUTER_API_KEY` |
+| `mai_transcribe_2.5` | same endpoint and options, `microsoft/mai-transcribe-2.5` | `OPENROUTER_API_KEY` |
 | `assemblyai_u35_pro` | AssemblyAI async, `universal-3-5-pro` + verbatim prompt | `ASSEMBLYAI_API_KEY` |
 | `assemblyai_u2_disfl` | AssemblyAI async, `universal-2`, `disfluencies=true` | `ASSEMBLYAI_API_KEY` |
 | `cartesia_ink_whisper` | Cartesia batch `/stt`, `ink-whisper` | `CARTESIA_API_KEY` |

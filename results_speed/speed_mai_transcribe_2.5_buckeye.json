@@ -1,0 +1,13 @@
+{
+  "model": "mai_transcribe_2.5",
+  "dataset": "buckeye",
+  "num_clips": 100,
+  "num_errors": 0,
+  "audio_seconds": 1998.47,
+  "mean_clip_seconds": 19.98,
+  "rtf": 0.06617760068310667,
+  "median_latency_s": 0.5664258901961148,
+  "deployment": "hosted_api",
+  "device": "x86_64",
+  "date": "2026-12-04"
+}

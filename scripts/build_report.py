@@ -64,6 +64,7 @@ LABELS = {
     "fish_transcribe_1_pro": "`fish_transcribe_1_pro` (Fish Audio)",
     "xai_grok_stt": "`xai_grok_stt` (xAI)",
     "mai_transcribe_2": "`mai_transcribe_2` (Microsoft)",
+    "mai_transcribe_2.5": "`mai_transcribe_2.5` (Microsoft)",
     "assemblyai_u35_pro": "`assemblyai_u35_pro` (AssemblyAI)",
     "assemblyai_u2_disfl": "`assemblyai_u2_disfl` (AssemblyAI)",
     "cartesia_ink_whisper": "`cartesia_ink_whisper` (Cartesia)",
