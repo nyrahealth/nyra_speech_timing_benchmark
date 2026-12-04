@@ -131,6 +131,13 @@ def _make_mai_transcribe_2(**kwargs) -> TimingModel:
     return MaiTranscribeModel(**kwargs)
 
 
+def _make_mai_transcribe_25(**kwargs) -> TimingModel:
+    from .mai_transcribe_adapter import MaiTranscribeModel
+
+    kwargs.setdefault("model", "microsoft/mai-transcribe-2.5")
+    return MaiTranscribeModel(name="mai_transcribe_2.5", **kwargs)
+
+
 def _assemblyai(variant: str) -> Callable[..., TimingModel]:
     def make(**kwargs) -> TimingModel:
         from .assemblyai_adapter import AssemblyAIModel
@@ -180,6 +187,7 @@ MODEL_FACTORIES: Dict[str, Callable[..., TimingModel]] = {
     "deepgram_nova3": _hosted_stt("deepgram_nova3"),
     "cartesia_ink_whisper": _hosted_stt("cartesia_ink_whisper"),
     "mai_transcribe_2": _make_mai_transcribe_2,
+    "mai_transcribe_2.5": _make_mai_transcribe_25,
     "assemblyai_u35_pro": _assemblyai("assemblyai_u35_pro"),
     "assemblyai_u2_disfl": _assemblyai("assemblyai_u2_disfl"),
     "fish_transcribe_1_pro": _make_fish_transcribe_1_pro,
@@ -210,6 +218,7 @@ MODEL_IS_FORCED_ALIGNER: Dict[str, bool] = {
     "deepgram_nova3": False,
     "cartesia_ink_whisper": False,
     "mai_transcribe_2": False,
+    "mai_transcribe_2.5": False,
     "assemblyai_u35_pro": False,
     "assemblyai_u2_disfl": False,
     "fish_transcribe_1_pro": False,
@@ -225,6 +234,7 @@ HOSTED_MODELS = frozenset(
         "deepgram_nova3",
         "cartesia_ink_whisper",
         "mai_transcribe_2",
+        "mai_transcribe_2.5",
         "assemblyai_u35_pro",
         "assemblyai_u2_disfl",
         "fish_transcribe_1_pro",

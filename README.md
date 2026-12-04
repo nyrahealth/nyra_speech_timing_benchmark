@@ -2,12 +2,12 @@
 
 <p align="center">
   <b>How precisely do speech systems place word boundaries?</b><br>
-  25 forced aligners, ASR models and hosted speech APIs, scored against hand-labelled word times.
+  26 forced aligners, ASR models and hosted speech APIs, scored against hand-labelled word times.
 </p>
 
 <p align="center">
   <a href="https://github.com/nyrahealth/nyra_speech_timing_benchmark/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/nyrahealth/nyra_speech_timing_benchmark?style=flat&logo=github&label=stars&color=2f46ff"></a>
-  <img alt="25 systems" src="https://img.shields.io/badge/systems-25-2f46ff">
+  <img alt="26 systems" src="https://img.shields.io/badge/systems-26-2f46ff">
   <img alt="Test sets" src="https://img.shields.io/badge/test%20sets-Buckeye%20%C2%B7%20FluencyBank%20%C2%B7%20TIMIT-0a1650">
   <a href="https://github.com/nyrahealth/nyra_speech_timing_benchmark/commits/main"><img alt="Last update" src="https://img.shields.io/github/last-commit/nyrahealth/nyra_speech_timing_benchmark?label=updated&color=0a1650"></a>
   <a href="#-add-your-system"><img alt="New systems welcome" src="https://img.shields.io/badge/new%20systems-welcome-1baf7a"></a>
@@ -50,14 +50,14 @@ audio these systems meet in real use, so it sets the order of the leaderboard.
 | 2 | `olign_v1.2.2` (Olewave) | forced aligner, hosted API | 22.2 | 87.9 | 5.0× |
 | 3 | `mfa` (MFA 3.3.9, `english_us_arpa` 3.0.0, wide beam) | forced aligner, local | 25.3 | 86.8 | 0.4× |
 | 4 | `fusealign` (Zyphra) | forced aligner, local | 26.2 | 83.2 | 752× |
-| 5 | `fish_transcribe_1_pro` (Fish Audio) | ASR system, hosted API | 35.5 | 75.8 | 21× |
-| 6 | `qwen_fa` (Qwen) | forced aligner, local | 39.4 | 75.0 | 359× |
-| 7 | `crisperwhisper_2.0_large` (nyra labs) | ASR system, local | 38.8 | 66.1 | 35× |
-| 8 | `mwa_buckeye` (MLSpeech) | forced aligner, local | 108.7 | 58.9 | 0.8× |
-| 9 | `mwa_timit` (MLSpeech) | forced aligner, local | 143.2 | 51.3 | 0.8× |
-| 10 | `xai_grok_stt` (xAI) | ASR system, hosted API | 48.8 | 50.5 | 36× |
+| 5 | `mai_transcribe_2.5` (Microsoft) | ASR system, hosted API | 22.7 | 82.4 | 15× |
+| 6 | `fish_transcribe_1_pro` (Fish Audio) | ASR system, hosted API | 35.5 | 75.8 | 21× |
+| 7 | `qwen_fa` (Qwen) | forced aligner, local | 39.4 | 75.0 | 359× |
+| 8 | `crisperwhisper_2.0_large` (nyra labs) | ASR system, local | 38.8 | 66.1 | 35× |
+| 9 | `mwa_buckeye` (MLSpeech) | forced aligner, local | 108.7 | 58.9 | 0.8× |
+| 10 | `mwa_timit` (MLSpeech) | forced aligner, local | 143.2 | 51.3 | 0.8× |
 
-All 24 rows, more metrics and the second test set are in the [leaderboard](#-leaderboard) below.
+All 25 rows, more metrics and the second test set are in the [leaderboard](#-leaderboard) below.
 
 <p align="center">
   ⭐ <b><a href="https://github.com/nyrahealth/nyra_speech_timing_benchmark">Star the repository</a> to follow new systems as we add them.</b>
@@ -67,6 +67,7 @@ All 24 rows, more metrics and the second test set are in the [leaderboard](#-lea
 
 | Date | What changed |
 | --- | --- |
+| 4 Dec 2026 | `mai_transcribe_2.5` (Microsoft MAI-Transcribe-2.5 via OpenRouter) added on all three test sets: 82.4 Acc@50ms on Buckeye, the best ASR system so far. |
 | 1 Dec 2026 | `nyra_fa` re-evaluated with `nyra-forced-aligner` 0.3.0. Olign re-evaluated with service version 1.2.2; words it reports as not spoken now count as missed. F1@100ms noise table. Dutch (`ifa_nl`) and French (`rhapsodie_fr`) test sets with their preparation scripts. |
 | 19 Nov 2026 | FuseAlign re-evaluated with the `ns4-step60000` checkpoint, now also on FluencyBank. MFA `english_us_arpa` rows added. |
 | 11 Nov 2026 | FuseAlign (Zyphra) added. |
@@ -96,6 +97,7 @@ and medians are in [`docs/RESULTS.md`](docs/RESULTS.md).
 | `mfa` (MFA 3.3.9, `english_us_arpa` 3.0.0, wide beam) | forced aligner | local | 99.9 | 25.3 | 82.6 | 61.4 | 86.8 | 95.7 | 98.3 | 0.4× |
 | `mfa` (MFA 3.3.9, `english_us_arpa` 3.0.0, default beam) | forced aligner | local | 99.4 | 49.2 | 81.0 | 60.1 | 84.9 | 93.8 | 96.5 | 0.3× |
 | `fusealign` (Zyphra) | forced aligner | local | 100.0 | 26.2 | 78.1 | 39.3 | 83.2 | 97.4 | 99.4 | 752× |
+| `mai_transcribe_2.5` (Microsoft) | ASR system | hosted API | 91.8 | 22.7 | 80.5 | 53.1 | 82.4 | 95.4 | 98.8 | 15× |
 | `mfa` (MFA 3.3.9, `english_mfa` 3.1.0, wide beam) | forced aligner | local | 99.9 | 35.7 | 79.0 | 53.0 | 79.1 | 92.1 | 96.8 | 0.8× |
 | `mfa` (MFA 3.3.9, `english_mfa` 3.1.0, default beam) | forced aligner | local | 98.7 | 48.9 | 78.2 | 52.5 | 78.3 | 91.2 | 95.9 | 0.9× |
 | `fish_transcribe_1_pro` (Fish Audio) | ASR system | hosted API | 93.2 | 35.5 | 71.9 | 28.9 | 75.8 | 94.9 | 98.4 | 21× |
@@ -125,6 +127,7 @@ and medians are in [`docs/RESULTS.md`](docs/RESULTS.md).
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | `fusealign` (Zyphra) | forced aligner | local | 100.0 | 65.2 | 82.8 | 68.2 | 82.2 | 88.8 | 92.9 | 752× |
 | `nyra_fa` (nyra labs) | forced aligner | local | 99.9 | 73.7 | 74.3 | 34.4 | 70.4 | 87.3 | 93.2 | 600× |
+| `mai_transcribe_2.5` (Microsoft) | ASR system | hosted API | 88.0 | 57.1 | 75.2 | 33.5 | 66.8 | 84.6 | 93.1 | 15× |
 | `mfa` (MFA 3.3.9, `english_us_arpa` 3.0.0, wide beam) | forced aligner | local | 100.0 | 121.5 | 67.1 | 28.8 | 58.3 | 76.3 | 85.7 | 0.4× |
 | `mfa` (MFA 3.3.9, `english_us_arpa` 3.0.0, default beam) | forced aligner | local | 91.2 | 189.0 | 66.3 | 28.5 | 57.6 | 75.4 | 84.3 | 0.3× |
 | `olign_v1.2.2` (Olewave) | forced aligner | hosted API | 96.1 | 156.5 | 64.9 | 25.8 | 54.2 | 72.6 | 83.0 | 5.0× |
@@ -188,6 +191,7 @@ as errors). The chart shows the six best systems on clean audio.
 | `olign_v1.2.2` (Olewave) | 86.1 | 86.4 | 84.9 | 79.8 | 66.1 | 32.7 |
 | `mfa` (MFA 3.3.9, `english_us_arpa` 3.0.0, wide beam) | 84.5 | 85.7 | 81.5 | 59.1 | 40.2 | 19.9 |
 | `mfa` (MFA 3.3.9, `english_us_arpa` 3.0.0, default beam) | 84.4 | 85.8 | 81.5 | 58.9 | 39.5 | 17.3 |
+| `mai_transcribe_2.5` (Microsoft) | 81.9 | 82.5 | 82.7 | 82.1 | 80.7 | 76.4 |
 | `fusealign` (Zyphra) | 80.6 | 82.6 | 82.7 | 82.9 | 82.3 | 81.2 |
 | `mfa` (MFA 3.3.9, `english_mfa` 3.1.0, wide beam) | 77.7 | 76.9 | 64.0 | 34.0 | 16.2 | 4.2 |
 | `mfa` (MFA 3.3.9, `english_mfa` 3.1.0, default beam) | 77.6 | 76.7 | 63.9 | 33.8 | 14.0 | 2.2 |
@@ -221,6 +225,7 @@ as errors). The chart shows the six best systems on clean audio.
 | `olign_v1.2.2` (Olewave) | 96.9 | 96.8 | 96.7 | 94.3 | 84.9 | 51.6 |
 | `mfa` (MFA 3.3.9, `english_us_arpa` 3.0.0, wide beam) | 96.9 | 96.7 | 93.7 | 80.8 | 63.7 | 37.9 |
 | `mfa` (MFA 3.3.9, `english_us_arpa` 3.0.0, default beam) | 96.8 | 96.7 | 93.7 | 80.6 | 61.9 | 31.6 |
+| `mai_transcribe_2.5` (Microsoft) | 96.3 | 96.4 | 96.5 | 96.0 | 95.6 | 91.9 |
 | `fusealign` (Zyphra) | 96.2 | 97.3 | 97.3 | 97.1 | 96.8 | 96.4 |
 | `mfa` (MFA 3.3.9, `english_mfa` 3.1.0, wide beam) | 94.6 | 92.6 | 83.2 | 58.8 | 34.3 | 12.2 |
 | `mfa` (MFA 3.3.9, `english_mfa` 3.1.0, default beam) | 94.5 | 92.4 | 82.9 | 58.2 | 28.4 | 5.8 |
@@ -289,7 +294,7 @@ Exact definitions are in [Metric definitions](#-metric-definitions).
 ## 🧪 Systems evaluated
 
 <details>
-<summary><b>All 25 systems with model and API versions (click to open)</b></summary>
+<summary><b>All 26 systems with model and API versions (click to open)</b></summary>
 
 | System | Type | Model / API | Deployment |
 | --- | --- | --- | --- |
@@ -314,6 +319,7 @@ Exact definitions are in [Metric definitions](#-metric-definitions).
 | `fish_transcribe_1_pro` (Fish Audio) | ASR system | Fish Audio `transcribe-1-pro` | hosted API |
 | `xai_grok_stt` (xAI) | ASR system | xAI Grok STT | hosted API |
 | `mai_transcribe_2` (Microsoft) | ASR system | `microsoft/mai-transcribe-2` (OpenRouter, verbatim) | hosted API |
+| `mai_transcribe_2.5` (Microsoft) | ASR system | `microsoft/mai-transcribe-2.5` (OpenRouter, verbatim) | hosted API |
 | `assemblyai_u35_pro` (AssemblyAI) | ASR system | AssemblyAI `universal-3-5-pro` + verbatim prompt | hosted API |
 | `assemblyai_u2_disfl` (AssemblyAI) | ASR system | AssemblyAI `universal-2`, `disfluencies=true` | hosted API |
 | `cartesia_ink_whisper` (Cartesia) | ASR system | Cartesia `ink-whisper`, batch `/stt` (returns back-to-back words: no pauses, first word from the start of the clip) | hosted API |

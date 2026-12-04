@@ -1,7 +1,7 @@
-"""Microsoft MAI-Transcribe-2 via OpenRouter.
+"""Microsoft MAI-Transcribe-2 and 2.5 via OpenRouter.
 
 ``POST https://openrouter.ai/api/v1/audio/transcriptions`` with
-``model=microsoft/mai-transcribe-2``, base64 audio, ``response_format=
+``model=microsoft/mai-transcribe-2`` (or ``-2.5``), base64 audio, ``response_format=
 verbose_json`` and ``timestamp_granularities=["word"]`` returns
 ``words: [{word, start, end}]`` (seconds). The Azure passthrough option
 ``enhancedMode.modelOptions.transcribeStyle="verbatim"`` keeps fillers and false
@@ -20,7 +20,7 @@ from typing import Dict, List, Optional, Sequence, Tuple
 from .base import PredictItem, TimingModel
 
 API_URL = "https://openrouter.ai/api/v1/audio/transcriptions"
-_RETRY_STATUS = {408, 409, 425, 429, 500, 502, 503, 504}
+_RETRY_STATUS = {408, 409, 425, 429, 500, 502, 503, 504, 520, 522, 524}
 
 
 class MaiTranscribeModel(TimingModel):
@@ -34,6 +34,7 @@ class MaiTranscribeModel(TimingModel):
         max_workers: int = 8,
         max_retries: int = 5,
         timeout: float = 300.0,
+        name: str = "mai_transcribe_2",
     ):
         import requests
 
@@ -44,7 +45,7 @@ class MaiTranscribeModel(TimingModel):
         self.model = model
         self.language = language
         self.style = style
-        self.name = "mai_transcribe_2"
+        self.name = name
         self.max_workers = max_workers
         self.max_retries = max_retries
         self.timeout = timeout
