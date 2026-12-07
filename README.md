@@ -2,12 +2,12 @@
 
 <p align="center">
   <b>How precisely do speech systems place word boundaries?</b><br>
-  30 forced aligners, ASR models and hosted speech APIs, scored against hand-labelled word times.
+  31 forced aligners, ASR models and hosted speech APIs, scored against hand-labelled word times.
 </p>
 
 <p align="center">
   <a href="https://github.com/nyrahealth/nyra_speech_timing_benchmark/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/nyrahealth/nyra_speech_timing_benchmark?style=flat&logo=github&label=stars&color=2f46ff"></a>
-  <img alt="30 systems" src="https://img.shields.io/badge/systems-30-2f46ff">
+  <img alt="31 systems" src="https://img.shields.io/badge/systems-31-2f46ff">
   <img alt="Test sets" src="https://img.shields.io/badge/test%20sets-Buckeye%20%C2%B7%20FluencyBank%20%C2%B7%20TIMIT-0a1650">
   <a href="https://github.com/nyrahealth/nyra_speech_timing_benchmark/commits/main"><img alt="Last update" src="https://img.shields.io/github/last-commit/nyrahealth/nyra_speech_timing_benchmark?label=updated&color=0a1650"></a>
   <a href="#-add-your-system"><img alt="New systems welcome" src="https://img.shields.io/badge/new%20systems-welcome-1baf7a"></a>
@@ -73,7 +73,7 @@ audio these systems meet in real use, so it sets the order of the leaderboard.
 | 5 | `crisperwhisper_2.0_large` (nyra labs) | local | 93.2 | 38.8 | 66.1 | 35× |
 <!-- /table -->
 
-All 29 rows, more metrics and the second test set are in the [leaderboard](#-leaderboard) below.
+All 30 rows, more metrics and the second test set are in the [leaderboard](#-leaderboard) below.
 
 <p align="center">
   ⭐ <b><a href="https://github.com/nyrahealth/nyra_speech_timing_benchmark">Star the repository</a> to follow new systems as we add them.</b>
@@ -83,6 +83,7 @@ All 29 rows, more metrics and the second test set are in the [leaderboard](#-lea
 
 | Date | What changed |
 | --- | --- |
+| 7 Dec 2026 | `granite_speech_4.1_2b_plus` (IBM Granite Speech 4.1 2B Plus) added on all three test sets: 80.0 Acc@50ms on TIMIT, 27.7 on Buckeye, where its word times drift on clips longer than a few seconds. |
 | 7 Dec 2026 | Leaderboard split into forced aligners and ASR systems. Cohere Transcribe 2.0 and 2.0 Nano added, each as forced aligner (88.0 and 87.3 Acc@50ms on Buckeye) and as ASR system (89.5 and 89.3, the best ASR systems so far). |
 | 4 Dec 2026 | `mai_transcribe_2.5` (Microsoft MAI-Transcribe-2.5 via OpenRouter) added on all three test sets: 82.4 Acc@50ms on Buckeye, the best ASR system so far. |
 | 1 Dec 2026 | `nyra_fa` re-evaluated with `nyra-forced-aligner` 0.3.0. Olign re-evaluated with service version 1.2.2; words it reports as not spoken now count as missed. F1@100ms noise table. Dutch (`ifa_nl`) and French (`rhapsodie_fr`) test sets with their preparation scripts. |
@@ -147,6 +148,7 @@ processes one clip. Column definitions are in
 | `nemotron_transcribe` (NVIDIA) | local | 93.8 | 60.1 | 60.4 | 10.5 | 33.4 | 72.5 | 93.5 | 20× |
 | `mai_transcribe_2` (Microsoft) | hosted API | 91.7 | 54.4 | 56.0 | 8.9 | 31.0 | 73.2 | 98.1 | 22× |
 | `assemblyai_u35_pro` (AssemblyAI) | hosted API | 88.7 | 68.1 | 53.6 | 8.9 | 30.9 | 74.6 | 95.8 | 4.4× |
+| `granite_speech_4.1_2b_plus` (IBM) | local | 91.9 | 283.5 | 36.9 | 14.9 | 27.7 | 41.6 | 61.8 | 1.0× |
 | `deepgram_nova3` (Deepgram) | hosted API | 92.7 | 87.6 | 49.5 | 3.8 | 14.8 | 50.9 | 89.5 | 65× |
 | `canary` (NVIDIA) | local | 88.2 | 107.2 | 30.4 | 2.7 | 10.0 | 33.6 | 79.6 | 18× |
 | `whisperx` | local | 88.1 | 89.8 | 42.0 | 1.0 | 8.7 | 54.0 | 93.7 | 30× |
@@ -193,6 +195,7 @@ processes one clip. Column definitions are in
 | `nemotron_transcribe` (NVIDIA) | local | 86.1 | 95.9 | 61.4 | 9.1 | 32.7 | 64.5 | 82.8 | 20× |
 | `mai_transcribe_2` (Microsoft) | hosted API | 87.4 | 79.1 | 58.5 | 9.6 | 30.5 | 66.5 | 90.9 | 22× |
 | `assemblyai_u35_pro` (AssemblyAI) | hosted API | 81.0 | 138.2 | 51.2 | 6.9 | 24.3 | 58.8 | 83.5 | 4.4× |
+| `granite_speech_4.1_2b_plus` (IBM) | local | 83.1 | 477.2 | 35.8 | 10.5 | 24.1 | 37.2 | 54.6 | 1.0× |
 | `cartesia_ink_whisper` (Cartesia) | hosted API | 76.8 | 578.4 | 44.9 | 4.4 | 18.4 | 41.5 | 60.8 | 73× |
 | `whisperx` | local | 74.6 | 171.8 | 44.6 | 2.8 | 9.0 | 47.9 | 80.5 | 30× |
 | `canary` (NVIDIA) | local | 77.9 | 135.2 | 31.1 | 2.0 | 8.5 | 29.1 | 72.0 | 18× |
@@ -232,7 +235,7 @@ as errors). The chart shows the six best systems on clean audio.
 <details>
 <summary><b>F1@50ms, all systems (click to open)</b></summary>
 
-`mwa_timit` was trained on TIMIT (in-domain).
+`mwa_timit` was trained on TIMIT (in-domain); TIMIT is also part of the timestamp training data of `granite_speech_4.1_2b_plus`.
 
 **🎯 Forced aligners**
 
@@ -265,6 +268,7 @@ as errors). The chart shows the six best systems on clean audio.
 | `cohere_transcribe_2_asr` (Cohere) | 87.5 | 87.3 | 86.9 | 84.6 | 81.1 | 72.8 |
 | `cohere_transcribe_2_nano_asr` (Cohere) | 87.3 | 87.3 | 86.8 | 84.5 | 80.7 | 72.3 |
 | `mai_transcribe_2.5` (Microsoft) | 81.9 | 82.5 | 82.7 | 82.1 | 80.7 | 76.4 |
+| `granite_speech_4.1_2b_plus` (IBM) | 78.2 | 81.1 | 82.9 | 81.4 | 77.4 | 67.8 |
 | `fish_transcribe_1_pro` (Fish Audio) | 69.5 | 71.2 | 70.3 | 53.6 | 30.7 | 12.1 |
 | `crisperwhisper_2.0_large` (nyra labs) | 69.3 | 69.1 | 66.2 | 58.8 | 46.4 | 13.6 |
 | `xai_grok_stt` (xAI) | 50.4 | 50.2 | 49.7 | 48.7 | 46.2 | 38.3 |
@@ -314,6 +318,7 @@ as errors). The chart shows the six best systems on clean audio.
 | `cohere_transcribe_2_asr` (Cohere) | 96.9 | 96.7 | 96.5 | 95.3 | 93.6 | 87.4 |
 | `cohere_transcribe_2_nano_asr` (Cohere) | 96.1 | 96.1 | 95.8 | 94.6 | 92.1 | 84.5 |
 | `mai_transcribe_2.5` (Microsoft) | 96.3 | 96.4 | 96.5 | 96.0 | 95.6 | 91.9 |
+| `granite_speech_4.1_2b_plus` (IBM) | 94.8 | 95.0 | 94.8 | 93.5 | 90.7 | 82.9 |
 | `fish_transcribe_1_pro` (Fish Audio) | 93.7 | 94.0 | 93.1 | 82.2 | 60.5 | 32.5 |
 | `crisperwhisper_2.0_large` (nyra labs) | 90.2 | 89.9 | 86.2 | 79.6 | 65.4 | 22.2 |
 | `xai_grok_stt` (xAI) | 91.6 | 91.3 | 91.1 | 89.0 | 84.8 | 71.0 |
@@ -373,7 +378,7 @@ Exact definitions are in [Metric definitions](#-metric-definitions).
 ## 🧪 Systems evaluated
 
 <details>
-<summary><b>All 30 systems with model and API versions (click to open)</b></summary>
+<summary><b>All 31 systems with model and API versions (click to open)</b></summary>
 
 | System | Type | Model / API | Deployment |
 | --- | --- | --- | --- |
@@ -398,6 +403,7 @@ Exact definitions are in [Metric definitions](#-metric-definitions).
 | `canary` (NVIDIA) | ASR system | `nvidia/canary-1b-v2` | local |
 | `cohere_transcribe_2_asr` (Cohere) | ASR system | Cohere Transcribe 2.0 (pre-release checkpoint) | local |
 | `cohere_transcribe_2_nano_asr` (Cohere) | ASR system | Cohere Transcribe 2.0 Nano (pre-release checkpoint) | local |
+| `granite_speech_4.1_2b_plus` (IBM) | ASR system | `ibm-granite/granite-speech-4.1-2b-plus` in transformers, timestamp prompt, greedy decoding, `repetition_penalty=1.0`; TIMIT is part of its timestamp training data | local |
 | `nemotron_transcribe` (NVIDIA) | ASR system | `nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B-FP8` in vLLM, NVIDIA's verbatim prompt, word times from its CTC timestamp head | local |
 | `fish_transcribe_1_pro` (Fish Audio) | ASR system | Fish Audio `transcribe-1-pro` | hosted API |
 | `xai_grok_stt` (xAI) | ASR system | xAI Grok STT | hosted API |

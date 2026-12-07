@@ -22,6 +22,7 @@ nyra-timing run --dataset timit --model mfa --num-samples 50 --out results/ --sa
 | --- | --- | --- | --- |
 | `whisperx` | ASR + alignment | `large-v3-turbo` + wav2vec2 | `whisperx` |
 | `canary` | free ASR w/ timestamps | `nvidia/canary-1b-v2` | `nemo_toolkit[asr]` |
+| `granite_speech_plus` | free ASR w/ timestamps | `ibm-granite/granite-speech-4.1-2b-plus` | `transformers>=5.19`, `soundfile` |
 | `nemotron_transcribe` | free ASR w/ timestamps | `nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B-FP8` | a vLLM server with NeMo Speech (see below) |
 | `nemo_fa` | forced aligner | `stt_en_conformer_ctc_large` | `nemo_toolkit[asr]` |
 | `ctc_segmentation` | forced aligner | `wav2vec2-base-960h` | `torchaudio`, `ctc-segmentation` |
@@ -39,7 +40,7 @@ nyra-timing run --dataset timit --model mfa --num-samples 50 --out results/ --sa
 **Forced aligners** (`nemo_fa`, `ctc_segmentation`, `qwen_fa`, `mfa`,
 `nyra_fa`, `mms_fa`, `fusealign`, `mwa_*`) consume the
 ground-truth words and only predict their timings; the `run` command passes the
-reference text automatically. **Free ASR** models (`whisperx`, `canary`, `nemotron_transcribe`,
+reference text automatically. **Free ASR** models (`whisperx`, `canary`, `granite_speech_plus`, `nemotron_transcribe`,
 `crisperwhisper`) emit their own words, which are then text-aligned to the
 ground truth before scoring. `crisperwhisper` reads per-word times off the
 decoder cross-attention via a Viterbi over the encoder frames, with the
