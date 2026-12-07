@@ -1,0 +1,13 @@
+{
+  "model": "cohere_transcribe_2_fa",
+  "dataset": "buckeye",
+  "num_clips": 100,
+  "num_errors": 0,
+  "audio_seconds": 1998.47,
+  "mean_clip_seconds": 19.98,
+  "rtf": 0.0071346058831792385,
+  "median_latency_s": 0.13517016312107444,
+  "deployment": "local",
+  "device": "NVIDIA L40",
+  "date": "2026-12-01"
+}

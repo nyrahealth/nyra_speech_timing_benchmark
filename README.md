@@ -2,12 +2,12 @@
 
 <p align="center">
   <b>How precisely do speech systems place word boundaries?</b><br>
-  26 forced aligners, ASR models and hosted speech APIs, scored against hand-labelled word times.
+  30 forced aligners, ASR models and hosted speech APIs, scored against hand-labelled word times.
 </p>
 
 <p align="center">
   <a href="https://github.com/nyrahealth/nyra_speech_timing_benchmark/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/nyrahealth/nyra_speech_timing_benchmark?style=flat&logo=github&label=stars&color=2f46ff"></a>
-  <img alt="26 systems" src="https://img.shields.io/badge/systems-26-2f46ff">
+  <img alt="30 systems" src="https://img.shields.io/badge/systems-30-2f46ff">
   <img alt="Test sets" src="https://img.shields.io/badge/test%20sets-Buckeye%20%C2%B7%20FluencyBank%20%C2%B7%20TIMIT-0a1650">
   <a href="https://github.com/nyrahealth/nyra_speech_timing_benchmark/commits/main"><img alt="Last update" src="https://img.shields.io/github/last-commit/nyrahealth/nyra_speech_timing_benchmark?label=updated&color=0a1650"></a>
   <a href="#-add-your-system"><img alt="New systems welcome" src="https://img.shields.io/badge/new%20systems-welcome-1baf7a"></a>
@@ -47,17 +47,17 @@ audio these systems meet in real use, so it sets the order of the leaderboard.
 | | System | Type | MAE (ms) | Acc@50ms | Speed (× real time) |
 | ---: | --- | --- | ---: | ---: | ---: |
 | 1 | `nyra_fa` (nyra labs) | forced aligner, local | 18.4 | 90.7 | 600× |
-| 2 | `olign_v1.2.2` (Olewave) | forced aligner, hosted API | 22.2 | 87.9 | 5.0× |
-| 3 | `mfa` (MFA 3.3.9, `english_us_arpa` 3.0.0, wide beam) | forced aligner, local | 25.3 | 86.8 | 0.4× |
-| 4 | `fusealign` (Zyphra) | forced aligner, local | 26.2 | 83.2 | 752× |
-| 5 | `mai_transcribe_2.5` (Microsoft) | ASR system, hosted API | 22.7 | 82.4 | 15× |
-| 6 | `fish_transcribe_1_pro` (Fish Audio) | ASR system, hosted API | 35.5 | 75.8 | 21× |
-| 7 | `qwen_fa` (Qwen) | forced aligner, local | 39.4 | 75.0 | 359× |
-| 8 | `crisperwhisper_2.0_large` (nyra labs) | ASR system, local | 38.8 | 66.1 | 35× |
-| 9 | `mwa_buckeye` (MLSpeech) | forced aligner, local | 108.7 | 58.9 | 0.8× |
-| 10 | `mwa_timit` (MLSpeech) | forced aligner, local | 143.2 | 51.3 | 0.8× |
+| 2 | `cohere_transcribe_2_asr` (Cohere) | ASR system, local | 17.1 | 89.5 | 9.7× |
+| 3 | `cohere_transcribe_2_nano_asr` (Cohere) | ASR system, local | 17.1 | 89.3 | 16× |
+| 4 | `cohere_transcribe_2_fa` (Cohere) | forced aligner, local | 20.2 | 88.0 | 140× |
+| 5 | `olign_v1.2.2` (Olewave) | forced aligner, hosted API | 22.2 | 87.9 | 5.0× |
+| 6 | `cohere_transcribe_2_nano_fa` (Cohere) | forced aligner, local | 20.9 | 87.3 | 209× |
+| 7 | `mfa` (MFA 3.3.9, `english_us_arpa` 3.0.0, wide beam) | forced aligner, local | 25.3 | 86.8 | 0.4× |
+| 8 | `fusealign` (Zyphra) | forced aligner, local | 26.2 | 83.2 | 752× |
+| 9 | `mai_transcribe_2.5` (Microsoft) | ASR system, hosted API | 22.7 | 82.4 | 15× |
+| 10 | `fish_transcribe_1_pro` (Fish Audio) | ASR system, hosted API | 35.5 | 75.8 | 21× |
 
-All 25 rows, more metrics and the second test set are in the [leaderboard](#-leaderboard) below.
+All 29 rows, more metrics and the second test set are in the [leaderboard](#-leaderboard) below.
 
 <p align="center">
   ⭐ <b><a href="https://github.com/nyrahealth/nyra_speech_timing_benchmark">Star the repository</a> to follow new systems as we add them.</b>
@@ -67,6 +67,7 @@ All 25 rows, more metrics and the second test set are in the [leaderboard](#-lea
 
 | Date | What changed |
 | --- | --- |
+| 7 Dec 2026 | Cohere Transcribe 2.0 and 2.0 Nano added, each as ASR system and as forced aligner: 89.5 Acc@50ms on Buckeye as ASR, the best ASR system so far. |
 | 4 Dec 2026 | `mai_transcribe_2.5` (Microsoft MAI-Transcribe-2.5 via OpenRouter) added on all three test sets: 82.4 Acc@50ms on Buckeye, the best ASR system so far. |
 | 1 Dec 2026 | `nyra_fa` re-evaluated with `nyra-forced-aligner` 0.3.0. Olign re-evaluated with service version 1.2.2; words it reports as not spoken now count as missed. F1@100ms noise table. Dutch (`ifa_nl`) and French (`rhapsodie_fr`) test sets with their preparation scripts. |
 | 19 Nov 2026 | FuseAlign re-evaluated with the `ns4-step60000` checkpoint, now also on FluencyBank. MFA `english_us_arpa` rows added. |
@@ -93,7 +94,11 @@ and medians are in [`docs/RESULTS.md`](docs/RESULTS.md).
 | System | Type | Deployment | Word recall | MAE (ms) | mIoU | Acc@25ms | Acc@50ms | Acc@100ms | Acc@200ms | Speed (× real time) |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | `nyra_fa` (nyra labs) | forced aligner | local | 100.0 | 18.4 | 83.4 | 65.7 | 90.7 | 97.9 | 99.4 | 600× |
+| `cohere_transcribe_2_asr` (Cohere) | ASR system | local | 93.4 | 17.1 | 84.1 | 66.9 | 89.5 | 97.8 | 99.5 | 9.7× |
+| `cohere_transcribe_2_nano_asr` (Cohere) | ASR system | local | 93.2 | 17.1 | 84.2 | 66.7 | 89.3 | 97.9 | 99.6 | 16× |
+| `cohere_transcribe_2_fa` (Cohere) | forced aligner | local | 100.0 | 20.2 | 83.1 | 65.7 | 88.0 | 96.6 | 99.0 | 140× |
 | `olign_v1.2.2` (Olewave) | forced aligner | hosted API | 99.9 | 22.2 | 85.7 | 69.9 | 87.9 | 95.4 | 98.0 | 5.0× |
+| `cohere_transcribe_2_nano_fa` (Cohere) | forced aligner | local | 100.0 | 20.9 | 82.9 | 65.0 | 87.3 | 96.3 | 98.8 | 209× |
 | `mfa` (MFA 3.3.9, `english_us_arpa` 3.0.0, wide beam) | forced aligner | local | 99.9 | 25.3 | 82.6 | 61.4 | 86.8 | 95.7 | 98.3 | 0.4× |
 | `mfa` (MFA 3.3.9, `english_us_arpa` 3.0.0, default beam) | forced aligner | local | 99.4 | 49.2 | 81.0 | 60.1 | 84.9 | 93.8 | 96.5 | 0.3× |
 | `fusealign` (Zyphra) | forced aligner | local | 100.0 | 26.2 | 78.1 | 39.3 | 83.2 | 97.4 | 99.4 | 752× |
@@ -126,6 +131,10 @@ and medians are in [`docs/RESULTS.md`](docs/RESULTS.md).
 | System | Type | Deployment | Word recall | MAE (ms) | mIoU | Acc@25ms | Acc@50ms | Acc@100ms | Acc@200ms | Speed (× real time) |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | `fusealign` (Zyphra) | forced aligner | local | 100.0 | 65.2 | 82.8 | 68.2 | 82.2 | 88.8 | 92.9 | 752× |
+| `cohere_transcribe_2_nano_asr` (Cohere) | ASR system | local | 86.8 | 44.5 | 79.7 | 45.5 | 79.4 | 91.9 | 96.4 | 16× |
+| `cohere_transcribe_2_asr` (Cohere) | ASR system | local | 90.2 | 47.6 | 78.4 | 42.8 | 77.0 | 91.1 | 95.7 | 9.7× |
+| `cohere_transcribe_2_nano_fa` (Cohere) | forced aligner | local | 100.0 | 65.8 | 75.4 | 41.6 | 73.5 | 86.7 | 92.2 | 209× |
+| `cohere_transcribe_2_fa` (Cohere) | forced aligner | local | 100.0 | 66.0 | 75.2 | 40.0 | 72.9 | 87.1 | 92.7 | 140× |
 | `nyra_fa` (nyra labs) | forced aligner | local | 99.9 | 73.7 | 74.3 | 34.4 | 70.4 | 87.3 | 93.2 | 600× |
 | `mai_transcribe_2.5` (Microsoft) | ASR system | hosted API | 88.0 | 57.1 | 75.2 | 33.5 | 66.8 | 84.6 | 93.1 | 15× |
 | `mfa` (MFA 3.3.9, `english_us_arpa` 3.0.0, wide beam) | forced aligner | local | 100.0 | 121.5 | 67.1 | 28.8 | 58.3 | 76.3 | 85.7 | 0.4× |
@@ -187,6 +196,10 @@ as errors). The chart shows the six best systems on clean audio.
 
 | System | clean | 30 dB | 20 dB | 10 dB | 5 dB | 0 dB |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `cohere_transcribe_2_nano_fa` (Cohere) | 88.8 | 88.8 | 88.4 | 86.4 | 83.6 | 78.4 |
+| `cohere_transcribe_2_fa` (Cohere) | 88.4 | 88.3 | 87.9 | 85.8 | 82.6 | 76.2 |
+| `cohere_transcribe_2_asr` (Cohere) | 87.5 | 87.3 | 86.9 | 84.6 | 81.1 | 72.8 |
+| `cohere_transcribe_2_nano_asr` (Cohere) | 87.3 | 87.3 | 86.8 | 84.5 | 80.7 | 72.3 |
 | `nyra_fa` (nyra labs) | 86.5 | 86.5 | 86.7 | 84.5 | 79.0 | 62.6 |
 | `olign_v1.2.2` (Olewave) | 86.1 | 86.4 | 84.9 | 79.8 | 66.1 | 32.7 |
 | `mfa` (MFA 3.3.9, `english_us_arpa` 3.0.0, wide beam) | 84.5 | 85.7 | 81.5 | 59.1 | 40.2 | 19.9 |
@@ -221,6 +234,10 @@ as errors). The chart shows the six best systems on clean audio.
 
 | System | clean | 30 dB | 20 dB | 10 dB | 5 dB | 0 dB |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `cohere_transcribe_2_nano_fa` (Cohere) | 97.9 | 97.8 | 97.7 | 97.0 | 95.9 | 93.2 |
+| `cohere_transcribe_2_fa` (Cohere) | 97.9 | 97.8 | 97.6 | 96.8 | 95.6 | 92.3 |
+| `cohere_transcribe_2_asr` (Cohere) | 96.9 | 96.7 | 96.5 | 95.3 | 93.6 | 87.4 |
+| `cohere_transcribe_2_nano_asr` (Cohere) | 96.1 | 96.1 | 95.8 | 94.6 | 92.1 | 84.5 |
 | `nyra_fa` (nyra labs) | 97.9 | 97.9 | 97.8 | 96.6 | 93.5 | 83.2 |
 | `olign_v1.2.2` (Olewave) | 96.9 | 96.8 | 96.7 | 94.3 | 84.9 | 51.6 |
 | `mfa` (MFA 3.3.9, `english_us_arpa` 3.0.0, wide beam) | 96.9 | 96.7 | 93.7 | 80.8 | 63.7 | 37.9 |
@@ -294,7 +311,7 @@ Exact definitions are in [Metric definitions](#-metric-definitions).
 ## 🧪 Systems evaluated
 
 <details>
-<summary><b>All 26 systems with model and API versions (click to open)</b></summary>
+<summary><b>All 30 systems with model and API versions (click to open)</b></summary>
 
 | System | Type | Model / API | Deployment |
 | --- | --- | --- | --- |
@@ -315,6 +332,10 @@ Exact definitions are in [Metric definitions](#-metric-definitions).
 | `crisperwhisper_2.0_large` (nyra labs) | ASR system | `nyralabs/CrisperWhisper2.0_large` | local |
 | `whisperx` | ASR system | WhisperX, `large-v3-turbo` + wav2vec2 alignment | local |
 | `canary` (NVIDIA) | ASR system | `nvidia/canary-1b-v2` | local |
+| `cohere_transcribe_2_asr` (Cohere) | ASR system | Cohere Transcribe 2.0, pre-release checkpoint `coscribe-2B-v1.1-rc08` | local |
+| `cohere_transcribe_2_fa` (Cohere) | forced aligner | same model, aligning the reference transcript | local |
+| `cohere_transcribe_2_nano_asr` (Cohere) | ASR system | Cohere Transcribe 2.0 Nano, pre-release checkpoint `coscribe-0.5B-v1.1-rc08` | local |
+| `cohere_transcribe_2_nano_fa` (Cohere) | forced aligner | same model, aligning the reference transcript | local |
 | `nemotron_transcribe` (NVIDIA) | ASR system | `nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B-FP8` in vLLM, NVIDIA's verbatim prompt, word times from its CTC timestamp head | local |
 | `fish_transcribe_1_pro` (Fish Audio) | ASR system | Fish Audio `transcribe-1-pro` | hosted API |
 | `xai_grok_stt` (xAI) | ASR system | xAI Grok STT | hosted API |
