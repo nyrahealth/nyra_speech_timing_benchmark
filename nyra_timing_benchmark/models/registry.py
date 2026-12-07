@@ -35,6 +35,12 @@ def _make_canary(**kwargs) -> TimingModel:
     return CanaryModel(**kwargs)
 
 
+def _make_granite_speech_plus(**kwargs) -> TimingModel:
+    from .granite_speech_adapter import GraniteSpeechPlusModel
+
+    return GraniteSpeechPlusModel(**kwargs)
+
+
 def _make_qwen_fa(**kwargs) -> TimingModel:
     from .qwen_fa_adapter import QwenForcedAligner
 
@@ -170,6 +176,7 @@ MODEL_FACTORIES: Dict[str, Callable[..., TimingModel]] = {
     "nemo_fa": _make_nemo_fa,
     "ctc_segmentation": _make_ctc_segmentation,
     "canary": _make_canary,
+    "granite_speech_plus": _make_granite_speech_plus,
     "qwen_fa": _make_qwen_fa,
     "mfa": _make_mfa,
     "mfa_widebeam": _make_mfa_widebeam,
@@ -201,6 +208,7 @@ MODEL_IS_FORCED_ALIGNER: Dict[str, bool] = {
     "nemo_fa": True,
     "ctc_segmentation": True,
     "canary": False,
+    "granite_speech_plus": False,
     "qwen_fa": True,
     "mfa": True,
     "mfa_widebeam": True,

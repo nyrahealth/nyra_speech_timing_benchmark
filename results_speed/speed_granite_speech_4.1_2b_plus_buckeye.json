@@ -1,0 +1,13 @@
+{
+  "model": "granite_speech_4.1_2b_plus",
+  "dataset": "buckeye",
+  "num_clips": 100,
+  "num_errors": 0,
+  "audio_seconds": 1998.47,
+  "mean_clip_seconds": 19.98,
+  "rtf": 0.9593119225959147,
+  "median_latency_s": 19.03711505094543,
+  "deployment": "local",
+  "device": "NVIDIA L40",
+  "date": "2026-12-07"
+}

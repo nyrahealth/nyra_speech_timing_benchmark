@@ -66,6 +66,7 @@ LABELS = {
     "cohere_transcribe_2_nano_asr": "`cohere_transcribe_2_nano_asr` (Cohere)",
     "cohere_transcribe_2_asr": "`cohere_transcribe_2_asr` (Cohere)",
     "nemotron_transcribe": "`nemotron_transcribe` (NVIDIA)",
+    "granite_speech_4.1_2b_plus": "`granite_speech_4.1_2b_plus` (IBM)",
     "fish_transcribe_1_pro": "`fish_transcribe_1_pro` (Fish Audio)",
     "xai_grok_stt": "`xai_grok_stt` (xAI)",
     "mai_transcribe_2": "`mai_transcribe_2` (Microsoft)",
