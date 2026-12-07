@@ -2,7 +2,7 @@
 """Build the leaderboard tables and the noise-robustness plot from stored results.
 
     python scripts/build_report.py            # writes docs/RESULTS.md and the figures in docs/
-    python scripts/build_report.py --headline # also prints the README headline tables
+    python scripts/build_report.py --headline # also updates the README tables in place
 
 Inputs: ``results_full/`` (local systems), ``results_api/`` (hosted APIs),
 ``results_robustness/`` (TIMIT + Gaussian noise) and ``results_speed/``.
@@ -14,6 +14,7 @@ import argparse
 import glob
 import json
 import os
+import re
 from typing import Dict, List, Optional
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -62,6 +63,8 @@ LABELS = {
     "canary": "`canary` (NVIDIA)",
     "cohere_transcribe_2_nano_fa": "`cohere_transcribe_2_nano_fa` (Cohere)",
     "cohere_transcribe_2_fa": "`cohere_transcribe_2_fa` (Cohere)",
+    "cohere_transcribe_2_nano_asr": "`cohere_transcribe_2_nano_asr` (Cohere)",
+    "cohere_transcribe_2_asr": "`cohere_transcribe_2_asr` (Cohere)",
     "nemotron_transcribe": "`nemotron_transcribe` (NVIDIA)",
     "fish_transcribe_1_pro": "`fish_transcribe_1_pro` (Fish Audio)",
     "xai_grok_stt": "`xai_grok_stt` (xAI)",
@@ -169,6 +172,22 @@ def acc_table(rows: List[Dict], headline: bool) -> str:
     return "\n".join(out)
 
 
+TYPES = [(True, "fa", "Forced aligners"), (False, "asr", "ASR systems")]
+
+
+def readme_acc_table(rows: List[Dict], aligner: bool) -> str:
+    """README leaderboard table for one system type (forced aligners or ASR systems)."""
+    rows = [r for r in rows if r["aligner"] == aligner and r["name"] not in NOT_IN_HEADLINE]
+    out = ["| System | Deployment | Word recall | MAE (ms) | mIoU | Acc@25ms | Acc@50ms "
+           "| Acc@100ms | Acc@200ms | Speed (× real time) |",
+           "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |"]
+    for r in sorted(rows, key=lambda r: -r["acc"]["50ms"]):
+        accs = " | ".join(pct(r["acc"][c]) for c in COLLARS)
+        out.append(f"| {label(r['name'])} | {kind(r)} | {pct(r['recall'])} "
+                   f"| {r['mae']:.1f} | {pct(r['miou'])} | {accs} | {fmt_speed(r['rtf'])} |")
+    return "\n".join(out)
+
+
 def f1_table(rows: List[Dict]) -> str:
     out = ["| System | Type | Deployment | Word recall | MedAE (ms) | F1@25ms | F1@50ms | F1@100ms "
            "| F1@200ms |",
@@ -199,10 +218,13 @@ def noise_rows() -> Dict[str, Dict]:
     return data
 
 
-def noise_table(data: Dict[str, Dict], key: str) -> str:
+def noise_table(data: Dict[str, Dict], key: str, names: Optional[set] = None) -> str:
+    """One row per system; ``names`` restricts the table to those systems."""
     head = " | ".join("clean" if s is None else f"{s:.0f} dB" for s in SNRS)
     out = [f"| System | {head} |", "| --- |" + " ---: |" * len(SNRS)]
     for name in sorted(data, key=lambda n: -data[n].get(None, {}).get("f1", 0)):
+        if names is not None and name not in names:
+            continue
         vals = [pct(data[name][s][key]) if s in data[name] else "–" for s in SNRS]
         out.append(f"| {label(name)} | " + " | ".join(vals) + " |")
     return "\n".join(out)
@@ -467,11 +489,11 @@ def noise_plot(data: Dict[str, Dict], path: str, theme: str = "light", top: int 
         plt.close(fig)
 
 
-def top_rows(n: int = 10) -> List[Dict]:
-    """Best configuration per system on Buckeye, ranked by Acc@50ms."""
+def top_rows(aligner: bool, n: int = 5) -> List[Dict]:
+    """Best configuration per system of one type on Buckeye, ranked by Acc@50ms."""
     out, seen = [], set()
     for r in sorted(clean_rows("buckeye"), key=lambda r: -r["acc"]["50ms"]):
-        if family(r["name"]) in seen or r["name"] in NOT_IN_HEADLINE:
+        if r["aligner"] != aligner or family(r["name"]) in seen or r["name"] in NOT_IN_HEADLINE:
             continue
         seen.add(family(r["name"]))
         out.append(r)
@@ -480,19 +502,47 @@ def top_rows(n: int = 10) -> List[Dict]:
     return out
 
 
-def top_table(n: int = 10) -> str:
+def top_table(aligner: bool, n: int = 5) -> str:
     """Headline table: the systems of top_rows with Buckeye MAE, Acc@50ms and speed."""
-    out = ["| | System | Type | MAE (ms) | Acc@50ms | Speed (× real time) |",
-           "| ---: | --- | --- | ---: | ---: | ---: |"]
-    for i, r in enumerate(top_rows(n), 1):
-        out.append(f"| {i} | {label(r['name'])} | {system_type(r)}, {kind(r)} "
+    out = ["| | System | Deployment | Word recall | MAE (ms) | Acc@50ms | Speed (× real time) |",
+           "| ---: | --- | --- | ---: | ---: | ---: | ---: |"]
+    for i, r in enumerate(top_rows(aligner, n), 1):
+        out.append(f"| {i} | {label(r['name'])} | {kind(r)} | {pct(r['recall'])} "
                    f"| {r['mae']:.1f} | {pct(r['acc']['50ms'])} | {fmt_speed(r['rtf'])} |")
     return "\n".join(out)
 
 
+def readme_tables(noise: Dict[str, Dict]) -> Dict[str, str]:
+    """README tables by marker id; every table exists once per system type."""
+    aligners = {r["name"] for r in clean_rows("timit") if r["aligner"]}
+    tables = {}
+    for aligner, tag, _ in TYPES:
+        names = {n for n in noise if (n in aligners) == aligner}
+        tables[f"top-{tag}"] = top_table(aligner)
+        for ds, _ in DATASETS[:2]:
+            tables[f"{ds}-{tag}"] = readme_acc_table(clean_rows(ds), aligner)
+        tables[f"noise-f1-50-{tag}"] = noise_table(noise, "f1", names)
+        tables[f"noise-f1-100-{tag}"] = noise_table(noise, "f1_100", names)
+    return tables
+
+
+def write_readme(tables: Dict[str, str]) -> None:
+    """Replace every ``<!-- table:ID -->`` ... ``<!-- /table -->`` block of the README."""
+    path = os.path.join(ROOT, "README.md")
+    with open(path, encoding="utf-8") as f:
+        text = f.read()
+    for key, table in tables.items():
+        pattern = re.compile(rf"(<!-- table:{re.escape(key)} -->\n).*?(<!-- /table -->)", re.S)
+        if not pattern.search(text):
+            raise SystemExit(f"README.md has no marker for table '{key}'")
+        text = pattern.sub(lambda m: m.group(1) + table + "\n" + m.group(2), text)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(text)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--headline", action="store_true", help="Print the README headline tables.")
+    ap.add_argument("--headline", action="store_true", help="Update the README tables in place (between the table markers) and print them.")
     args = ap.parse_args()
     os.makedirs(os.path.join(ROOT, "docs"), exist_ok=True)
 
@@ -524,16 +574,10 @@ def main() -> None:
         f.write("\n".join(parts))
 
     if args.headline:
-        print("### Top systems\n")
-        print(top_table())
-        print()
-        for ds, title in DATASETS[:2]:
-            print(f"### {title}\n")
-            print(acc_table(clean_rows(ds), True))
-        print("**F1@50ms**\n")
-        print(noise_table(noise, "f1"))
-        print("\n**F1@100ms**\n")
-        print(noise_table(noise, "f1_100"))
+        tables = readme_tables(noise)
+        write_readme(tables)
+        for key, table in tables.items():
+            print(f"### {key}\n\n{table}\n")
 
 
 if __name__ == "__main__":
