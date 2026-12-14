@@ -1,0 +1,3151 @@
+{
+  "model": "gemini_transcribe_1",
+  "dataset": "fluency_bank_stutter",
+  "condition": {
+    "noise": "clean"
+  },
+  "metadata": {
+    "system_type": "transcription",
+    "uses_reference_text": false,
+    "deployment": "hosted_api",
+    "description": "built-in 'gemini_transcribe_1' adapter"
+  },
+  "collars": [
+    0.025,
+    0.05,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5
+  ],
+  "overall": {
+    "num_gt_samples": 300,
+    "num_samples_with_predictions": 298,
+    "coverage": 0.9933333333333333,
+    "num_pred_words": 4821,
+    "num_gt_words": 5487,
+    "num_gt_excluded_events": 0,
+    "num_aligned_words": 4512,
+    "num_scored_words": 4512,
+    "word_recall": 0.8223072717331875,
+    "mae_ms": {
+      "overall": 168.0212765957447,
+      "start": 91.8809840425532,
+      "end": 244.16156914893617,
+      "start_bias": 22.429742907801433,
+      "end_bias": 189.49756205673756
+    },
+    "median_ae_ms": {
+      "overall": 54.999999999999716,
+      "start": 40.000000000000036,
+      "end": 59.999999999999716
+    },
+    "p90_ae_ms": {
+      "overall": 425.00000000000006,
+      "start": 120.00000000000011,
+      "end": 710.0000000000001
+    },
+    "mae_ms_macro": 181.84633255552666,
+    "miou": 0.5779814489827915,
+    "median_iou": 0.6249999999999972,
+    "miou_macro": 0.5649841192474168,
+    "f1_standard": {
+      "25ms": {
+        "precision": 0.09790499896287078,
+        "recall": 0.08602150537634409,
+        "f1": 0.09157935584012418,
+        "tp": 472,
+        "fp": 4349,
+        "fn": 5015
+      },
+      "50ms": {
+        "precision": 0.30470856668740925,
+        "recall": 0.2677237105886641,
+        "f1": 0.28502134264648815,
+        "tp": 1469,
+        "fp": 3352,
+        "fn": 4018
+      },
+      "100ms": {
+        "precision": 0.5712507778469197,
+        "recall": 0.5019136139967195,
+        "f1": 0.5343422584400466,
+        "tp": 2754,
+        "fp": 2067,
+        "fn": 2733
+      },
+      "200ms": {
+        "precision": 0.7033810412777433,
+        "recall": 0.6180061964643704,
+        "f1": 0.6579355840124176,
+        "tp": 3391,
+        "fp": 1430,
+        "fn": 2096
+      },
+      "300ms": {
+        "precision": 0.7459033395561087,
+        "recall": 0.655367231638418,
+        "f1": 0.6977105161039969,
+        "tp": 3596,
+        "fp": 1225,
+        "fn": 1891
+      },
+      "400ms": {
+        "precision": 0.7755652354283343,
+        "recall": 0.6814288317842172,
+        "f1": 0.7254559565386107,
+        "tp": 3739,
+        "fp": 1082,
+        "fn": 1748
+      },
+      "500ms": {
+        "precision": 0.7985895042522299,
+        "recall": 0.7016584654638236,
+        "f1": 0.7469926270857586,
+        "tp": 3850,
+        "fp": 971,
+        "fn": 1637
+      }
+    },
+    "f1_matched": {
+      "25ms": {
+        "f1": 0.10460992907801418,
+        "tp": 472,
+        "count": 4512
+      },
+      "50ms": {
+        "f1": 0.32557624113475175,
+        "tp": 1469,
+        "count": 4512
+      },
+      "100ms": {
+        "f1": 0.6103723404255319,
+        "tp": 2754,
+        "count": 4512
+      },
+      "200ms": {
+        "f1": 0.7515514184397163,
+        "tp": 3391,
+        "count": 4512
+      },
+      "300ms": {
+        "f1": 0.7969858156028369,
+        "tp": 3596,
+        "count": 4512
+      },
+      "400ms": {
+        "f1": 0.8286790780141844,
+        "tp": 3739,
+        "count": 4512
+      },
+      "500ms": {
+        "f1": 0.8532801418439716,
+        "tp": 3850,
+        "count": 4512
+      }
+    }
+  },
+  "per_sample": [
+    {
+      "key": "audio/54m_009_2745.mp3",
+      "num_pred_words": 17,
+      "num_gt_words": 18,
+      "num_aligned": 17,
+      "overall_mae_ms": 71.47058823529409,
+      "median_ae_ms": 19.99999999999999,
+      "miou": 0.7019169142718987,
+      "median_iou": 0.7586206896551723
+    },
+    {
+      "key": "audio/50fb_058_2620.mp3",
+      "num_pred_words": 7,
+      "num_gt_words": 7,
+      "num_aligned": 7,
+      "overall_mae_ms": 139.99999999999997,
+      "median_ae_ms": 89.99999999999986,
+      "miou": 0.6765232659855452,
+      "median_iou": 0.7599999999999989
+    },
+    {
+      "key": "audio/26m_007_631.mp3",
+      "num_pred_words": 7,
+      "num_gt_words": 8,
+      "num_aligned": 7,
+      "overall_mae_ms": 141.42857142857147,
+      "median_ae_ms": 100.0,
+      "miou": 0.5979801917167159,
+      "median_iou": 0.5344827586206893
+    },
+    {
+      "key": "audio/507_011_2100.mp3",
+      "num_pred_words": 6,
+      "num_gt_words": 16,
+      "num_aligned": 6,
+      "overall_mae_ms": 109.16666666666693,
+      "median_ae_ms": 75.0000000000004,
+      "miou": 0.6513467552722761,
+      "median_iou": 0.6376068376068358
+    },
+    {
+      "key": "audio/60m_102_3026.mp3",
+      "num_pred_words": 6,
+      "num_gt_words": 6,
+      "num_aligned": 5,
+      "overall_mae_ms": 151.00000000000003,
+      "median_ae_ms": 75.00000000000017,
+      "miou": 0.5234308580022398,
+      "median_iou": 0.5086206896551726
+    },
+    {
+      "key": "audio/35mb_029_1238.mp3",
+      "num_pred_words": 13,
+      "num_gt_words": 13,
+      "num_aligned": 13,
+      "overall_mae_ms": 293.07692307692315,
+      "median_ae_ms": 104.99999999999999,
+      "miou": 0.4984170127639021,
+      "median_iou": 0.4615384615384618
+    },
+    {
+      "key": "audio/60m_008_2936.mp3",
+      "num_pred_words": 20,
+      "num_gt_words": 22,
+      "num_aligned": 20,
+      "overall_mae_ms": 42.49999999999989,
+      "median_ae_ms": 30.00000000000003,
+      "miou": 0.6725890221125799,
+      "median_iou": 0.6937499999999988
+    },
+    {
+      "key": "audio/60m_050_2977.mp3",
+      "num_pred_words": 19,
+      "num_gt_words": 20,
+      "num_aligned": 19,
+      "overall_mae_ms": 122.10526315789475,
+      "median_ae_ms": 49.999999999999375,
+      "miou": 0.6439355361139786,
+      "median_iou": 0.6923076923076952
+    },
+    {
+      "key": "audio/503_053_2084.mp3",
+      "num_pred_words": 11,
+      "num_gt_words": 11,
+      "num_aligned": 11,
+      "overall_mae_ms": 106.81818181818184,
+      "median_ae_ms": 54.999999999999936,
+      "miou": 0.6421335541953003,
+      "median_iou": 0.7058823529411747
+    },
+    {
+      "key": "audio/28m_047_758.mp3",
+      "num_pred_words": 55,
+      "num_gt_words": 55,
+      "num_aligned": 47,
+      "overall_mae_ms": 116.17021276595746,
+      "median_ae_ms": 49.99999999999982,
+      "miou": 0.5741658656785945,
+      "median_iou": 0.6315789473684232
+    },
+    {
+      "key": "audio/508_135_2292.mp3",
+      "num_pred_words": 12,
+      "num_gt_words": 13,
+      "num_aligned": 12,
+      "overall_mae_ms": 24.16666666666667,
+      "median_ae_ms": 22.499999999999964,
+      "miou": 0.7485211977278543,
+      "median_iou": 0.7999999999999999
+    },
+    {
+      "key": "audio/44m_091_1557.mp3",
+      "num_pred_words": 21,
+      "num_gt_words": 21,
+      "num_aligned": 14,
+      "overall_mae_ms": 142.14285714285717,
+      "median_ae_ms": 30.00000000000003,
+      "miou": 0.6160467168056515,
+      "median_iou": 0.7116704805492
+    },
+    {
+      "key": "audio/43m_026_1423.mp3",
+      "num_pred_words": 5,
+      "num_gt_words": 8,
+      "num_aligned": 5,
+      "overall_mae_ms": 122.00000000000003,
+      "median_ae_ms": 50.00000000000004,
+      "miou": 0.5436090982286633,
+      "median_iou": 0.5925925925925922
+    },
+    {
+      "key": "audio/62m_054_3154.mp3",
+      "num_pred_words": 5,
+      "num_gt_words": 6,
+      "num_aligned": 5,
+      "overall_mae_ms": 41.000000000000014,
+      "median_ae_ms": 25.00000000000002,
+      "miou": 0.6421957671957668,
+      "median_iou": 0.6666666666666666
+    },
+    {
+      "key": "audio/44m_070_1536.mp3",
+      "num_pred_words": 4,
+      "num_gt_words": 7,
+      "num_aligned": 3,
+      "overall_mae_ms": 46.666666666666664,
+      "median_ae_ms": 44.99999999999996,
+      "miou": 0.5155982905982907,
+      "median_iou": 0.5384615384615381
+    },
+    {
+      "key": "audio/50fa_069_2398.mp3",
+      "num_pred_words": 17,
+      "num_gt_words": 17,
+      "num_aligned": 13,
+      "overall_mae_ms": 70.00000000000004,
+      "median_ae_ms": 50.000000000000014,
+      "miou": 0.6669615647437277,
+      "median_iou": 0.7058823529411756
+    },
+    {
+      "key": "audio/29mc_008_991.mp3",
+      "num_pred_words": 15,
+      "num_gt_words": 24,
+      "num_aligned": 13,
+      "overall_mae_ms": 248.8461538461537,
+      "median_ae_ms": 130.0000000000001,
+      "miou": 0.506390751858616,
+      "median_iou": 0.5263157894736931
+    },
+    {
+      "key": "audio/508_036_2193.mp3",
+      "num_pred_words": 17,
+      "num_gt_words": 21,
+      "num_aligned": 17,
+      "overall_mae_ms": 96.4705882352942,
+      "median_ae_ms": 29.999999999999915,
+      "miou": 0.6666385836467876,
+      "median_iou": 0.6842105263157899
+    },
+    {
+      "key": "audio/44m_360_1824.mp3",
+      "num_pred_words": 18,
+      "num_gt_words": 19,
+      "num_aligned": 15,
+      "overall_mae_ms": 80.66666666666667,
+      "median_ae_ms": 29.999999999999805,
+      "miou": 0.6924605797603799,
+      "median_iou": 0.769230769230769
+    },
+    {
+      "key": "audio/54f_023_2660.mp3",
+      "num_pred_words": 16,
+      "num_gt_words": 18,
+      "num_aligned": 16,
+      "overall_mae_ms": 345.9375,
+      "median_ae_ms": 97.50000000000014,
+      "miou": 0.4556429539071971,
+      "median_iou": 0.3836584676279329
+    },
+    {
+      "key": "audio/29ma_006_773.mp3",
+      "num_pred_words": 14,
+      "num_gt_words": 15,
+      "num_aligned": 14,
+      "overall_mae_ms": 54.64285714285712,
+      "median_ae_ms": 40.00000000000009,
+      "miou": 0.549261301028435,
+      "median_iou": 0.5623100303951363
+    },
+    {
+      "key": "audio/44m_168_1633.mp3",
+      "num_pred_words": 11,
+      "num_gt_words": 14,
+      "num_aligned": 10,
+      "overall_mae_ms": 835.0499999999998,
+      "median_ae_ms": 813.4999999999999,
+      "miou": 0.19999055926890968,
+      "median_iou": 0.0
+    },
+    {
+      "key": "audio/50fb_003_2566.mp3",
+      "num_pred_words": 4,
+      "num_gt_words": 6,
+      "num_aligned": 4,
+      "overall_mae_ms": 376.25,
+      "median_ae_ms": 299.99999999999994,
+      "miou": 0.4348846206754247,
+      "median_iou": 0.43843283582089554
+    },
+    {
+      "key": "audio/24fb_002_95.mp3",
+      "num_pred_words": 35,
+      "num_gt_words": 35,
+      "num_aligned": 32,
+      "overall_mae_ms": 141.71874999999997,
+      "median_ae_ms": 72.50000000000001,
+      "miou": 0.5085790689330044,
+      "median_iou": 0.6189655172413793
+    },
+    {
+      "key": "audio/57m_081_2908.mp3",
+      "num_pred_words": 11,
+      "num_gt_words": 12,
+      "num_aligned": 11,
+      "overall_mae_ms": 108.1818181818181,
+      "median_ae_ms": 34.99999999999992,
+      "miou": 0.5726146393377252,
+      "median_iou": 0.6250000000000018
+    },
+    {
+      "key": "audio/37m_018_1341.mp3",
+      "num_pred_words": 23,
+      "num_gt_words": 28,
+      "num_aligned": 23,
+      "overall_mae_ms": 489.13043478260835,
+      "median_ae_ms": 264.99999999999966,
+      "miou": 0.4521274160192966,
+      "median_iou": 0.4166666666666669
+    },
+    {
+      "key": "audio/29ma_053_820.mp3",
+      "num_pred_words": 9,
+      "num_gt_words": 9,
+      "num_aligned": 9,
+      "overall_mae_ms": 123.88888888888897,
+      "median_ae_ms": 50.00000000000004,
+      "miou": 0.691449541305863,
+      "median_iou": 0.7916666666666669
+    },
+    {
+      "key": "audio/50fb_027_2590.mp3",
+      "num_pred_words": 13,
+      "num_gt_words": 13,
+      "num_aligned": 13,
+      "overall_mae_ms": 298.0769230769231,
+      "median_ae_ms": 89.99999999999986,
+      "miou": 0.5160993742873418,
+      "median_iou": 0.528735632183908
+    },
+    {
+      "key": "audio/46ma_078_1949.mp3",
+      "num_pred_words": 29,
+      "num_gt_words": 29,
+      "num_aligned": 25,
+      "overall_mae_ms": 97.19999999999996,
+      "median_ae_ms": 44.99999999999993,
+      "miou": 0.6208755185667585,
+      "median_iou": 0.6956521739130482
+    },
+    {
+      "key": "audio/44m_229_1693.mp3",
+      "num_pred_words": 57,
+      "num_gt_words": 57,
+      "num_aligned": 46,
+      "overall_mae_ms": 117.82608695652183,
+      "median_ae_ms": 40.00000000000001,
+      "miou": 0.6090958525140273,
+      "median_iou": 0.6755601415094354
+    },
+    {
+      "key": "audio/44m_110_1576.mp3",
+      "num_pred_words": 8,
+      "num_gt_words": 7,
+      "num_aligned": 6,
+      "overall_mae_ms": 115.0,
+      "median_ae_ms": 82.50000000000004,
+      "miou": 0.4305224863499851,
+      "median_iou": 0.44220572640509
+    },
+    {
+      "key": "audio/29ma_064_831.mp3",
+      "num_pred_words": 17,
+      "num_gt_words": 17,
+      "num_aligned": 17,
+      "overall_mae_ms": 90.29411764705891,
+      "median_ae_ms": 55.000000000000156,
+      "miou": 0.6171661151289584,
+      "median_iou": 0.6486486486486478
+    },
+    {
+      "key": "audio/44m_020_1486.mp3",
+      "num_pred_words": 8,
+      "num_gt_words": 8,
+      "num_aligned": 7,
+      "overall_mae_ms": 38.57142857142853,
+      "median_ae_ms": 40.000000000000036,
+      "miou": 0.6716115552501195,
+      "median_iou": 0.7187500000000003
+    },
+    {
+      "key": "audio/50fb_026_2589.mp3",
+      "num_pred_words": 9,
+      "num_gt_words": 11,
+      "num_aligned": 9,
+      "overall_mae_ms": 330.5555555555555,
+      "median_ae_ms": 75.00000000000017,
+      "miou": 0.5457555922514659,
+      "median_iou": 0.6071428571428563
+    },
+    {
+      "key": "audio/35ma_022_1208.mp3",
+      "num_pred_words": 45,
+      "num_gt_words": 38,
+      "num_aligned": 33,
+      "overall_mae_ms": 861.9393939393939,
+      "median_ae_ms": 429.9999999999997,
+      "miou": 0.19657969241173137,
+      "median_iou": 0.10096153846153887
+    },
+    {
+      "key": "audio/29mc_032_1014.mp3",
+      "num_pred_words": 9,
+      "num_gt_words": 12,
+      "num_aligned": 8,
+      "overall_mae_ms": 213.75000000000003,
+      "median_ae_ms": 147.50000000000009,
+      "miou": 0.5178168040400877,
+      "median_iou": 0.5155294117647071
+    },
+    {
+      "key": "audio/35mb_044_1253.mp3",
+      "num_pred_words": 10,
+      "num_gt_words": 11,
+      "num_aligned": 10,
+      "overall_mae_ms": 241.49999999999991,
+      "median_ae_ms": 142.5000000000001,
+      "miou": 0.5170059876552621,
+      "median_iou": 0.5469327420546938
+    },
+    {
+      "key": "audio/44m_273_1737.mp3",
+      "num_pred_words": 14,
+      "num_gt_words": 15,
+      "num_aligned": 12,
+      "overall_mae_ms": 149.16666666666686,
+      "median_ae_ms": 30.00000000000025,
+      "miou": 0.65637227976564,
+      "median_iou": 0.7386363636363622
+    },
+    {
+      "key": "audio/62m_049_3149.mp3",
+      "num_pred_words": 3,
+      "num_gt_words": 3,
+      "num_aligned": 3,
+      "overall_mae_ms": 161.6666666666667,
+      "median_ae_ms": 55.00000000000005,
+      "miou": 0.607766990291262,
+      "median_iou": 0.7999999999999998
+    },
+    {
+      "key": "audio/507_061_2150.mp3",
+      "num_pred_words": 7,
+      "num_gt_words": 10,
+      "num_aligned": 7,
+      "overall_mae_ms": 112.85714285714286,
+      "median_ae_ms": 44.99999999999993,
+      "miou": 0.6427734109695515,
+      "median_iou": 0.6896551724137936
+    },
+    {
+      "key": "audio/28m_023_734.mp3",
+      "num_pred_words": 43,
+      "num_gt_words": 45,
+      "num_aligned": 38,
+      "overall_mae_ms": 73.02631578947371,
+      "median_ae_ms": 34.99999999999998,
+      "miou": 0.5490401394809497,
+      "median_iou": 0.5729166666666724
+    },
+    {
+      "key": "audio/508_119_2276.mp3",
+      "num_pred_words": 18,
+      "num_gt_words": 18,
+      "num_aligned": 18,
+      "overall_mae_ms": 132.49999999999997,
+      "median_ae_ms": 32.49999999999997,
+      "miou": 0.6572300919237061,
+      "median_iou": 0.7177304964539004
+    },
+    {
+      "key": "audio/32m_023_1062.mp3",
+      "num_pred_words": 36,
+      "num_gt_words": 38,
+      "num_aligned": 36,
+      "overall_mae_ms": 295.55555555555554,
+      "median_ae_ms": 85.00000000000041,
+      "miou": 0.5126178037914997,
+      "median_iou": 0.5517241379310331
+    },
+    {
+      "key": "audio/68m_027_3359.mp3",
+      "num_pred_words": 7,
+      "num_gt_words": 8,
+      "num_aligned": 7,
+      "overall_mae_ms": 209.28571428571428,
+      "median_ae_ms": 100.0,
+      "miou": 0.4324846081215176,
+      "median_iou": 0.3289473684210527
+    },
+    {
+      "key": "audio/62m_005_3105.mp3",
+      "num_pred_words": 6,
+      "num_gt_words": 8,
+      "num_aligned": 6,
+      "overall_mae_ms": 145.00000000000006,
+      "median_ae_ms": 97.50000000000009,
+      "miou": 0.6222037549370294,
+      "median_iou": 0.6460317460317456
+    },
+    {
+      "key": "audio/44m_390_1854.mp3",
+      "num_pred_words": 10,
+      "num_gt_words": 11,
+      "num_aligned": 10,
+      "overall_mae_ms": 169.0,
+      "median_ae_ms": 57.50000000000011,
+      "miou": 0.4822059597864928,
+      "median_iou": 0.5
+    },
+    {
+      "key": "audio/44m_057_1523.mp3",
+      "num_pred_words": 19,
+      "num_gt_words": 19,
+      "num_aligned": 15,
+      "overall_mae_ms": 192.3333333333334,
+      "median_ae_ms": 39.99999999999999,
+      "miou": 0.5659588886917299,
+      "median_iou": 0.6222222222222218
+    },
+    {
+      "key": "audio/68m_096_3428.mp3",
+      "num_pred_words": 10,
+      "num_gt_words": 10,
+      "num_aligned": 9,
+      "overall_mae_ms": 206.66666666666666,
+      "median_ae_ms": 50.00000000000004,
+      "miou": 0.5536354594632583,
+      "median_iou": 0.6764705882352943
+    },
+    {
+      "key": "audio/46ma_059_1930.mp3",
+      "num_pred_words": 20,
+      "num_gt_words": 20,
+      "num_aligned": 19,
+      "overall_mae_ms": 190.78947368421055,
+      "median_ae_ms": 60.0000000000005,
+      "miou": 0.4672210934191531,
+      "median_iou": 0.5294117647058817
+    },
+    {
+      "key": "audio/60m_132_3056.mp3",
+      "num_pred_words": 16,
+      "num_gt_words": 16,
+      "num_aligned": 16,
+      "overall_mae_ms": 72.18750000000003,
+      "median_ae_ms": 60.0,
+      "miou": 0.5431822717384756,
+      "median_iou": 0.5624999999999996
+    },
+    {
+      "key": "audio/64m_012_3234.mp3",
+      "num_pred_words": 31,
+      "num_gt_words": 34,
+      "num_aligned": 30,
+      "overall_mae_ms": 86.66666666666663,
+      "median_ae_ms": 40.00000000000009,
+      "miou": 0.6202133424560806,
+      "median_iou": 0.6666666666666663
+    },
+    {
+      "key": "audio/29mb_009_886.mp3",
+      "num_pred_words": 10,
+      "num_gt_words": 14,
+      "num_aligned": 10,
+      "overall_mae_ms": 131.49999999999994,
+      "median_ae_ms": 35.00000000000003,
+      "miou": 0.5772449474801189,
+      "median_iou": 0.5750000000000031
+    },
+    {
+      "key": "audio/29ma_070_837.mp3",
+      "num_pred_words": 9,
+      "num_gt_words": 11,
+      "num_aligned": 9,
+      "overall_mae_ms": 27.777777777777764,
+      "median_ae_ms": 25.00000000000002,
+      "miou": 0.8255213290532317,
+      "median_iou": 0.8333333333333331
+    },
+    {
+      "key": "audio/60m_011_2939.mp3",
+      "num_pred_words": 25,
+      "num_gt_words": 24,
+      "num_aligned": 24,
+      "overall_mae_ms": 179.5833333333333,
+      "median_ae_ms": 57.50000000000011,
+      "miou": 0.5292047970583171,
+      "median_iou": 0.5619047619047627
+    },
+    {
+      "key": "audio/29ma_008_775.mp3",
+      "num_pred_words": 25,
+      "num_gt_words": 28,
+      "num_aligned": 25,
+      "overall_mae_ms": 47.399999999999984,
+      "median_ae_ms": 24.99999999999991,
+      "miou": 0.7247343912004972,
+      "median_iou": 0.7647058823529435
+    },
+    {
+      "key": "audio/508_040_2197.mp3",
+      "num_pred_words": 19,
+      "num_gt_words": 22,
+      "num_aligned": 16,
+      "overall_mae_ms": 126.25000000000003,
+      "median_ae_ms": 45.00000000000004,
+      "miou": 0.5459097915254538,
+      "median_iou": 0.6295238095238087
+    },
+    {
+      "key": "audio/508_076_2233.mp3",
+      "num_pred_words": 26,
+      "num_gt_words": 30,
+      "num_aligned": 25,
+      "overall_mae_ms": 103.88000000000002,
+      "median_ae_ms": 55.000000000000604,
+      "miou": 0.5443206461382661,
+      "median_iou": 0.5714285714285733
+    },
+    {
+      "key": "audio/46ma_118_1989.mp3",
+      "num_pred_words": 18,
+      "num_gt_words": 20,
+      "num_aligned": 16,
+      "overall_mae_ms": 82.50000000000013,
+      "median_ae_ms": 57.50000000000011,
+      "miou": 0.5775550211579923,
+      "median_iou": 0.6586073500967118
+    },
+    {
+      "key": "audio/54f_016_2653.mp3",
+      "num_pred_words": 15,
+      "num_gt_words": 15,
+      "num_aligned": 15,
+      "overall_mae_ms": 169.33333333333354,
+      "median_ae_ms": 65.00000000000128,
+      "miou": 0.539927872068424,
+      "median_iou": 0.5647058823529413
+    },
+    {
+      "key": "audio/24fb_043_136.mp3",
+      "num_pred_words": 9,
+      "num_gt_words": 10,
+      "num_aligned": 9,
+      "overall_mae_ms": 243.88888888888894,
+      "median_ae_ms": 54.999999999999986,
+      "miou": 0.5877593708584343,
+      "median_iou": 0.6521739130434779
+    },
+    {
+      "key": "audio/46mb_034_2024.mp3",
+      "num_pred_words": 18,
+      "num_gt_words": 19,
+      "num_aligned": 18,
+      "overall_mae_ms": 68.05555555555557,
+      "median_ae_ms": 52.50000000000005,
+      "miou": 0.5286087378926471,
+      "median_iou": 0.5224654377880186
+    },
+    {
+      "key": "audio/50fb_022_2585.mp3",
+      "num_pred_words": 5,
+      "num_gt_words": 12,
+      "num_aligned": 5,
+      "overall_mae_ms": 149.0000000000001,
+      "median_ae_ms": 110.00000000000031,
+      "miou": 0.7003445207220945,
+      "median_iou": 0.7499999999999994
+    },
+    {
+      "key": "audio/44m_254_1718.mp3",
+      "num_pred_words": 17,
+      "num_gt_words": 17,
+      "num_aligned": 14,
+      "overall_mae_ms": 104.28571428571428,
+      "median_ae_ms": 34.99999999999992,
+      "miou": 0.645616858648086,
+      "median_iou": 0.6966911764705894
+    },
+    {
+      "key": "audio/24fc_064_201.mp3",
+      "num_pred_words": 15,
+      "num_gt_words": 16,
+      "num_aligned": 15,
+      "overall_mae_ms": 89.33333333333336,
+      "median_ae_ms": 55.000000000000604,
+      "miou": 0.6469895292588562,
+      "median_iou": 0.6865671641791045
+    },
+    {
+      "key": "audio/27ma_032_687.mp3",
+      "num_pred_words": 12,
+      "num_gt_words": 10,
+      "num_aligned": 9,
+      "overall_mae_ms": 94.44444444444439,
+      "median_ae_ms": 79.99999999999996,
+      "miou": 0.5526533929276695,
+      "median_iou": 0.5454545454545454
+    },
+    {
+      "key": "audio/507_041_2130.mp3",
+      "num_pred_words": 21,
+      "num_gt_words": 24,
+      "num_aligned": 19,
+      "overall_mae_ms": 139.99999999999983,
+      "median_ae_ms": 74.99999999999973,
+      "miou": 0.6026666000752549,
+      "median_iou": 0.6031746031746039
+    },
+    {
+      "key": "audio/24ma_060_321.mp3",
+      "num_pred_words": 7,
+      "num_gt_words": 8,
+      "num_aligned": 6,
+      "overall_mae_ms": 177.5,
+      "median_ae_ms": 64.99999999999994,
+      "miou": 0.6474018223555049,
+      "median_iou": 0.671212121212122
+    },
+    {
+      "key": "audio/29ma_024_791.mp3",
+      "num_pred_words": 28,
+      "num_gt_words": 29,
+      "num_aligned": 28,
+      "overall_mae_ms": 97.14285714285705,
+      "median_ae_ms": 52.499999999999936,
+      "miou": 0.6410275430003486,
+      "median_iou": 0.6666666666666676
+    },
+    {
+      "key": "audio/25m_015_487.mp3",
+      "num_pred_words": 18,
+      "num_gt_words": 27,
+      "num_aligned": 17,
+      "overall_mae_ms": 539.1176470588234,
+      "median_ae_ms": 245.0,
+      "miou": 0.439385359563923,
+      "median_iou": 0.43678160919540154
+    },
+    {
+      "key": "audio/62f_002_3071.mp3",
+      "num_pred_words": 14,
+      "num_gt_words": 18,
+      "num_aligned": 13,
+      "overall_mae_ms": 146.923076923077,
+      "median_ae_ms": 85.00000000000018,
+      "miou": 0.5854200095394237,
+      "median_iou": 0.6562500000000002
+    },
+    {
+      "key": "audio/62f_025_3092.mp3",
+      "num_pred_words": 27,
+      "num_gt_words": 31,
+      "num_aligned": 26,
+      "overall_mae_ms": 146.15384615384605,
+      "median_ae_ms": 77.50000000000013,
+      "miou": 0.6124121975513624,
+      "median_iou": 0.6496163682864451
+    },
+    {
+      "key": "audio/24fb_005_98.mp3",
+      "num_pred_words": 3,
+      "num_gt_words": 3,
+      "num_aligned": 3,
+      "overall_mae_ms": 285.00000000000006,
+      "median_ae_ms": 114.99999999999999,
+      "miou": 0.22708277762958998,
+      "median_iou": 0.15950920245398775
+    },
+    {
+      "key": "audio/54f_050_2687.mp3",
+      "num_pred_words": 28,
+      "num_gt_words": 36,
+      "num_aligned": 28,
+      "overall_mae_ms": 188.57142857142856,
+      "median_ae_ms": 72.50000000000011,
+      "miou": 0.5054766111734522,
+      "median_iou": 0.5505050505050498
+    },
+    {
+      "key": "audio/44m_076_1542.mp3",
+      "num_pred_words": 8,
+      "num_gt_words": 9,
+      "num_aligned": 8,
+      "overall_mae_ms": 21.25000000000013,
+      "median_ae_ms": 20.000000000000018,
+      "miou": 0.8708992199030143,
+      "median_iou": 0.8555555555555552
+    },
+    {
+      "key": "audio/44m_190_1654.mp3",
+      "num_pred_words": 7,
+      "num_gt_words": 4,
+      "num_aligned": 3,
+      "overall_mae_ms": 147.66666666666669,
+      "median_ae_ms": 131.5,
+      "miou": 0.2408296676441838,
+      "median_iou": 0.2287390029325513
+    },
+    {
+      "key": "audio/54f_011_2648.mp3",
+      "num_pred_words": 15,
+      "num_gt_words": 19,
+      "num_aligned": 15,
+      "overall_mae_ms": 163.3333333333333,
+      "median_ae_ms": 70.00000000000006,
+      "miou": 0.5230540826002148,
+      "median_iou": 0.5849056603773591
+    },
+    {
+      "key": "audio/60m_013_2941.mp3",
+      "num_pred_words": 13,
+      "num_gt_words": 12,
+      "num_aligned": 10,
+      "overall_mae_ms": 190.00000000000009,
+      "median_ae_ms": 105.0000000000001,
+      "miou": 0.5213150832644678,
+      "median_iou": 0.5312499999999998
+    },
+    {
+      "key": "audio/60m_073_3000.mp3",
+      "num_pred_words": 7,
+      "num_gt_words": 9,
+      "num_aligned": 7,
+      "overall_mae_ms": 240.71428571428567,
+      "median_ae_ms": 185.0,
+      "miou": 0.5543747867039794,
+      "median_iou": 0.5192307692307693
+    },
+    {
+      "key": "audio/43m_034_1431.mp3",
+      "num_pred_words": 1,
+      "num_gt_words": 7,
+      "num_aligned": 1,
+      "overall_mae_ms": 135.0,
+      "median_ae_ms": 135.0,
+      "miou": 0.5499999999999999,
+      "median_iou": 0.5499999999999999
+    },
+    {
+      "key": "audio/29mb_062_939.mp3",
+      "num_pred_words": 16,
+      "num_gt_words": 23,
+      "num_aligned": 16,
+      "overall_mae_ms": 236.56249999999997,
+      "median_ae_ms": 84.9999999999998,
+      "miou": 0.5389133451298243,
+      "median_iou": 0.5889423076923082
+    },
+    {
+      "key": "audio/54m_020_2756.mp3",
+      "num_pred_words": 41,
+      "num_gt_words": 47,
+      "num_aligned": 40,
+      "overall_mae_ms": 201.625,
+      "median_ae_ms": 90.00000000000074,
+      "miou": 0.5367276469810178,
+      "median_iou": 0.5156402737047903
+    },
+    {
+      "key": "audio/24fa_043_43.mp3",
+      "num_pred_words": 11,
+      "num_gt_words": 12,
+      "num_aligned": 11,
+      "overall_mae_ms": 79.54545454545458,
+      "median_ae_ms": 44.99999999999993,
+      "miou": 0.6744360295913885,
+      "median_iou": 0.6585365853658537
+    },
+    {
+      "key": "audio/54f_039_2676.mp3",
+      "num_pred_words": 15,
+      "num_gt_words": 15,
+      "num_aligned": 15,
+      "overall_mae_ms": 208.99999999999983,
+      "median_ae_ms": 74.99999999999996,
+      "miou": 0.5211850517896752,
+      "median_iou": 0.5487804878048781
+    },
+    {
+      "key": "audio/64m_041_3263.mp3",
+      "num_pred_words": 20,
+      "num_gt_words": 20,
+      "num_aligned": 20,
+      "overall_mae_ms": 55.49999999999989,
+      "median_ae_ms": 44.99999999999971,
+      "miou": 0.7028371044502932,
+      "median_iou": 0.7184210526315795
+    },
+    {
+      "key": "audio/64m_039_3261.mp3",
+      "num_pred_words": 23,
+      "num_gt_words": 23,
+      "num_aligned": 21,
+      "overall_mae_ms": 88.57142857142851,
+      "median_ae_ms": 55.000000000000156,
+      "miou": 0.5736841756371766,
+      "median_iou": 0.6
+    },
+    {
+      "key": "audio/27ma_012_667.mp3",
+      "num_pred_words": 19,
+      "num_gt_words": 25,
+      "num_aligned": 19,
+      "overall_mae_ms": 141.57894736842107,
+      "median_ae_ms": 75.00000000000063,
+      "miou": 0.5011416684157761,
+      "median_iou": 0.5000000000000007
+    },
+    {
+      "key": "audio/32m_042_1081.mp3",
+      "num_pred_words": 15,
+      "num_gt_words": 17,
+      "num_aligned": 15,
+      "overall_mae_ms": 80.99999999999996,
+      "median_ae_ms": 34.9999999999997,
+      "miou": 0.6935706731489806,
+      "median_iou": 0.7
+    },
+    {
+      "key": "audio/43m_065_1462.mp3",
+      "num_pred_words": 19,
+      "num_gt_words": 19,
+      "num_aligned": 17,
+      "overall_mae_ms": 95.88235294117652,
+      "median_ae_ms": 40.000000000000036,
+      "miou": 0.5895091087843025,
+      "median_iou": 0.6363636363636364
+    },
+    {
+      "key": "audio/62f_016_3083.mp3",
+      "num_pred_words": 11,
+      "num_gt_words": 14,
+      "num_aligned": 11,
+      "overall_mae_ms": 224.54545454545436,
+      "median_ae_ms": 84.99999999999999,
+      "miou": 0.6535647876324774,
+      "median_iou": 0.7291666666666685
+    },
+    {
+      "key": "audio/32m_024_1063.mp3",
+      "num_pred_words": 22,
+      "num_gt_words": 24,
+      "num_aligned": 19,
+      "overall_mae_ms": 214.99999999999994,
+      "median_ae_ms": 54.999999999999716,
+      "miou": 0.6207924858551256,
+      "median_iou": 0.7058823529411732
+    },
+    {
+      "key": "audio/54f_089_2726.mp3",
+      "num_pred_words": 4,
+      "num_gt_words": 5,
+      "num_aligned": 4,
+      "overall_mae_ms": 54.99999999999988,
+      "median_ae_ms": 54.99999999999983,
+      "miou": 0.6178604493821893,
+      "median_iou": 0.6197788697788702
+    },
+    {
+      "key": "audio/57m_099_2926.mp3",
+      "num_pred_words": 49,
+      "num_gt_words": 52,
+      "num_aligned": 49,
+      "overall_mae_ms": 91.63265306122453,
+      "median_ae_ms": 45.00000000000004,
+      "miou": 0.6338916749307867,
+      "median_iou": 0.6666666666666593
+    },
+    {
+      "key": "audio/508_010_2167.mp3",
+      "num_pred_words": 21,
+      "num_gt_words": 24,
+      "num_aligned": 21,
+      "overall_mae_ms": 157.3809523809525,
+      "median_ae_ms": 39.999999999999815,
+      "miou": 0.574951342712837,
+      "median_iou": 0.6521739130434773
+    },
+    {
+      "key": "audio/24fa_029_29.mp3",
+      "num_pred_words": 9,
+      "num_gt_words": 14,
+      "num_aligned": 9,
+      "overall_mae_ms": 279.4444444444445,
+      "median_ae_ms": 90.0000000000003,
+      "miou": 0.5718498958205965,
+      "median_iou": 0.7096774193548392
+    },
+    {
+      "key": "audio/503_029_2061.mp3",
+      "num_pred_words": 21,
+      "num_gt_words": 22,
+      "num_aligned": 20,
+      "overall_mae_ms": 132.75000000000003,
+      "median_ae_ms": 80.00000000000007,
+      "miou": 0.6187587617570897,
+      "median_iou": 0.6628787878787873
+    },
+    {
+      "key": "audio/44m_049_1515.mp3",
+      "num_pred_words": 3,
+      "num_gt_words": 4,
+      "num_aligned": 3,
+      "overall_mae_ms": 193.33333333333337,
+      "median_ae_ms": 235.0,
+      "miou": 0.426901195866713,
+      "median_iou": 0.411111111111111
+    },
+    {
+      "key": "audio/503_008_2041.mp3",
+      "num_pred_words": 4,
+      "num_gt_words": 5,
+      "num_aligned": 4,
+      "overall_mae_ms": 215.00000000000003,
+      "median_ae_ms": 200.00000000000006,
+      "miou": 0.50811085572843,
+      "median_iou": 0.5357142857142856
+    },
+    {
+      "key": "audio/25m_070_541.mp3",
+      "num_pred_words": 6,
+      "num_gt_words": 5,
+      "num_aligned": 4,
+      "overall_mae_ms": 506.2500000000001,
+      "median_ae_ms": 532.5000000000001,
+      "miou": 0.18154379135733337,
+      "median_iou": 0.159926663174437
+    },
+    {
+      "key": "audio/54f_040_2677.mp3",
+      "num_pred_words": 7,
+      "num_gt_words": 9,
+      "num_aligned": 7,
+      "overall_mae_ms": 159.2857142857143,
+      "median_ae_ms": 45.00000000000004,
+      "miou": 0.6094214839666693,
+      "median_iou": 0.6500000000000004
+    },
+    {
+      "key": "audio/39f_009_1366.mp3",
+      "num_pred_words": 6,
+      "num_gt_words": 11,
+      "num_aligned": 6,
+      "overall_mae_ms": 280.8333333333334,
+      "median_ae_ms": 137.5,
+      "miou": 0.5812638484962837,
+      "median_iou": 0.5917307692307691
+    },
+    {
+      "key": "audio/57m_005_2833.mp3",
+      "num_pred_words": 11,
+      "num_gt_words": 11,
+      "num_aligned": 11,
+      "overall_mae_ms": 67.72727272727278,
+      "median_ae_ms": 34.99999999999992,
+      "miou": 0.6497764178576468,
+      "median_iou": 0.7647058823529411
+    },
+    {
+      "key": "audio/68m_059_3391.mp3",
+      "num_pred_words": 18,
+      "num_gt_words": 18,
+      "num_aligned": 17,
+      "overall_mae_ms": 162.0588235294117,
+      "median_ae_ms": 80.00000000000007,
+      "miou": 0.5938198373876027,
+      "median_iou": 0.5833333333333334
+    },
+    {
+      "key": "audio/507_006_2095.mp3",
+      "num_pred_words": 43,
+      "num_gt_words": 46,
+      "num_aligned": 42,
+      "overall_mae_ms": 134.48809523809513,
+      "median_ae_ms": 52.500000000000654,
+      "miou": 0.5696414874267619,
+      "median_iou": 0.6807491289198608
+    },
+    {
+      "key": "audio/25m_078_549.mp3",
+      "num_pred_words": 6,
+      "num_gt_words": 10,
+      "num_aligned": 3,
+      "overall_mae_ms": 536.6666666666667,
+      "median_ae_ms": 339.9999999999999,
+      "miou": 0.329247181022786,
+      "median_iou": 0.4137931034482762
+    },
+    {
+      "key": "audio/68m_086_3418.mp3",
+      "num_pred_words": 5,
+      "num_gt_words": 7,
+      "num_aligned": 5,
+      "overall_mae_ms": 460.0000000000001,
+      "median_ae_ms": 85.00000000000007,
+      "miou": 0.5785377366917264,
+      "median_iou": 0.7166666666666665
+    },
+    {
+      "key": "audio/44m_111_1577.mp3",
+      "num_pred_words": 7,
+      "num_gt_words": 7,
+      "num_aligned": 7,
+      "overall_mae_ms": 74.28571428571433,
+      "median_ae_ms": 25.000000000000135,
+      "miou": 0.7396924007631809,
+      "median_iou": 0.7894736842105264
+    },
+    {
+      "key": "audio/57m_070_2897.mp3",
+      "num_pred_words": 104,
+      "num_gt_words": 106,
+      "num_aligned": 100,
+      "overall_mae_ms": 64.65000000000008,
+      "median_ae_ms": 32.50000000000064,
+      "miou": 0.6506716748204407,
+      "median_iou": 0.6939799331103687
+    },
+    {
+      "key": "audio/50fa_187_2516.mp3",
+      "num_pred_words": 9,
+      "num_gt_words": 9,
+      "num_aligned": 9,
+      "overall_mae_ms": 65.55555555555556,
+      "median_ae_ms": 25.00000000000002,
+      "miou": 0.6454355381774737,
+      "median_iou": 0.75
+    },
+    {
+      "key": "audio/29ma_089_856.mp3",
+      "num_pred_words": 8,
+      "num_gt_words": 9,
+      "num_aligned": 8,
+      "overall_mae_ms": 84.99999999999996,
+      "median_ae_ms": 54.999999999999936,
+      "miou": 0.578911591880342,
+      "median_iou": 0.5658333333333335
+    },
+    {
+      "key": "audio/44m_391_1855.mp3",
+      "num_pred_words": 6,
+      "num_gt_words": 7,
+      "num_aligned": 6,
+      "overall_mae_ms": 25.00000000000006,
+      "median_ae_ms": 27.500000000000078,
+      "miou": 0.7384536759536756,
+      "median_iou": 0.7886904761904756
+    },
+    {
+      "key": "audio/62m_053_3153.mp3",
+      "num_pred_words": 12,
+      "num_gt_words": 13,
+      "num_aligned": 12,
+      "overall_mae_ms": 100.83333333333333,
+      "median_ae_ms": 44.99999999999993,
+      "miou": 0.6503754129173122,
+      "median_iou": 0.686507936507937
+    },
+    {
+      "key": "audio/28m_044_755.mp3",
+      "num_pred_words": 89,
+      "num_gt_words": 97,
+      "num_aligned": 86,
+      "overall_mae_ms": 57.96511627906973,
+      "median_ae_ms": 29.99999999999958,
+      "miou": 0.6070421205467111,
+      "median_iou": 0.6666666666666692
+    },
+    {
+      "key": "audio/39f_025_1382.mp3",
+      "num_pred_words": 8,
+      "num_gt_words": 9,
+      "num_aligned": 8,
+      "overall_mae_ms": 164.99999999999997,
+      "median_ae_ms": 82.50000000000001,
+      "miou": 0.622635234398771,
+      "median_iou": 0.6954337899543377
+    },
+    {
+      "key": "audio/34m_037_1127.mp3",
+      "num_pred_words": 18,
+      "num_gt_words": 20,
+      "num_aligned": 17,
+      "overall_mae_ms": 96.764705882353,
+      "median_ae_ms": 50.00000000000004,
+      "miou": 0.6429459851445823,
+      "median_iou": 0.6666666666666666
+    },
+    {
+      "key": "audio/32m_029_1068.mp3",
+      "num_pred_words": 55,
+      "num_gt_words": 59,
+      "num_aligned": 54,
+      "overall_mae_ms": 172.5925925925927,
+      "median_ae_ms": 74.99999999999973,
+      "miou": 0.5320192334005546,
+      "median_iou": 0.592744135297328
+    },
+    {
+      "key": "audio/503_051_2082.mp3",
+      "num_pred_words": 2,
+      "num_gt_words": 2,
+      "num_aligned": 2,
+      "overall_mae_ms": 570.0,
+      "median_ae_ms": 570.0,
+      "miou": 0.3478260869565216,
+      "median_iou": 0.3478260869565216
+    },
+    {
+      "key": "audio/64m_082_3304.mp3",
+      "num_pred_words": 8,
+      "num_gt_words": 11,
+      "num_aligned": 8,
+      "overall_mae_ms": 241.87499999999994,
+      "median_ae_ms": 64.99999999999983,
+      "miou": 0.5616488022222659,
+      "median_iou": 0.5683229813664599
+    },
+    {
+      "key": "audio/54f_096_2733.mp3",
+      "num_pred_words": 13,
+      "num_gt_words": 13,
+      "num_aligned": 13,
+      "overall_mae_ms": 373.46153846153834,
+      "median_ae_ms": 125.0,
+      "miou": 0.5039177091537511,
+      "median_iou": 0.5762711864406779
+    },
+    {
+      "key": "audio/24fb_018_111.mp3",
+      "num_pred_words": 22,
+      "num_gt_words": 27,
+      "num_aligned": 21,
+      "overall_mae_ms": 176.90476190476176,
+      "median_ae_ms": 74.99999999999973,
+      "miou": 0.5206769473228615,
+      "median_iou": 0.4705882352941078
+    },
+    {
+      "key": "audio/62f_008_3076.mp3",
+      "num_pred_words": 19,
+      "num_gt_words": 19,
+      "num_aligned": 19,
+      "overall_mae_ms": 147.10526315789488,
+      "median_ae_ms": 100.0,
+      "miou": 0.572665795263438,
+      "median_iou": 0.577777777777776
+    },
+    {
+      "key": "audio/68m_005_3337.mp3",
+      "num_pred_words": 9,
+      "num_gt_words": 10,
+      "num_aligned": 9,
+      "overall_mae_ms": 151.66666666666669,
+      "median_ae_ms": 94.99999999999997,
+      "miou": 0.6424743662769623,
+      "median_iou": 0.6774193548387095
+    },
+    {
+      "key": "audio/35mb_001_1210.mp3",
+      "num_pred_words": 2,
+      "num_gt_words": 3,
+      "num_aligned": 2,
+      "overall_mae_ms": 242.49999999999994,
+      "median_ae_ms": 242.49999999999994,
+      "miou": 0.6504811191073019,
+      "median_iou": 0.6504811191073019
+    },
+    {
+      "key": "audio/62m_080_3180.mp3",
+      "num_pred_words": 11,
+      "num_gt_words": 12,
+      "num_aligned": 11,
+      "overall_mae_ms": 104.09090909090902,
+      "median_ae_ms": 50.00000000000027,
+      "miou": 0.6309649712651624,
+      "median_iou": 0.6818181818181829
+    },
+    {
+      "key": "audio/35ma_014_1201.mp3",
+      "num_pred_words": 26,
+      "num_gt_words": 37,
+      "num_aligned": 23,
+      "overall_mae_ms": 428.0434782608698,
+      "median_ae_ms": 389.99999999999966,
+      "miou": 0.2510951847147262,
+      "median_iou": 0.20454545454545425
+    },
+    {
+      "key": "audio/29ma_057_824.mp3",
+      "num_pred_words": 13,
+      "num_gt_words": 13,
+      "num_aligned": 13,
+      "overall_mae_ms": 86.53846153846159,
+      "median_ae_ms": 45.00000000000037,
+      "miou": 0.6381880002400772,
+      "median_iou": 0.6792452830188666
+    },
+    {
+      "key": "audio/29ma_047_814.mp3",
+      "num_pred_words": 32,
+      "num_gt_words": 32,
+      "num_aligned": 32,
+      "overall_mae_ms": 82.96874999999993,
+      "median_ae_ms": 37.499999999999645,
+      "miou": 0.6797019550666055,
+      "median_iou": 0.6770833333333368
+    },
+    {
+      "key": "audio/29mb_042_919.mp3",
+      "num_pred_words": 8,
+      "num_gt_words": 11,
+      "num_aligned": 8,
+      "overall_mae_ms": 181.87500000000003,
+      "median_ae_ms": 50.00000000000004,
+      "miou": 0.612692705982566,
+      "median_iou": 0.6458333333333333
+    },
+    {
+      "key": "audio/29ma_095_862.mp3",
+      "num_pred_words": 20,
+      "num_gt_words": 21,
+      "num_aligned": 20,
+      "overall_mae_ms": 70.75000000000001,
+      "median_ae_ms": 34.99999999999992,
+      "miou": 0.5560965215363438,
+      "median_iou": 0.6000000000000008
+    },
+    {
+      "key": "audio/29mb_074_951.mp3",
+      "num_pred_words": 7,
+      "num_gt_words": 11,
+      "num_aligned": 6,
+      "overall_mae_ms": 92.50000000000007,
+      "median_ae_ms": 70.00000000000006,
+      "miou": 0.632094943240454,
+      "median_iou": 0.732142857142857
+    },
+    {
+      "key": "audio/57m_052_2879.mp3",
+      "num_pred_words": 9,
+      "num_gt_words": 10,
+      "num_aligned": 9,
+      "overall_mae_ms": 138.33333333333334,
+      "median_ae_ms": 24.99999999999991,
+      "miou": 0.6576464148139937,
+      "median_iou": 0.8000000000000007
+    },
+    {
+      "key": "audio/24ma_023_284.mp3",
+      "num_pred_words": 13,
+      "num_gt_words": 14,
+      "num_aligned": 13,
+      "overall_mae_ms": 87.69230769230776,
+      "median_ae_ms": 44.99999999999993,
+      "miou": 0.6411845049175511,
+      "median_iou": 0.6666666666666669
+    },
+    {
+      "key": "audio/37m_004_1327.mp3",
+      "num_pred_words": 18,
+      "num_gt_words": 19,
+      "num_aligned": 18,
+      "overall_mae_ms": 396.94444444444457,
+      "median_ae_ms": 382.5000000000003,
+      "miou": 0.42216659799733647,
+      "median_iou": 0.39113311172134724
+    },
+    {
+      "key": "audio/508_023_2180.mp3",
+      "num_pred_words": 24,
+      "num_gt_words": 26,
+      "num_aligned": 21,
+      "overall_mae_ms": 92.85714285714302,
+      "median_ae_ms": 35.00000000000058,
+      "miou": 0.6390390393193545,
+      "median_iou": 0.6153846153846151
+    },
+    {
+      "key": "audio/50fa_002_2333.mp3",
+      "num_pred_words": 7,
+      "num_gt_words": 13,
+      "num_aligned": 6,
+      "overall_mae_ms": 210.00000000000006,
+      "median_ae_ms": 47.49999999999996,
+      "miou": 0.6306219128478263,
+      "median_iou": 0.6565656565656567
+    },
+    {
+      "key": "audio/44m_379_1843.mp3",
+      "num_pred_words": 3,
+      "num_gt_words": 4,
+      "num_aligned": 3,
+      "overall_mae_ms": 30.00000000000003,
+      "median_ae_ms": 30.00000000000003,
+      "miou": 0.7111111111111111,
+      "median_iou": 0.6666666666666666
+    },
+    {
+      "key": "audio/508_100_2257.mp3",
+      "num_pred_words": 10,
+      "num_gt_words": 16,
+      "num_aligned": 6,
+      "overall_mae_ms": 103.33333333333334,
+      "median_ae_ms": 27.500000000000025,
+      "miou": 0.6551173222912353,
+      "median_iou": 0.6833333333333333
+    },
+    {
+      "key": "audio/29ma_022_789.mp3",
+      "num_pred_words": 13,
+      "num_gt_words": 14,
+      "num_aligned": 13,
+      "overall_mae_ms": 122.30769230769232,
+      "median_ae_ms": 70.00000000000006,
+      "miou": 0.6251089516703305,
+      "median_iou": 0.6249999999999994
+    },
+    {
+      "key": "audio/25m_074_545.mp3",
+      "num_pred_words": 9,
+      "num_gt_words": 9,
+      "num_aligned": 7,
+      "overall_mae_ms": 108.57142857142861,
+      "median_ae_ms": 14.999999999999902,
+      "miou": 0.7101232870140431,
+      "median_iou": 0.7999999999999998
+    },
+    {
+      "key": "audio/507_049_2138.mp3",
+      "num_pred_words": 9,
+      "num_gt_words": 10,
+      "num_aligned": 8,
+      "overall_mae_ms": 86.24999999999999,
+      "median_ae_ms": 52.49999999999977,
+      "miou": 0.6781116064698156,
+      "median_iou": 0.6785714285714293
+    },
+    {
+      "key": "audio/60m_004_2932.mp3",
+      "num_pred_words": 13,
+      "num_gt_words": 14,
+      "num_aligned": 13,
+      "overall_mae_ms": 200.38461538461542,
+      "median_ae_ms": 54.999999999999936,
+      "miou": 0.5311795878548534,
+      "median_iou": 0.7272727272727287
+    },
+    {
+      "key": "audio/29mb_017_894.mp3",
+      "num_pred_words": 8,
+      "num_gt_words": 11,
+      "num_aligned": 7,
+      "overall_mae_ms": 134.2857142857142,
+      "median_ae_ms": 59.99999999999983,
+      "miou": 0.6369818650766851,
+      "median_iou": 0.6666666666666675
+    },
+    {
+      "key": "audio/24fb_008_101.mp3",
+      "num_pred_words": 30,
+      "num_gt_words": 34,
+      "num_aligned": 28,
+      "overall_mae_ms": 126.07142857142864,
+      "median_ae_ms": 30.00000000000025,
+      "miou": 0.602739485806015,
+      "median_iou": 0.6440217391304349
+    },
+    {
+      "key": "audio/29ma_068_835.mp3",
+      "num_pred_words": 25,
+      "num_gt_words": 26,
+      "num_aligned": 24,
+      "overall_mae_ms": 70.20833333333336,
+      "median_ae_ms": 37.50000000000031,
+      "miou": 0.6787271718302382,
+      "median_iou": 0.7386363636363631
+    },
+    {
+      "key": "audio/35ma_002_1189.mp3",
+      "num_pred_words": 19,
+      "num_gt_words": 32,
+      "num_aligned": 18,
+      "overall_mae_ms": 383.88888888888886,
+      "median_ae_ms": 167.5000000000013,
+      "miou": 0.3920383061457488,
+      "median_iou": 0.36083743842364524
+    },
+    {
+      "key": "audio/29ma_078_845.mp3",
+      "num_pred_words": 46,
+      "num_gt_words": 45,
+      "num_aligned": 45,
+      "overall_mae_ms": 66.22222222222229,
+      "median_ae_ms": 40.000000000000036,
+      "miou": 0.6365358931531766,
+      "median_iou": 0.6666666666666651
+    },
+    {
+      "key": "audio/50fa_130_2459.mp3",
+      "num_pred_words": 5,
+      "num_gt_words": 6,
+      "num_aligned": 5,
+      "overall_mae_ms": 146.99999999999997,
+      "median_ae_ms": 79.99999999999996,
+      "miou": 0.587510592202392,
+      "median_iou": 0.5624999999999994
+    },
+    {
+      "key": "audio/29mb_033_910.mp3",
+      "num_pred_words": 15,
+      "num_gt_words": 22,
+      "num_aligned": 13,
+      "overall_mae_ms": 185.00000000000017,
+      "median_ae_ms": 45.00000000000004,
+      "miou": 0.5948578593393289,
+      "median_iou": 0.6842105263157892
+    },
+    {
+      "key": "audio/44m_073_1539.mp3",
+      "num_pred_words": 12,
+      "num_gt_words": 13,
+      "num_aligned": 12,
+      "overall_mae_ms": 87.49999999999999,
+      "median_ae_ms": 32.49999999999997,
+      "miou": 0.5158420903796307,
+      "median_iou": 0.675438596491228
+    },
+    {
+      "key": "audio/25m_051_523.mp3",
+      "num_pred_words": 5,
+      "num_gt_words": 6,
+      "num_aligned": 5,
+      "overall_mae_ms": 314.0,
+      "median_ae_ms": 289.99999999999994,
+      "miou": 0.38527704498212273,
+      "median_iou": 0.34090909090909094
+    },
+    {
+      "key": "audio/44m_147_1613.mp3",
+      "num_pred_words": 13,
+      "num_gt_words": 15,
+      "num_aligned": 13,
+      "overall_mae_ms": 102.30769230769228,
+      "median_ae_ms": 45.00000000000004,
+      "miou": 0.5575117686506442,
+      "median_iou": 0.6086956521739117
+    },
+    {
+      "key": "audio/35ma_010_1197.mp3",
+      "num_pred_words": 47,
+      "num_gt_words": 54,
+      "num_aligned": 35,
+      "overall_mae_ms": 832.0285714285716,
+      "median_ae_ms": 385.0000000000016,
+      "miou": 0.2539144354475198,
+      "median_iou": 0.17741935483870958
+    },
+    {
+      "key": "audio/68m_035_3367.mp3",
+      "num_pred_words": 15,
+      "num_gt_words": 14,
+      "num_aligned": 13,
+      "overall_mae_ms": 170.38461538461533,
+      "median_ae_ms": 65.00000000000017,
+      "miou": 0.6435504462454331,
+      "median_iou": 0.6944444444444446
+    },
+    {
+      "key": "audio/44m_176_1641.mp3",
+      "num_pred_words": 12,
+      "num_gt_words": 13,
+      "num_aligned": 12,
+      "overall_mae_ms": 168.74999999999986,
+      "median_ae_ms": 34.99999999999992,
+      "miou": 0.6522428049845489,
+      "median_iou": 0.6201923076923124
+    },
+    {
+      "key": "audio/57m_002_2830.mp3",
+      "num_pred_words": 27,
+      "num_gt_words": 27,
+      "num_aligned": 27,
+      "overall_mae_ms": 61.666666666666686,
+      "median_ae_ms": 40.000000000000036,
+      "miou": 0.6776167034600734,
+      "median_iou": 0.7000000000000008
+    },
+    {
+      "key": "audio/24ma_040_301.mp3",
+      "num_pred_words": 12,
+      "num_gt_words": 15,
+      "num_aligned": 10,
+      "overall_mae_ms": 74.49999999999996,
+      "median_ae_ms": 54.99999999999998,
+      "miou": 0.5268079605579608,
+      "median_iou": 0.6190476190476187
+    },
+    {
+      "key": "audio/46mb_007_1997.mp3",
+      "num_pred_words": 10,
+      "num_gt_words": 11,
+      "num_aligned": 10,
+      "overall_mae_ms": 39.50000000000007,
+      "median_ae_ms": 40.00000000000015,
+      "miou": 0.6079990906925884,
+      "median_iou": 0.6030303030303021
+    },
+    {
+      "key": "audio/54m_036_2772.mp3",
+      "num_pred_words": 13,
+      "num_gt_words": 15,
+      "num_aligned": 12,
+      "overall_mae_ms": 80.8333333333333,
+      "median_ae_ms": 37.500000000000036,
+      "miou": 0.6890399723733059,
+      "median_iou": 0.7453703703703705
+    },
+    {
+      "key": "audio/37m_019_1342.mp3",
+      "num_pred_words": 10,
+      "num_gt_words": 13,
+      "num_aligned": 10,
+      "overall_mae_ms": 446.5,
+      "median_ae_ms": 277.50000000000006,
+      "miou": 0.3794181809812451,
+      "median_iou": 0.3972125435540069
+    },
+    {
+      "key": "audio/57m_016_2844.mp3",
+      "num_pred_words": 35,
+      "num_gt_words": 37,
+      "num_aligned": 35,
+      "overall_mae_ms": 89.85714285714269,
+      "median_ae_ms": 39.99999999999915,
+      "miou": 0.6737966672854171,
+      "median_iou": 0.7083333333333335
+    },
+    {
+      "key": "audio/29ma_015_782.mp3",
+      "num_pred_words": 13,
+      "num_gt_words": 15,
+      "num_aligned": 13,
+      "overall_mae_ms": 164.2307692307693,
+      "median_ae_ms": 65.0000000000004,
+      "miou": 0.7025013302295839,
+      "median_iou": 0.7407407407407397
+    },
+    {
+      "key": "audio/44m_299_1763.mp3",
+      "num_pred_words": 13,
+      "num_gt_words": 13,
+      "num_aligned": 13,
+      "overall_mae_ms": 95.76923076923086,
+      "median_ae_ms": 45.00000000000015,
+      "miou": 0.532541028077021,
+      "median_iou": 0.599999999999999
+    },
+    {
+      "key": "audio/29mb_054_931.mp3",
+      "num_pred_words": 7,
+      "num_gt_words": 11,
+      "num_aligned": 6,
+      "overall_mae_ms": 112.50000000000016,
+      "median_ae_ms": 102.50000000000014,
+      "miou": 0.551189401324462,
+      "median_iou": 0.4919394235466529
+    },
+    {
+      "key": "audio/24ma_033_294.mp3",
+      "num_pred_words": 5,
+      "num_gt_words": 8,
+      "num_aligned": 5,
+      "overall_mae_ms": 78.99999999999997,
+      "median_ae_ms": 34.99999999999995,
+      "miou": 0.5797112135176653,
+      "median_iou": 0.6666666666666671
+    },
+    {
+      "key": "audio/44m_083_1549.mp3",
+      "num_pred_words": 16,
+      "num_gt_words": 18,
+      "num_aligned": 16,
+      "overall_mae_ms": 80.93750000000016,
+      "median_ae_ms": 37.500000000000085,
+      "miou": 0.6342946498445011,
+      "median_iou": 0.6531249999999995
+    },
+    {
+      "key": "audio/29ma_085_852.mp3",
+      "num_pred_words": 51,
+      "num_gt_words": 53,
+      "num_aligned": 51,
+      "overall_mae_ms": 77.64705882352935,
+      "median_ae_ms": 30.000000000001137,
+      "miou": 0.6393237320824885,
+      "median_iou": 0.6666666666666634
+    },
+    {
+      "key": "audio/29mc_044_1026.mp3",
+      "num_pred_words": 21,
+      "num_gt_words": 22,
+      "num_aligned": 21,
+      "overall_mae_ms": 151.42857142857147,
+      "median_ae_ms": 60.00000000000006,
+      "miou": 0.6066387593555772,
+      "median_iou": 0.6486486486486487
+    },
+    {
+      "key": "audio/25m_021_493.mp3",
+      "num_pred_words": 19,
+      "num_gt_words": 26,
+      "num_aligned": 19,
+      "overall_mae_ms": 210.52631578947367,
+      "median_ae_ms": 60.00000000000006,
+      "miou": 0.5378549623412504,
+      "median_iou": 0.5806451612903265
+    },
+    {
+      "key": "audio/503_043_2075.mp3",
+      "num_pred_words": 1,
+      "num_gt_words": 2,
+      "num_aligned": 1,
+      "overall_mae_ms": 760.0000000000001,
+      "median_ae_ms": 760.0000000000001,
+      "miou": 0.23618090452261306,
+      "median_iou": 0.23618090452261306
+    },
+    {
+      "key": "audio/46ma_058_1929.mp3",
+      "num_pred_words": 13,
+      "num_gt_words": 13,
+      "num_aligned": 13,
+      "overall_mae_ms": 186.15384615384622,
+      "median_ae_ms": 125.0,
+      "miou": 0.544631958645629,
+      "median_iou": 0.6111111111111109
+    },
+    {
+      "key": "audio/27ma_035_690.mp3",
+      "num_pred_words": 39,
+      "num_gt_words": 41,
+      "num_aligned": 28,
+      "overall_mae_ms": 216.2499999999999,
+      "median_ae_ms": 62.5,
+      "miou": 0.531065489334442,
+      "median_iou": 0.628030303030302
+    },
+    {
+      "key": "audio/32m_017_1056.mp3",
+      "num_pred_words": 9,
+      "num_gt_words": 10,
+      "num_aligned": 8,
+      "overall_mae_ms": 172.50000000000003,
+      "median_ae_ms": 42.50000000000002,
+      "miou": 0.612378668429606,
+      "median_iou": 0.7459677419354838
+    },
+    {
+      "key": "audio/68m_074_3406.mp3",
+      "num_pred_words": 10,
+      "num_gt_words": 11,
+      "num_aligned": 10,
+      "overall_mae_ms": 72.5,
+      "median_ae_ms": 37.500000000000036,
+      "miou": 0.5185744810744811,
+      "median_iou": 0.5
+    },
+    {
+      "key": "audio/34m_089_1176.mp3",
+      "num_pred_words": 7,
+      "num_gt_words": 7,
+      "num_aligned": 7,
+      "overall_mae_ms": 107.14285714285717,
+      "median_ae_ms": 50.00000000000004,
+      "miou": 0.4069336695908968,
+      "median_iou": 0.318181818181818
+    },
+    {
+      "key": "audio/54m_085_2821.mp3",
+      "num_pred_words": 31,
+      "num_gt_words": 33,
+      "num_aligned": 31,
+      "overall_mae_ms": 68.8709677419355,
+      "median_ae_ms": 35.00000000000014,
+      "miou": 0.6776010618179875,
+      "median_iou": 0.6923076923076917
+    },
+    {
+      "key": "audio/24fc_060_197.mp3",
+      "num_pred_words": 17,
+      "num_gt_words": 18,
+      "num_aligned": 16,
+      "overall_mae_ms": 92.18750000000014,
+      "median_ae_ms": 47.49999999999987,
+      "miou": 0.6305314816818441,
+      "median_iou": 0.6531249999999993
+    },
+    {
+      "key": "audio/35mb_040_1249.mp3",
+      "num_pred_words": 7,
+      "num_gt_words": 8,
+      "num_aligned": 6,
+      "overall_mae_ms": 157.50000000000003,
+      "median_ae_ms": 72.49999999999997,
+      "miou": 0.4343636137843317,
+      "median_iou": 0.42777155655095156
+    },
+    {
+      "key": "audio/44m_353_1817.mp3",
+      "num_pred_words": 2,
+      "num_gt_words": 13,
+      "num_aligned": 2,
+      "overall_mae_ms": 555.0,
+      "median_ae_ms": 555.0,
+      "miou": 0.36860198624904494,
+      "median_iou": 0.36860198624904494
+    },
+    {
+      "key": "audio/54m_064_2800.mp3",
+      "num_pred_words": 10,
+      "num_gt_words": 10,
+      "num_aligned": 10,
+      "overall_mae_ms": 151.50000000000003,
+      "median_ae_ms": 49.99999999999982,
+      "miou": 0.6039034033947152,
+      "median_iou": 0.6039886039886045
+    },
+    {
+      "key": "audio/60m_129_3053.mp3",
+      "num_pred_words": 13,
+      "num_gt_words": 14,
+      "num_aligned": 12,
+      "overall_mae_ms": 60.83333333333332,
+      "median_ae_ms": 40.000000000000036,
+      "miou": 0.600371579791337,
+      "median_iou": 0.6666666666666664
+    },
+    {
+      "key": "audio/46mb_008_1998.mp3",
+      "num_pred_words": 22,
+      "num_gt_words": 20,
+      "num_aligned": 19,
+      "overall_mae_ms": 81.31578947368423,
+      "median_ae_ms": 29.999999999999805,
+      "miou": 0.6592136275958931,
+      "median_iou": 0.7499999999999997
+    },
+    {
+      "key": "audio/50fb_048_2610.mp3",
+      "num_pred_words": 9,
+      "num_gt_words": 9,
+      "num_aligned": 9,
+      "overall_mae_ms": 185.0,
+      "median_ae_ms": 99.99999999999987,
+      "miou": 0.5238546579348385,
+      "median_iou": 0.5000000000000001
+    },
+    {
+      "key": "audio/35mb_010_1219.mp3",
+      "num_pred_words": 6,
+      "num_gt_words": 7,
+      "num_aligned": 5,
+      "overall_mae_ms": 563.9999999999999,
+      "median_ae_ms": 520.0,
+      "miou": 0.1710144927536233,
+      "median_iou": 0.0
+    },
+    {
+      "key": "audio/54f_014_2651.mp3",
+      "num_pred_words": 9,
+      "num_gt_words": 14,
+      "num_aligned": 8,
+      "overall_mae_ms": 223.75000000000006,
+      "median_ae_ms": 90.00000000000018,
+      "miou": 0.5303515639453136,
+      "median_iou": 0.5555555555555554
+    },
+    {
+      "key": "audio/29mc_019_1002.mp3",
+      "num_pred_words": 19,
+      "num_gt_words": 25,
+      "num_aligned": 16,
+      "overall_mae_ms": 161.24999999999986,
+      "median_ae_ms": 97.50000000000014,
+      "miou": 0.579739008483771,
+      "median_iou": 0.5583333333333375
+    },
+    {
+      "key": "audio/57m_015_2843.mp3",
+      "num_pred_words": 12,
+      "num_gt_words": 13,
+      "num_aligned": 12,
+      "overall_mae_ms": 71.66666666666659,
+      "median_ae_ms": 37.49999999999989,
+      "miou": 0.6776463223236381,
+      "median_iou": 0.7500000000000004
+    },
+    {
+      "key": "audio/35mb_045_1254.mp3",
+      "num_pred_words": 12,
+      "num_gt_words": 13,
+      "num_aligned": 10,
+      "overall_mae_ms": 85.5,
+      "median_ae_ms": 39.99999999999992,
+      "miou": 0.6517867399485049,
+      "median_iou": 0.6761363636363633
+    },
+    {
+      "key": "audio/24fb_032_125.mp3",
+      "num_pred_words": 17,
+      "num_gt_words": 17,
+      "num_aligned": 17,
+      "overall_mae_ms": 139.41176470588238,
+      "median_ae_ms": 65.0,
+      "miou": 0.44878923572548723,
+      "median_iou": 0.4929577464788733
+    },
+    {
+      "key": "audio/507_033_2122.mp3",
+      "num_pred_words": 23,
+      "num_gt_words": 26,
+      "num_aligned": 21,
+      "overall_mae_ms": 256.42857142857144,
+      "median_ae_ms": 125.00000000000044,
+      "miou": 0.5453422460781809,
+      "median_iou": 0.5416666666666657
+    },
+    {
+      "key": "audio/43m_058_1455.mp3",
+      "num_pred_words": 3,
+      "num_gt_words": 4,
+      "num_aligned": 1,
+      "overall_mae_ms": 425.00000000000006,
+      "median_ae_ms": 425.00000000000006,
+      "miou": 0.2796610169491525,
+      "median_iou": 0.2796610169491525
+    },
+    {
+      "key": "audio/29mb_032_909.mp3",
+      "num_pred_words": 16,
+      "num_gt_words": 16,
+      "num_aligned": 14,
+      "overall_mae_ms": 85.71428571428572,
+      "median_ae_ms": 40.000000000000036,
+      "miou": 0.627630758465301,
+      "median_iou": 0.640789473684211
+    },
+    {
+      "key": "audio/507_013_2102.mp3",
+      "num_pred_words": 38,
+      "num_gt_words": 39,
+      "num_aligned": 36,
+      "overall_mae_ms": 154.86111111111123,
+      "median_ae_ms": 55.000000000000604,
+      "miou": 0.635324531392463,
+      "median_iou": 0.684659090909091
+    },
+    {
+      "key": "audio/44m_177_1642.mp3",
+      "num_pred_words": 2,
+      "num_gt_words": 9,
+      "num_aligned": 2,
+      "overall_mae_ms": 40.000000000000036,
+      "median_ae_ms": 40.000000000000036,
+      "miou": 0.6923076923076923,
+      "median_iou": 0.6923076923076923
+    },
+    {
+      "key": "audio/34m_042_1132.mp3",
+      "num_pred_words": 8,
+      "num_gt_words": 7,
+      "num_aligned": 7,
+      "overall_mae_ms": 139.99999999999997,
+      "median_ae_ms": 20.000000000000018,
+      "miou": 0.6485347985347987,
+      "median_iou": 0.7499999999999998
+    },
+    {
+      "key": "audio/57m_074_2901.mp3",
+      "num_pred_words": 24,
+      "num_gt_words": 23,
+      "num_aligned": 22,
+      "overall_mae_ms": 49.54545454545456,
+      "median_ae_ms": 32.50000000000014,
+      "miou": 0.6641171900117478,
+      "median_iou": 0.6961538461538459
+    },
+    {
+      "key": "audio/62m_022_3122.mp3",
+      "num_pred_words": 7,
+      "num_gt_words": 12,
+      "num_aligned": 4,
+      "overall_mae_ms": 277.50000000000006,
+      "median_ae_ms": 97.50000000000014,
+      "miou": 0.4989364849971479,
+      "median_iou": 0.5427807486631011
+    },
+    {
+      "key": "audio/28m_045_756.mp3",
+      "num_pred_words": 54,
+      "num_gt_words": 52,
+      "num_aligned": 43,
+      "overall_mae_ms": 122.55813953488351,
+      "median_ae_ms": 49.999999999998934,
+      "miou": 0.5102968283601892,
+      "median_iou": 0.5000000000000074
+    },
+    {
+      "key": "audio/62m_121_3221.mp3",
+      "num_pred_words": 8,
+      "num_gt_words": 7,
+      "num_aligned": 4,
+      "overall_mae_ms": 112.50000000000006,
+      "median_ae_ms": 84.99999999999999,
+      "miou": 0.5082317073170728,
+      "median_iou": 0.4812499999999993
+    },
+    {
+      "key": "audio/57m_092_2919.mp3",
+      "num_pred_words": 10,
+      "num_gt_words": 10,
+      "num_aligned": 10,
+      "overall_mae_ms": 72.0,
+      "median_ae_ms": 32.49999999999997,
+      "miou": 0.5783380594574933,
+      "median_iou": 0.5993589743589742
+    },
+    {
+      "key": "audio/54f_029_2666.mp3",
+      "num_pred_words": 3,
+      "num_gt_words": 3,
+      "num_aligned": 3,
+      "overall_mae_ms": 256.66666666666674,
+      "median_ae_ms": 75.00000000000017,
+      "miou": 0.5315749853625893,
+      "median_iou": 0.6153846153846146
+    },
+    {
+      "key": "audio/29mb_014_891.mp3",
+      "num_pred_words": 13,
+      "num_gt_words": 21,
+      "num_aligned": 12,
+      "overall_mae_ms": 90.41666666666653,
+      "median_ae_ms": 57.49999999999922,
+      "miou": 0.5283699048767015,
+      "median_iou": 0.5401041666666659
+    },
+    {
+      "key": "audio/32m_039_1078.mp3",
+      "num_pred_words": 18,
+      "num_gt_words": 20,
+      "num_aligned": 17,
+      "overall_mae_ms": 131.47058823529406,
+      "median_ae_ms": 69.99999999999996,
+      "miou": 0.6061563231624373,
+      "median_iou": 0.6545454545454544
+    },
+    {
+      "key": "audio/507_023_2112.mp3",
+      "num_pred_words": 17,
+      "num_gt_words": 21,
+      "num_aligned": 13,
+      "overall_mae_ms": 95.76923076923073,
+      "median_ae_ms": 59.99999999999961,
+      "miou": 0.59623008689794,
+      "median_iou": 0.6315789473684232
+    },
+    {
+      "key": "audio/29mc_011_994.mp3",
+      "num_pred_words": 23,
+      "num_gt_words": 28,
+      "num_aligned": 23,
+      "overall_mae_ms": 134.34782608695653,
+      "median_ae_ms": 54.99999999999983,
+      "miou": 0.5864367781136267,
+      "median_iou": 0.5833333333333334
+    },
+    {
+      "key": "audio/50fa_226_2555.mp3",
+      "num_pred_words": 11,
+      "num_gt_words": 15,
+      "num_aligned": 10,
+      "overall_mae_ms": 232.49999999999994,
+      "median_ae_ms": 90.00000000000003,
+      "miou": 0.5844796258102709,
+      "median_iou": 0.5722140762463347
+    },
+    {
+      "key": "audio/54f_060_2697.mp3",
+      "num_pred_words": 12,
+      "num_gt_words": 14,
+      "num_aligned": 12,
+      "overall_mae_ms": 120.00000000000007,
+      "median_ae_ms": 102.50000000000003,
+      "miou": 0.5679557931765394,
+      "median_iou": 0.587373737373737
+    },
+    {
+      "key": "audio/50fb_006_2569.mp3",
+      "num_pred_words": 13,
+      "num_gt_words": 15,
+      "num_aligned": 13,
+      "overall_mae_ms": 151.92307692307693,
+      "median_ae_ms": 49.99999999999982,
+      "miou": 0.5854395921409563,
+      "median_iou": 0.6857142857142845
+    },
+    {
+      "key": "audio/508_082_2239.mp3",
+      "num_pred_words": 8,
+      "num_gt_words": 9,
+      "num_aligned": 8,
+      "overall_mae_ms": 93.12499999999996,
+      "median_ae_ms": 37.50000000000003,
+      "miou": 0.6434015399088931,
+      "median_iou": 0.644607843137255
+    },
+    {
+      "key": "audio/24mb_079_407.mp3",
+      "num_pred_words": 6,
+      "num_gt_words": 4,
+      "num_aligned": 2,
+      "overall_mae_ms": 40.000000000000014,
+      "median_ae_ms": 40.000000000000014,
+      "miou": 0.6872180451127816,
+      "median_iou": 0.6872180451127816
+    },
+    {
+      "key": "audio/24fc_032_169.mp3",
+      "num_pred_words": 5,
+      "num_gt_words": 5,
+      "num_aligned": 5,
+      "overall_mae_ms": 168.0,
+      "median_ae_ms": 65.0,
+      "miou": 0.48056424037229944,
+      "median_iou": 0.3012048192771084
+    },
+    {
+      "key": "audio/44m_362_1826.mp3",
+      "num_pred_words": 10,
+      "num_gt_words": 10,
+      "num_aligned": 8,
+      "overall_mae_ms": 81.25000000000003,
+      "median_ae_ms": 22.499999999999964,
+      "miou": 0.6411302528490024,
+      "median_iou": 0.6833333333333313
+    },
+    {
+      "key": "audio/25m_019_491.mp3",
+      "num_pred_words": 15,
+      "num_gt_words": 19,
+      "num_aligned": 15,
+      "overall_mae_ms": 314.3333333333333,
+      "median_ae_ms": 279.99999999999983,
+      "miou": 0.3819346226654622,
+      "median_iou": 0.3211009174311924
+    },
+    {
+      "key": "audio/27ma_025_680.mp3",
+      "num_pred_words": 12,
+      "num_gt_words": 19,
+      "num_aligned": 12,
+      "overall_mae_ms": 315.83333333333337,
+      "median_ae_ms": 187.49999999999997,
+      "miou": 0.43168574912818936,
+      "median_iou": 0.44113215669392997
+    },
+    {
+      "key": "audio/27ma_003_658.mp3",
+      "num_pred_words": 16,
+      "num_gt_words": 22,
+      "num_aligned": 14,
+      "overall_mae_ms": 331.0714285714284,
+      "median_ae_ms": 139.99999999999923,
+      "miou": 0.48276827380878745,
+      "median_iou": 0.5035714285714308
+    },
+    {
+      "key": "audio/24fa_037_37.mp3",
+      "num_pred_words": 8,
+      "num_gt_words": 8,
+      "num_aligned": 8,
+      "overall_mae_ms": 132.5,
+      "median_ae_ms": 35.0,
+      "miou": 0.5807464455395018,
+      "median_iou": 0.5783505154639175
+    },
+    {
+      "key": "audio/29mb_067_944.mp3",
+      "num_pred_words": 21,
+      "num_gt_words": 28,
+      "num_aligned": 20,
+      "overall_mae_ms": 159.49999999999991,
+      "median_ae_ms": 55.00000000000011,
+      "miou": 0.5957925623631819,
+      "median_iou": 0.6928571428571426
+    },
+    {
+      "key": "audio/32m_025_1064.mp3",
+      "num_pred_words": 18,
+      "num_gt_words": 18,
+      "num_aligned": 18,
+      "overall_mae_ms": 191.94444444444446,
+      "median_ae_ms": 70.0000000000006,
+      "miou": 0.5676388565348915,
+      "median_iou": 0.5750000000000015
+    },
+    {
+      "key": "audio/43m_044_1441.mp3",
+      "num_pred_words": 12,
+      "num_gt_words": 14,
+      "num_aligned": 12,
+      "overall_mae_ms": 182.9166666666667,
+      "median_ae_ms": 87.50000000000003,
+      "miou": 0.5757175639374913,
+      "median_iou": 0.6417682926829266
+    },
+    {
+      "key": "audio/44m_406_1870.mp3",
+      "num_pred_words": 7,
+      "num_gt_words": 9,
+      "num_aligned": 7,
+      "overall_mae_ms": 117.14285714285714,
+      "median_ae_ms": 30.00000000000003,
+      "miou": 0.6324692874692875,
+      "median_iou": 0.6399999999999997
+    },
+    {
+      "key": "audio/50fb_016_2579.mp3",
+      "num_pred_words": 11,
+      "num_gt_words": 11,
+      "num_aligned": 11,
+      "overall_mae_ms": 139.99999999999994,
+      "median_ae_ms": 90.0,
+      "miou": 0.5505130944013069,
+      "median_iou": 0.6142857142857142
+    },
+    {
+      "key": "audio/25m_022_494.mp3",
+      "num_pred_words": 2,
+      "num_gt_words": 7,
+      "num_aligned": 2,
+      "overall_mae_ms": 82.49999999999999,
+      "median_ae_ms": 82.49999999999999,
+      "miou": 0.5619047619047619,
+      "median_iou": 0.5619047619047619
+    },
+    {
+      "key": "audio/44m_242_1706.mp3",
+      "num_pred_words": 20,
+      "num_gt_words": 21,
+      "num_aligned": 19,
+      "overall_mae_ms": 76.31578947368419,
+      "median_ae_ms": 30.00000000000003,
+      "miou": 0.5917415125414444,
+      "median_iou": 0.6842105263157892
+    },
+    {
+      "key": "audio/50fa_047_2376.mp3",
+      "num_pred_words": 5,
+      "num_gt_words": 8,
+      "num_aligned": 5,
+      "overall_mae_ms": 178.0,
+      "median_ae_ms": 55.00000000000001,
+      "miou": 0.5716678698211805,
+      "median_iou": 0.6451612903225805
+    },
+    {
+      "key": "audio/64m_101_3323.mp3",
+      "num_pred_words": 41,
+      "num_gt_words": 41,
+      "num_aligned": 41,
+      "overall_mae_ms": 73.29268292682941,
+      "median_ae_ms": 55.000000000000604,
+      "miou": 0.6653326445448876,
+      "median_iou": 0.7021276595744673
+    },
+    {
+      "key": "audio/35mb_035_1244.mp3",
+      "num_pred_words": 13,
+      "num_gt_words": 14,
+      "num_aligned": 13,
+      "overall_mae_ms": 106.53846153846149,
+      "median_ae_ms": 49.99999999999982,
+      "miou": 0.596163107342303,
+      "median_iou": 0.5199999999999996
+    },
+    {
+      "key": "audio/50fb_020_2583.mp3",
+      "num_pred_words": 15,
+      "num_gt_words": 31,
+      "num_aligned": 14,
+      "overall_mae_ms": 462.1428571428573,
+      "median_ae_ms": 95.0000000000002,
+      "miou": 0.5452001968597819,
+      "median_iou": 0.5668449197860957
+    },
+    {
+      "key": "audio/24fc_019_156.mp3",
+      "num_pred_words": 7,
+      "num_gt_words": 8,
+      "num_aligned": 7,
+      "overall_mae_ms": 180.7142857142857,
+      "median_ae_ms": 80.00000000000007,
+      "miou": 0.5532748375882494,
+      "median_iou": 0.5749999999999994
+    },
+    {
+      "key": "audio/43m_039_1436.mp3",
+      "num_pred_words": 33,
+      "num_gt_words": 44,
+      "num_aligned": 29,
+      "overall_mae_ms": 117.75862068965512,
+      "median_ae_ms": 54.999999999999716,
+      "miou": 0.604754830613319,
+      "median_iou": 0.6250000000000222
+    },
+    {
+      "key": "audio/24ma_010_271.mp3",
+      "num_pred_words": 30,
+      "num_gt_words": 30,
+      "num_aligned": 27,
+      "overall_mae_ms": 139.44444444444463,
+      "median_ae_ms": 50.00000000000027,
+      "miou": 0.561817010745471,
+      "median_iou": 0.5714285714285696
+    },
+    {
+      "key": "audio/26f_045_607.mp3",
+      "num_pred_words": 9,
+      "num_gt_words": 9,
+      "num_aligned": 9,
+      "overall_mae_ms": 103.88888888888897,
+      "median_ae_ms": 60.0,
+      "miou": 0.569186905113678,
+      "median_iou": 0.5714285714285683
+    },
+    {
+      "key": "audio/62m_010_3110.mp3",
+      "num_pred_words": 5,
+      "num_gt_words": 7,
+      "num_aligned": 5,
+      "overall_mae_ms": 348.0,
+      "median_ae_ms": 65.00000000000006,
+      "miou": 0.492886356609456,
+      "median_iou": 0.47826086956521735
+    },
+    {
+      "key": "audio/57m_049_2876.mp3",
+      "num_pred_words": 7,
+      "num_gt_words": 8,
+      "num_aligned": 6,
+      "overall_mae_ms": 85.83333333333331,
+      "median_ae_ms": 79.99999999999999,
+      "miou": 0.5514710353585035,
+      "median_iou": 0.4513574660633485
+    },
+    {
+      "key": "audio/60m_074_3001.mp3",
+      "num_pred_words": 19,
+      "num_gt_words": 22,
+      "num_aligned": 18,
+      "overall_mae_ms": 116.3888888888888,
+      "median_ae_ms": 34.99999999999998,
+      "miou": 0.6229865502170139,
+      "median_iou": 0.653333333333334
+    },
+    {
+      "key": "audio/54m_022_2758.mp3",
+      "num_pred_words": 22,
+      "num_gt_words": 28,
+      "num_aligned": 22,
+      "overall_mae_ms": 188.1818181818182,
+      "median_ae_ms": 50.00000000000038,
+      "miou": 0.6072546099039523,
+      "median_iou": 0.623076923076924
+    },
+    {
+      "key": "audio/35mb_033_1242.mp3",
+      "num_pred_words": 10,
+      "num_gt_words": 10,
+      "num_aligned": 9,
+      "overall_mae_ms": 143.88888888888889,
+      "median_ae_ms": 100.00000000000009,
+      "miou": 0.4642391882587962,
+      "median_iou": 0.4594594594594597
+    },
+    {
+      "key": "audio/44m_405_1869.mp3",
+      "num_pred_words": 12,
+      "num_gt_words": 12,
+      "num_aligned": 11,
+      "overall_mae_ms": 69.99999999999997,
+      "median_ae_ms": 25.00000000000002,
+      "miou": 0.6910285805162163,
+      "median_iou": 0.7500000000000021
+    },
+    {
+      "key": "audio/503_037_2069.mp3",
+      "num_pred_words": 29,
+      "num_gt_words": 37,
+      "num_aligned": 27,
+      "overall_mae_ms": 211.29629629629636,
+      "median_ae_ms": 100.00000000000009,
+      "miou": 0.49925803678457065,
+      "median_iou": 0.47058823529411825
+    },
+    {
+      "key": "audio/29ma_051_818.mp3",
+      "num_pred_words": 39,
+      "num_gt_words": 39,
+      "num_aligned": 38,
+      "overall_mae_ms": 73.15789473684198,
+      "median_ae_ms": 35.00000000000014,
+      "miou": 0.6250726952337702,
+      "median_iou": 0.6250965250965239
+    },
+    {
+      "key": "audio/25m_027_499.mp3",
+      "num_pred_words": 13,
+      "num_gt_words": 15,
+      "num_aligned": 13,
+      "overall_mae_ms": 579.2307692307694,
+      "median_ae_ms": 270.00000000000136,
+      "miou": 0.41128560586602614,
+      "median_iou": 0.4257425742574259
+    },
+    {
+      "key": "audio/68m_001_3333.mp3",
+      "num_pred_words": 8,
+      "num_gt_words": 8,
+      "num_aligned": 8,
+      "overall_mae_ms": 81.24999999999999,
+      "median_ae_ms": 37.49999999999998,
+      "miou": 0.6370369587103458,
+      "median_iou": 0.6703703703703705
+    },
+    {
+      "key": "audio/44m_309_1773.mp3",
+      "num_pred_words": 15,
+      "num_gt_words": 17,
+      "num_aligned": 14,
+      "overall_mae_ms": 133.92857142857156,
+      "median_ae_ms": 60.00000000000028,
+      "miou": 0.4989867560010473,
+      "median_iou": 0.4142857142857105
+    },
+    {
+      "key": "audio/44m_217_1681.mp3",
+      "num_pred_words": 9,
+      "num_gt_words": 9,
+      "num_aligned": 9,
+      "overall_mae_ms": 162.77777777777777,
+      "median_ae_ms": 45.0,
+      "miou": 0.4911742424242427,
+      "median_iou": 0.5714285714285714
+    },
+    {
+      "key": "audio/50fb_046_2608.mp3",
+      "num_pred_words": 22,
+      "num_gt_words": 38,
+      "num_aligned": 20,
+      "overall_mae_ms": 253.74999999999986,
+      "median_ae_ms": 222.49999999999986,
+      "miou": 0.41364808945007736,
+      "median_iou": 0.3375000000000005
+    },
+    {
+      "key": "audio/27ma_017_672.mp3",
+      "num_pred_words": 0,
+      "num_gt_words": 15,
+      "num_aligned": 0,
+      "overall_mae_ms": null,
+      "median_ae_ms": null,
+      "miou": null,
+      "median_iou": null
+    },
+    {
+      "key": "audio/62m_072_3172.mp3",
+      "num_pred_words": 7,
+      "num_gt_words": 8,
+      "num_aligned": 6,
+      "overall_mae_ms": 107.50000000000006,
+      "median_ae_ms": 45.00000000000004,
+      "miou": 0.6482293799888115,
+      "median_iou": 0.6546052631578947
+    },
+    {
+      "key": "audio/24fa_069_69.mp3",
+      "num_pred_words": 4,
+      "num_gt_words": 4,
+      "num_aligned": 4,
+      "overall_mae_ms": 328.75000000000017,
+      "median_ae_ms": 62.50000000000022,
+      "miou": 0.47096084918665426,
+      "median_iou": 0.5499999999999977
+    },
+    {
+      "key": "audio/32m_032_1071.mp3",
+      "num_pred_words": 13,
+      "num_gt_words": 13,
+      "num_aligned": 11,
+      "overall_mae_ms": 134.99999999999997,
+      "median_ae_ms": 54.999999999999936,
+      "miou": 0.6087497312949366,
+      "median_iou": 0.6499999999999989
+    },
+    {
+      "key": "audio/54m_069_2805.mp3",
+      "num_pred_words": 16,
+      "num_gt_words": 16,
+      "num_aligned": 16,
+      "overall_mae_ms": 134.06250000000009,
+      "median_ae_ms": 44.99999999999993,
+      "miou": 0.6248448271253644,
+      "median_iou": 0.67142857142857
+    },
+    {
+      "key": "audio/25m_088_559.mp3",
+      "num_pred_words": 9,
+      "num_gt_words": 11,
+      "num_aligned": 9,
+      "overall_mae_ms": 272.22222222222223,
+      "median_ae_ms": 215.00000000000009,
+      "miou": 0.3770120671078765,
+      "median_iou": 0.2625
+    },
+    {
+      "key": "audio/43m_054_1451.mp3",
+      "num_pred_words": 28,
+      "num_gt_words": 31,
+      "num_aligned": 28,
+      "overall_mae_ms": 113.03571428571435,
+      "median_ae_ms": 54.999999999999936,
+      "miou": 0.625931248344678,
+      "median_iou": 0.6761904761904762
+    },
+    {
+      "key": "audio/43m_005_1402.mp3",
+      "num_pred_words": 12,
+      "num_gt_words": 17,
+      "num_aligned": 12,
+      "overall_mae_ms": 139.99999999999997,
+      "median_ae_ms": 40.000000000000036,
+      "miou": 0.5808175212954932,
+      "median_iou": 0.5956221198156679
+    },
+    {
+      "key": "audio/29mc_005_988.mp3",
+      "num_pred_words": 8,
+      "num_gt_words": 9,
+      "num_aligned": 8,
+      "overall_mae_ms": 157.50000000000003,
+      "median_ae_ms": 32.49999999999997,
+      "miou": 0.6883307269244188,
+      "median_iou": 0.7286821705426365
+    },
+    {
+      "key": "audio/50fb_068_2630.mp3",
+      "num_pred_words": 7,
+      "num_gt_words": 15,
+      "num_aligned": 7,
+      "overall_mae_ms": 198.57142857142867,
+      "median_ae_ms": 84.99999999999952,
+      "miou": 0.6114036917210762,
+      "median_iou": 0.6530612244897944
+    },
+    {
+      "key": "audio/46ma_093_1964.mp3",
+      "num_pred_words": 15,
+      "num_gt_words": 14,
+      "num_aligned": 13,
+      "overall_mae_ms": 93.84615384615383,
+      "median_ae_ms": 40.000000000000036,
+      "miou": 0.6293234374539154,
+      "median_iou": 0.7142857142857143
+    },
+    {
+      "key": "audio/25m_076_547.mp3",
+      "num_pred_words": 12,
+      "num_gt_words": 14,
+      "num_aligned": 11,
+      "overall_mae_ms": 273.6363636363636,
+      "median_ae_ms": 70.00000000000006,
+      "miou": 0.5280623493373415,
+      "median_iou": 0.6153846153846148
+    },
+    {
+      "key": "audio/37m_026_1349.mp3",
+      "num_pred_words": 11,
+      "num_gt_words": 18,
+      "num_aligned": 11,
+      "overall_mae_ms": 344.5454545454545,
+      "median_ae_ms": 195.00000000000028,
+      "miou": 0.4886862335443753,
+      "median_iou": 0.534883720930234
+    },
+    {
+      "key": "audio/24fc_096_233.mp3",
+      "num_pred_words": 9,
+      "num_gt_words": 9,
+      "num_aligned": 9,
+      "overall_mae_ms": 117.22222222222219,
+      "median_ae_ms": 60.00000000000006,
+      "miou": 0.5719378343352189,
+      "median_iou": 0.6249999999999994
+    },
+    {
+      "key": "audio/508_073_2230.mp3",
+      "num_pred_words": 15,
+      "num_gt_words": 15,
+      "num_aligned": 15,
+      "overall_mae_ms": 95.33333333333337,
+      "median_ae_ms": 40.000000000000036,
+      "miou": 0.658231241659938,
+      "median_iou": 0.6417910447761194
+    },
+    {
+      "key": "audio/28m_052_763.mp3",
+      "num_pred_words": 77,
+      "num_gt_words": 78,
+      "num_aligned": 72,
+      "overall_mae_ms": 48.26388888888897,
+      "median_ae_ms": 34.99999999999998,
+      "miou": 0.6161631687386909,
+      "median_iou": 0.583333333333333
+    },
+    {
+      "key": "audio/508_020_2177.mp3",
+      "num_pred_words": 23,
+      "num_gt_words": 25,
+      "num_aligned": 21,
+      "overall_mae_ms": 100.0,
+      "median_ae_ms": 50.00000000000004,
+      "miou": 0.6463433839057995,
+      "median_iou": 0.74468085106383
+    },
+    {
+      "key": "audio/57m_073_2900.mp3",
+      "num_pred_words": 45,
+      "num_gt_words": 46,
+      "num_aligned": 43,
+      "overall_mae_ms": 50.93023255813957,
+      "median_ae_ms": 40.000000000000036,
+      "miou": 0.6284416319115462,
+      "median_iou": 0.6363636363636365
+    },
+    {
+      "key": "audio/54m_024_2760.mp3",
+      "num_pred_words": 8,
+      "num_gt_words": 9,
+      "num_aligned": 8,
+      "overall_mae_ms": 205.62500000000003,
+      "median_ae_ms": 112.50000000000004,
+      "miou": 0.49621923940827833,
+      "median_iou": 0.5485849056603773
+    },
+    {
+      "key": "audio/46mb_033_2023.mp3",
+      "num_pred_words": 6,
+      "num_gt_words": 7,
+      "num_aligned": 5,
+      "overall_mae_ms": 235.99999999999994,
+      "median_ae_ms": 40.000000000000036,
+      "miou": 0.4312275985663083,
+      "median_iou": 0.3333333333333333
+    },
+    {
+      "key": "audio/35ma_005_1192.mp3",
+      "num_pred_words": 11,
+      "num_gt_words": 17,
+      "num_aligned": 11,
+      "overall_mae_ms": 489.9999999999999,
+      "median_ae_ms": 259.9999999999998,
+      "miou": 0.4922343360646159,
+      "median_iou": 0.40748898678414097
+    },
+    {
+      "key": "audio/26f_020_582.mp3",
+      "num_pred_words": 5,
+      "num_gt_words": 5,
+      "num_aligned": 5,
+      "overall_mae_ms": 252.0,
+      "median_ae_ms": 119.99999999999989,
+      "miou": 0.4330381965676084,
+      "median_iou": 0.45945945945945954
+    },
+    {
+      "key": "audio/507_055_2144.mp3",
+      "num_pred_words": 4,
+      "num_gt_words": 8,
+      "num_aligned": 4,
+      "overall_mae_ms": 596.25,
+      "median_ae_ms": 540.0,
+      "miou": 0.32701786410184225,
+      "median_iou": 0.3257269046742727
+    },
+    {
+      "key": "audio/26f_036_598.mp3",
+      "num_pred_words": 14,
+      "num_gt_words": 13,
+      "num_aligned": 10,
+      "overall_mae_ms": 101.4999999999999,
+      "median_ae_ms": 67.49999999999991,
+      "miou": 0.6191411457956193,
+      "median_iou": 0.6788120024494803
+    },
+    {
+      "key": "audio/37m_002_1325.mp3",
+      "num_pred_words": 36,
+      "num_gt_words": 43,
+      "num_aligned": 35,
+      "overall_mae_ms": 1610.7142857142858,
+      "median_ae_ms": 265.00000000000057,
+      "miou": 0.3373809640442614,
+      "median_iou": 0.35294117647057105
+    },
+    {
+      "key": "audio/24ma_059_320.mp3",
+      "num_pred_words": 2,
+      "num_gt_words": 2,
+      "num_aligned": 2,
+      "overall_mae_ms": 761.5000000000001,
+      "median_ae_ms": 761.5000000000001,
+      "miou": 0.2962499999999999,
+      "median_iou": 0.2962499999999999
+    },
+    {
+      "key": "audio/62m_001_3101.mp3",
+      "num_pred_words": 11,
+      "num_gt_words": 14,
+      "num_aligned": 11,
+      "overall_mae_ms": 52.27272727272734,
+      "median_ae_ms": 35.00000000000003,
+      "miou": 0.670175261253394,
+      "median_iou": 0.7111111111111095
+    },
+    {
+      "key": "audio/46mb_004_1994.mp3",
+      "num_pred_words": 18,
+      "num_gt_words": 19,
+      "num_aligned": 16,
+      "overall_mae_ms": 72.8125,
+      "median_ae_ms": 40.000000000000036,
+      "miou": 0.6112176690665427,
+      "median_iou": 0.6410256410256409
+    },
+    {
+      "key": "audio/46ma_014_1886.mp3",
+      "num_pred_words": 19,
+      "num_gt_words": 20,
+      "num_aligned": 18,
+      "overall_mae_ms": 174.16666666666674,
+      "median_ae_ms": 40.00000000000048,
+      "miou": 0.6128490030499981,
+      "median_iou": 0.7190476190476172
+    },
+    {
+      "key": "audio/44m_149_1615.mp3",
+      "num_pred_words": 13,
+      "num_gt_words": 14,
+      "num_aligned": 12,
+      "overall_mae_ms": 94.16666666666673,
+      "median_ae_ms": 17.500000000000014,
+      "miou": 0.7349421443214937,
+      "median_iou": 0.7651515151515151
+    },
+    {
+      "key": "audio/27ma_015_670.mp3",
+      "num_pred_words": 0,
+      "num_gt_words": 21,
+      "num_aligned": 0,
+      "overall_mae_ms": null,
+      "median_ae_ms": null,
+      "miou": null,
+      "median_iou": null
+    },
+    {
+      "key": "audio/34m_047_1136.mp3",
+      "num_pred_words": 8,
+      "num_gt_words": 11,
+      "num_aligned": 7,
+      "overall_mae_ms": 195.71428571428572,
+      "median_ae_ms": 65.0,
+      "miou": 0.4354285835880987,
+      "median_iou": 0.40000000000000013
+    },
+    {
+      "key": "audio/44m_068_1534.mp3",
+      "num_pred_words": 7,
+      "num_gt_words": 22,
+      "num_aligned": 6,
+      "overall_mae_ms": 58.33333333333335,
+      "median_ae_ms": 35.000000000000014,
+      "miou": 0.5598901098901097,
+      "median_iou": 0.5999999999999998
+    },
+    {
+      "key": "audio/25m_014_486.mp3",
+      "num_pred_words": 20,
+      "num_gt_words": 23,
+      "num_aligned": 18,
+      "overall_mae_ms": 455.00000000000017,
+      "median_ae_ms": 172.50000000000017,
+      "miou": 0.4756922954923381,
+      "median_iou": 0.3648809523809526
+    },
+    {
+      "key": "audio/29mb_088_965.mp3",
+      "num_pred_words": 8,
+      "num_gt_words": 13,
+      "num_aligned": 8,
+      "overall_mae_ms": 126.87499999999996,
+      "median_ae_ms": 32.500000000000014,
+      "miou": 0.6162062425913388,
+      "median_iou": 0.7056856187290985
+    },
+    {
+      "key": "audio/25m_073_544.mp3",
+      "num_pred_words": 1,
+      "num_gt_words": 3,
+      "num_aligned": 1,
+      "overall_mae_ms": 1240.0,
+      "median_ae_ms": 1240.0,
+      "miou": 0.11111111111111109,
+      "median_iou": 0.11111111111111109
+    },
+    {
+      "key": "audio/508_132_2289.mp3",
+      "num_pred_words": 28,
+      "num_gt_words": 32,
+      "num_aligned": 21,
+      "overall_mae_ms": 80.47619047619045,
+      "median_ae_ms": 30.00000000000025,
+      "miou": 0.5965550493873318,
+      "median_iou": 0.5833333333333308
+    },
+    {
+      "key": "audio/29ma_079_846.mp3",
+      "num_pred_words": 30,
+      "num_gt_words": 32,
+      "num_aligned": 29,
+      "overall_mae_ms": 57.586206896551865,
+      "median_ae_ms": 34.99999999999992,
+      "miou": 0.699524888499051,
+      "median_iou": 0.7407407407407426
+    },
+    {
+      "key": "audio/26m_029_653.mp3",
+      "num_pred_words": 14,
+      "num_gt_words": 16,
+      "num_aligned": 14,
+      "overall_mae_ms": 102.85714285714276,
+      "median_ae_ms": 37.500000000000085,
+      "miou": 0.6416075326591502,
+      "median_iou": 0.7257053291536053
+    },
+    {
+      "key": "audio/43m_064_1461.mp3",
+      "num_pred_words": 29,
+      "num_gt_words": 30,
+      "num_aligned": 29,
+      "overall_mae_ms": 74.65517241379308,
+      "median_ae_ms": 35.00000000000014,
+      "miou": 0.6676438057675755,
+      "median_iou": 0.6666666666666683
+    },
+    {
+      "key": "audio/32m_011_1050.mp3",
+      "num_pred_words": 8,
+      "num_gt_words": 9,
+      "num_aligned": 8,
+      "overall_mae_ms": 134.37499999999997,
+      "median_ae_ms": 49.999999999999986,
+      "miou": 0.5976294434681687,
+      "median_iou": 0.6734539969834089
+    },
+    {
+      "key": "audio/24fa_048_48.mp3",
+      "num_pred_words": 12,
+      "num_gt_words": 15,
+      "num_aligned": 11,
+      "overall_mae_ms": 237.72727272727286,
+      "median_ae_ms": 100.00000000000009,
+      "miou": 0.5209430133961589,
+      "median_iou": 0.5555555555555554
+    },
+    {
+      "key": "audio/43m_030_1427.mp3",
+      "num_pred_words": 10,
+      "num_gt_words": 12,
+      "num_aligned": 9,
+      "overall_mae_ms": 126.66666666666667,
+      "median_ae_ms": 95.00000000000003,
+      "miou": 0.5640044744204538,
+      "median_iou": 0.5483870967741941
+    },
+    {
+      "key": "audio/25m_041_513.mp3",
+      "num_pred_words": 10,
+      "num_gt_words": 11,
+      "num_aligned": 9,
+      "overall_mae_ms": 326.1111111111112,
+      "median_ae_ms": 135.0,
+      "miou": 0.41161874246820473,
+      "median_iou": 0.46031746031746035
+    },
+    {
+      "key": "audio/54f_025_2662.mp3",
+      "num_pred_words": 26,
+      "num_gt_words": 36,
+      "num_aligned": 25,
+      "overall_mae_ms": 177.3999999999999,
+      "median_ae_ms": 80.00000000000007,
+      "miou": 0.5520830340654704,
+      "median_iou": 0.5882352941176504
+    },
+    {
+      "key": "audio/28m_014_725.mp3",
+      "num_pred_words": 13,
+      "num_gt_words": 15,
+      "num_aligned": 13,
+      "overall_mae_ms": 101.92307692307698,
+      "median_ae_ms": 60.00000000000006,
+      "miou": 0.6149343367342597,
+      "median_iou": 0.5833333333333315
+    },
+    {
+      "key": "audio/54m_091_2827.mp3",
+      "num_pred_words": 58,
+      "num_gt_words": 59,
+      "num_aligned": 58,
+      "overall_mae_ms": 116.63793103448283,
+      "median_ae_ms": 49.999999999998934,
+      "miou": 0.5987638389948364,
+      "median_iou": 0.6076923076923052
+    },
+    {
+      "key": "audio/62m_084_3184.mp3",
+      "num_pred_words": 7,
+      "num_gt_words": 9,
+      "num_aligned": 6,
+      "overall_mae_ms": 146.66666666666663,
+      "median_ae_ms": 50.00000000000004,
+      "miou": 0.509580205600027,
+      "median_iou": 0.5423913043478265
+    },
+    {
+      "key": "audio/46mb_038_2028.mp3",
+      "num_pred_words": 26,
+      "num_gt_words": 27,
+      "num_aligned": 24,
+      "overall_mae_ms": 67.08333333333324,
+      "median_ae_ms": 49.999999999999936,
+      "miou": 0.6353521041266996,
+      "median_iou": 0.6861538461538463
+    },
+    {
+      "key": "audio/508_058_2215.mp3",
+      "num_pred_words": 12,
+      "num_gt_words": 13,
+      "num_aligned": 12,
+      "overall_mae_ms": 105.83333333333337,
+      "median_ae_ms": 32.50000000000014,
+      "miou": 0.6614416456964524,
+      "median_iou": 0.7121710526315795
+    },
+    {
+      "key": "audio/28m_034_745.mp3",
+      "num_pred_words": 1,
+      "num_gt_words": 2,
+      "num_aligned": 1,
+      "overall_mae_ms": 74.99999999999996,
+      "median_ae_ms": 74.99999999999996,
+      "miou": 0.4444444444444448,
+      "median_iou": 0.4444444444444448
+    },
+    {
+      "key": "audio/43m_029_1426.mp3",
+      "num_pred_words": 5,
+      "num_gt_words": 4,
+      "num_aligned": 0,
+      "overall_mae_ms": null,
+      "median_ae_ms": null,
+      "miou": null,
+      "median_iou": null
+    },
+    {
+      "key": "audio/507_019_2108.mp3",
+      "num_pred_words": 26,
+      "num_gt_words": 34,
+      "num_aligned": 25,
+      "overall_mae_ms": 194.4,
+      "median_ae_ms": 99.99999999999964,
+      "miou": 0.5177229459860767,
+      "median_iou": 0.5714285714285725
+    },
+    {
+      "key": "audio/46ma_016_1888.mp3",
+      "num_pred_words": 11,
+      "num_gt_words": 11,
+      "num_aligned": 11,
+      "overall_mae_ms": 105.90909090909093,
+      "median_ae_ms": 50.000000000000014,
+      "miou": 0.5118677263817928,
+      "median_iou": 0.5
+    },
+    {
+      "key": "audio/50fb_023_2586.mp3",
+      "num_pred_words": 11,
+      "num_gt_words": 11,
+      "num_aligned": 11,
+      "overall_mae_ms": 208.63636363636348,
+      "median_ae_ms": 124.99999999999977,
+      "miou": 0.5362410152480156,
+      "median_iou": 0.5981308411214957
+    },
+    {
+      "key": "audio/54m_046_2782.mp3",
+      "num_pred_words": 19,
+      "num_gt_words": 20,
+      "num_aligned": 19,
+      "overall_mae_ms": 63.42105263157896,
+      "median_ae_ms": 39.99999999999992,
+      "miou": 0.6868132837035781,
+      "median_iou": 0.7142857142857149
+    },
+    {
+      "key": "audio/35mb_110_1319.mp3",
+      "num_pred_words": 20,
+      "num_gt_words": 20,
+      "num_aligned": 18,
+      "overall_mae_ms": 153.88888888888903,
+      "median_ae_ms": 50.00000000000004,
+      "miou": 0.6305023082127905,
+      "median_iou": 0.6602564102564091
+    },
+    {
+      "key": "audio/508_065_2222.mp3",
+      "num_pred_words": 13,
+      "num_gt_words": 13,
+      "num_aligned": 13,
+      "overall_mae_ms": 95.00000000000003,
+      "median_ae_ms": 45.00000000000015,
+      "miou": 0.5885637872035181,
+      "median_iou": 0.5454545454545455
+    }
+  ]
+}

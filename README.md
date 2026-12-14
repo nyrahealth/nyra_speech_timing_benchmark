@@ -148,6 +148,7 @@ processes one clip. Column definitions are in
 | `nemotron_transcribe` (NVIDIA) | local | 93.8 | 60.1 | 60.4 | 10.5 | 33.4 | 72.5 | 93.5 | 20× |
 | `mai_transcribe_2` (Microsoft) | hosted API | 91.7 | 54.4 | 56.0 | 8.9 | 31.0 | 73.2 | 98.1 | 22× |
 | `assemblyai_u35_pro` (AssemblyAI) | hosted API | 88.7 | 68.1 | 53.6 | 8.9 | 30.9 | 74.6 | 95.8 | 4.4× |
+| `gemini_transcribe_1` (Google) | hosted API | 90.8 | 87.3 | 57.7 | 8.8 | 30.6 | 70.5 | 88.8 | 28× |
 | `granite_speech_4.1_2b_plus` (IBM) | local | 91.9 | 283.5 | 36.9 | 14.9 | 27.7 | 41.6 | 61.8 | 1.0× |
 | `deepgram_nova3` (Deepgram) | hosted API | 92.7 | 87.6 | 49.5 | 3.8 | 14.8 | 50.9 | 89.5 | 65× |
 | `canary` (NVIDIA) | local | 88.2 | 107.2 | 30.4 | 2.7 | 10.0 | 33.6 | 79.6 | 18× |
@@ -193,6 +194,7 @@ processes one clip. Column definitions are in
 | `fish_transcribe_1_pro` (Fish Audio) | hosted API | 90.3 | 91.8 | 63.3 | 16.6 | 49.2 | 75.8 | 87.9 | 21× |
 | `crisperwhisper_2.0_large` (nyra labs) | local | 91.1 | 95.9 | 64.5 | 19.5 | 45.8 | 71.7 | 86.6 | 35× |
 | `nemotron_transcribe` (NVIDIA) | local | 86.1 | 95.9 | 61.4 | 9.1 | 32.7 | 64.5 | 82.8 | 20× |
+| `gemini_transcribe_1` (Google) | hosted API | 82.2 | 168.0 | 57.8 | 10.5 | 32.6 | 61.0 | 75.2 | 28× |
 | `mai_transcribe_2` (Microsoft) | hosted API | 87.4 | 79.1 | 58.5 | 9.6 | 30.5 | 66.5 | 90.9 | 22× |
 | `assemblyai_u35_pro` (AssemblyAI) | hosted API | 81.0 | 138.2 | 51.2 | 6.9 | 24.3 | 58.8 | 83.5 | 4.4× |
 | `granite_speech_4.1_2b_plus` (IBM) | local | 83.1 | 477.2 | 35.8 | 10.5 | 24.1 | 37.2 | 54.6 | 1.0× |
@@ -275,6 +277,7 @@ as errors). The chart shows the six best systems on clean audio.
 | `assemblyai_u35_pro` (AssemblyAI) | 33.0 | 32.9 | 31.2 | 25.2 | 15.6 | 4.1 |
 | `mai_transcribe_2` (Microsoft) | 27.4 | 27.4 | 27.3 | 27.4 | 27.4 | 27.3 |
 | `assemblyai_u2_disfl` (AssemblyAI) | 26.8 | 26.4 | 26.1 | 25.2 | 25.4 | 24.9 |
+| `gemini_transcribe_1` (Google) | 24.2 | 24.6 | 24.0 | 22.8 | 21.9 | 18.9 |
 | `nemotron_transcribe` (NVIDIA) | 23.1 | 25.6 | 25.1 | 23.3 | 22.1 | 18.8 |
 | `cartesia_ink_whisper` (Cartesia) | 20.3 | 20.7 | 20.8 | 21.0 | 21.0 | 19.2 |
 | `deepgram_nova3` (Deepgram) | 20.2 | 20.4 | 20.1 | 19.8 | 18.9 | 14.9 |
@@ -325,6 +328,7 @@ as errors). The chart shows the six best systems on clean audio.
 | `assemblyai_u35_pro` (AssemblyAI) | 78.3 | 78.7 | 76.2 | 61.5 | 40.7 | 15.5 |
 | `mai_transcribe_2` (Microsoft) | 65.6 | 65.7 | 65.8 | 65.9 | 65.9 | 65.0 |
 | `assemblyai_u2_disfl` (AssemblyAI) | 75.4 | 74.5 | 74.0 | 73.3 | 71.5 | 66.2 |
+| `gemini_transcribe_1` (Google) | 72.3 | 72.1 | 71.5 | 70.3 | 68.0 | 57.3 |
 | `nemotron_transcribe` (NVIDIA) | 67.8 | 69.2 | 68.6 | 65.5 | 61.6 | 52.4 |
 | `cartesia_ink_whisper` (Cartesia) | 57.8 | 58.0 | 57.6 | 56.7 | 55.6 | 49.7 |
 | `deepgram_nova3` (Deepgram) | 59.7 | 60.0 | 59.9 | 59.0 | 56.5 | 45.7 |
@@ -413,6 +417,7 @@ Exact definitions are in [Metric definitions](#-metric-definitions).
 | `assemblyai_u2_disfl` (AssemblyAI) | ASR system | AssemblyAI `universal-2`, `disfluencies=true` | hosted API |
 | `cartesia_ink_whisper` (Cartesia) | ASR system | Cartesia `ink-whisper`, batch `/stt` (returns back-to-back words: no pauses, first word from the start of the clip) | hosted API |
 | `deepgram_nova3` (Deepgram) | ASR system | Deepgram `nova-3` | hosted API |
+| `gemini_transcribe_1` (Google) | ASR system | Google `gemini-transcribe-1` (Gemini API), default verbatim mode, force-aligned word timestamps (returns back-to-back words: no pauses) | hosted API |
 
 </details>
 

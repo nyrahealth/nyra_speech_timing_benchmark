@@ -162,6 +162,7 @@ retries (except in `speed`).
 | `cartesia_ink_whisper` | Cartesia batch `/stt`, `ink-whisper` | `CARTESIA_API_KEY` |
 | `xai_grok_stt` | xAI Grok STT | `XAI_API_KEY` |
 | `deepgram_nova3` | Deepgram `nova-3` | `DEEPGRAM_API_KEY` |
+| `gemini_transcribe_1` | Gemini API `generate_content`, `gemini-transcribe-1`, default verbatim mode, `word_timestamp=true`, `language_codes=["en-US"]` | `GEMINI_API_KEY` |
 
 Keys are read from the environment, or from a `.env` file whose path you set in `NYRA_ENV_FILE`.
 `generation/` holds the standalone per-provider scripts used for the first runs

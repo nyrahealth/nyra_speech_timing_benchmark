@@ -74,6 +74,7 @@ LABELS = {
     "assemblyai_u35_pro": "`assemblyai_u35_pro` (AssemblyAI)",
     "assemblyai_u2_disfl": "`assemblyai_u2_disfl` (AssemblyAI)",
     "cartesia_ink_whisper": "`cartesia_ink_whisper` (Cartesia)",
+    "gemini_transcribe_1": "`gemini_transcribe_1` (Google)",
     "deepgram_nova3": "`deepgram_nova3` (Deepgram)",
 }
 # Rows left out of the README headline (kept in docs/RESULTS.md).

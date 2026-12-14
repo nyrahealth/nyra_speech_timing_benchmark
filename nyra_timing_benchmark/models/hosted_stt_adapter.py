@@ -26,6 +26,7 @@ PROVIDERS = {
     "xai_grok_stt": ("XAI_API_KEY", ("en",)),
     "deepgram_nova3": ("DEEPGRAM_API_KEY", ("nova-3", "en")),
     "cartesia_ink_whisper": ("CARTESIA_API_KEY", ("ink-whisper", "en")),
+    "gemini_transcribe_1": ("GEMINI_API_KEY", ("en",)),
 }
 
 
