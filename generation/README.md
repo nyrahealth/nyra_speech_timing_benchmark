@@ -26,6 +26,7 @@ in `NYRA_ENV_FILE`; you can also pass `--api-key` explicitly. Required env vars 
 | `generate_xai_grok_stt.py` | xAI Grok STT | `XAI_API_KEY` | yes |
 | `generate_cartesia_ink_whisper.py` | Cartesia Ink-Whisper | `CARTESIA_API_KEY` | yes |
 | `generate_deepgram_nova3.py` | Deepgram Nova-3 | `DEEPGRAM_API_KEY` | yes |
+| `generate_gemini_transcribe_1.py` | Google Gemini Transcribe 1 | `GEMINI_API_KEY` | yes |
 | `generate_inworld_stt1.py` | Inworld STT-1 | `INWORLD_API_KEY` | **no** (API returns empty `wordTimestamps` — "coming soon") |
 | `generate_mai_transcribe_15.py` | Azure MAI-Transcribe-1.5 | `AZURE_AI_FOUNDRY_API_KEY` | **no** (MAI enhanced mode is segment-level only; use `--no-enhanced` for word timings from the standard fast-transcription model) |
 
