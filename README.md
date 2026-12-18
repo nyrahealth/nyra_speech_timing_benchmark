@@ -55,10 +55,10 @@ audio these systems meet in real use, so it sets the order of the leaderboard.
 | | System | Deployment | Word recall | MAE (ms) | Acc@50ms | Speed (× real time) |
 | ---: | --- | --- | ---: | ---: | ---: | ---: |
 | 1 | `nyra_fa` (nyra labs) | local | 100.0 | 18.4 | 90.7 | 600× |
-| 2 | `cohere_transcribe_2_fa` (Cohere) | local | 100.0 | 20.2 | 88.0 | 140× |
-| 3 | `olign_v1.2.2` (Olewave) | hosted API | 99.9 | 22.2 | 87.9 | 5.0× |
-| 4 | `cohere_transcribe_2_nano_fa` (Cohere) | local | 100.0 | 20.9 | 87.3 | 209× |
-| 5 | `mfa` (MFA 3.3.9, `english_us_arpa` 3.0.0, wide beam) | local | 99.9 | 25.3 | 86.8 | 0.4× |
+| 2 | `fusealign` (Zyphra) | local | 100.0 | 18.8 | 89.2 | 752× |
+| 3 | `cohere_transcribe_2_fa` (Cohere) | local | 100.0 | 20.2 | 88.0 | 140× |
+| 4 | `olign_v1.2.2` (Olewave) | hosted API | 99.9 | 22.2 | 87.9 | 5.0× |
+| 5 | `cohere_transcribe_2_nano_fa` (Cohere) | local | 100.0 | 20.9 | 87.3 | 209× |
 <!-- /table -->
 
 **🗣️ ASR systems** (transcribe and time)
@@ -83,6 +83,7 @@ All 30 rows, more metrics and the second test set are in the [leaderboard](#-lea
 
 | Date | What changed |
 | --- | --- |
+| 18 Dec 2026 | FuseAlign re-evaluated with its v2 checkpoint (`fusealign-multilingual-v2`): 89.2 Acc@50ms on Buckeye (83.2 with `ns4-step60000`), 87.2 on TIMIT (80.6). Not yet run on FluencyBank. |
 | 7 Dec 2026 | `granite_speech_4.1_2b_plus` (IBM Granite Speech 4.1 2B Plus) added on all three test sets: 80.0 Acc@50ms on TIMIT, 27.7 on Buckeye, where its word times drift on clips longer than a few seconds. |
 | 7 Dec 2026 | Leaderboard split into forced aligners and ASR systems. Cohere Transcribe 2.0 and 2.0 Nano added, each as forced aligner (88.0 and 87.3 Acc@50ms on Buckeye) and as ASR system (89.5 and 89.3, the best ASR systems so far). |
 | 4 Dec 2026 | `mai_transcribe_2.5` (Microsoft MAI-Transcribe-2.5 via OpenRouter) added on all three test sets: 82.4 Acc@50ms on Buckeye, the best ASR system so far. |
@@ -116,12 +117,12 @@ processes one clip. Column definitions are in
 | System | Deployment | Word recall | MAE (ms) | mIoU | Acc@25ms | Acc@50ms | Acc@100ms | Acc@200ms | Speed (× real time) |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | `nyra_fa` (nyra labs) | local | 100.0 | 18.4 | 83.4 | 65.7 | 90.7 | 97.9 | 99.4 | 600× |
+| `fusealign` (Zyphra) | local | 100.0 | 18.8 | 83.2 | 64.0 | 89.2 | 98.0 | 99.3 | 752× |
 | `cohere_transcribe_2_fa` (Cohere) | local | 100.0 | 20.2 | 83.1 | 65.7 | 88.0 | 96.6 | 99.0 | 140× |
 | `olign_v1.2.2` (Olewave) | hosted API | 99.9 | 22.2 | 85.7 | 69.9 | 87.9 | 95.4 | 98.0 | 5.0× |
 | `cohere_transcribe_2_nano_fa` (Cohere) | local | 100.0 | 20.9 | 82.9 | 65.0 | 87.3 | 96.3 | 98.8 | 209× |
 | `mfa` (MFA 3.3.9, `english_us_arpa` 3.0.0, wide beam) | local | 99.9 | 25.3 | 82.6 | 61.4 | 86.8 | 95.7 | 98.3 | 0.4× |
 | `mfa` (MFA 3.3.9, `english_us_arpa` 3.0.0, default beam) | local | 99.4 | 49.2 | 81.0 | 60.1 | 84.9 | 93.8 | 96.5 | 0.3× |
-| `fusealign` (Zyphra) | local | 100.0 | 26.2 | 78.1 | 39.3 | 83.2 | 97.4 | 99.4 | 752× |
 | `mfa` (MFA 3.3.9, `english_mfa` 3.1.0, wide beam) | local | 99.9 | 35.7 | 79.0 | 53.0 | 79.1 | 92.1 | 96.8 | 0.8× |
 | `mfa` (MFA 3.3.9, `english_mfa` 3.1.0, default beam) | local | 98.7 | 48.9 | 78.2 | 52.5 | 78.3 | 91.2 | 95.9 | 0.9× |
 | `qwen_fa` (Qwen) | local | 99.9 | 39.4 | 71.1 | 28.7 | 75.0 | 94.4 | 97.9 | 359× |
@@ -165,7 +166,6 @@ processes one clip. Column definitions are in
 <!-- table:fluency_bank_stutter-fa -->
 | System | Deployment | Word recall | MAE (ms) | mIoU | Acc@25ms | Acc@50ms | Acc@100ms | Acc@200ms | Speed (× real time) |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `fusealign` (Zyphra) | local | 100.0 | 65.2 | 82.8 | 68.2 | 82.2 | 88.8 | 92.9 | 752× |
 | `cohere_transcribe_2_nano_fa` (Cohere) | local | 100.0 | 65.8 | 75.4 | 41.6 | 73.5 | 86.7 | 92.2 | 209× |
 | `cohere_transcribe_2_fa` (Cohere) | local | 100.0 | 66.0 | 75.2 | 40.0 | 72.9 | 87.1 | 92.7 | 140× |
 | `nyra_fa` (nyra labs) | local | 99.9 | 73.7 | 74.3 | 34.4 | 70.4 | 87.3 | 93.2 | 600× |
@@ -182,6 +182,8 @@ processes one clip. Column definitions are in
 | `ctc_segmentation` | local | 100.0 | 208.8 | 50.4 | 7.3 | 25.5 | 48.3 | 66.6 | 582× |
 | `nemo_fa` (NVIDIA) | local | 100.0 | 124.2 | 41.7 | 4.9 | 18.1 | 49.0 | 81.4 | 91× |
 <!-- /table -->
+
+`fusealign` v2 has not been run on FluencyBank yet.
 
 **🗣️ ASR systems**
 
@@ -246,11 +248,11 @@ as errors). The chart shows the six best systems on clean audio.
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | `cohere_transcribe_2_nano_fa` (Cohere) | 88.8 | 88.8 | 88.4 | 86.4 | 83.6 | 78.4 |
 | `cohere_transcribe_2_fa` (Cohere) | 88.4 | 88.3 | 87.9 | 85.8 | 82.6 | 76.2 |
+| `fusealign` (Zyphra) | 87.2 | 88.4 | 88.5 | 87.9 | 86.9 | 85.2 |
 | `nyra_fa` (nyra labs) | 86.5 | 86.5 | 86.7 | 84.5 | 79.0 | 62.6 |
 | `olign_v1.2.2` (Olewave) | 86.1 | 86.4 | 84.9 | 79.8 | 66.1 | 32.7 |
 | `mfa` (MFA 3.3.9, `english_us_arpa` 3.0.0, wide beam) | 84.5 | 85.7 | 81.5 | 59.1 | 40.2 | 19.9 |
 | `mfa` (MFA 3.3.9, `english_us_arpa` 3.0.0, default beam) | 84.4 | 85.8 | 81.5 | 58.9 | 39.5 | 17.3 |
-| `fusealign` (Zyphra) | 80.6 | 82.6 | 82.7 | 82.9 | 82.3 | 81.2 |
 | `mfa` (MFA 3.3.9, `english_mfa` 3.1.0, wide beam) | 77.7 | 76.9 | 64.0 | 34.0 | 16.2 | 4.2 |
 | `mfa` (MFA 3.3.9, `english_mfa` 3.1.0, default beam) | 77.6 | 76.7 | 63.9 | 33.8 | 14.0 | 2.2 |
 | `qwen_fa` (Qwen) | 70.8 | 72.3 | 70.8 | 51.5 | 29.7 | 13.2 |
@@ -297,11 +299,11 @@ as errors). The chart shows the six best systems on clean audio.
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | `cohere_transcribe_2_nano_fa` (Cohere) | 97.9 | 97.8 | 97.7 | 97.0 | 95.9 | 93.2 |
 | `cohere_transcribe_2_fa` (Cohere) | 97.9 | 97.8 | 97.6 | 96.8 | 95.6 | 92.3 |
+| `fusealign` (Zyphra) | 97.8 | 98.2 | 98.4 | 98.5 | 98.2 | 97.7 |
 | `nyra_fa` (nyra labs) | 97.9 | 97.9 | 97.8 | 96.6 | 93.5 | 83.2 |
 | `olign_v1.2.2` (Olewave) | 96.9 | 96.8 | 96.7 | 94.3 | 84.9 | 51.6 |
 | `mfa` (MFA 3.3.9, `english_us_arpa` 3.0.0, wide beam) | 96.9 | 96.7 | 93.7 | 80.8 | 63.7 | 37.9 |
 | `mfa` (MFA 3.3.9, `english_us_arpa` 3.0.0, default beam) | 96.8 | 96.7 | 93.7 | 80.6 | 61.9 | 31.6 |
-| `fusealign` (Zyphra) | 96.2 | 97.3 | 97.3 | 97.1 | 96.8 | 96.4 |
 | `mfa` (MFA 3.3.9, `english_mfa` 3.1.0, wide beam) | 94.6 | 92.6 | 83.2 | 58.8 | 34.3 | 12.2 |
 | `mfa` (MFA 3.3.9, `english_mfa` 3.1.0, default beam) | 94.5 | 92.4 | 82.9 | 58.2 | 28.4 | 5.8 |
 | `qwen_fa` (Qwen) | 95.0 | 95.3 | 94.2 | 82.5 | 60.7 | 34.6 |
@@ -392,7 +394,7 @@ Exact definitions are in [Metric definitions](#-metric-definitions).
 | `mfa` (MFA 3.3.9, `english_us_arpa` 3.0.0, default beam) | forced aligner | Montreal Forced Aligner 3.3.9, pretrained `english_us_arpa` 3.0.0 acoustic model and dictionary (ARPAbet), default beam 10 / retry beam 40 (`--model mfa_arpa`) | local (CPU) |
 | `mfa` (MFA 3.3.9, `english_us_arpa` 3.0.0, wide beam) | forced aligner | same model, beam 400 / retry beam 4000 (`--model mfa_arpa_widebeam`) | local (CPU) |
 | `qwen_fa` (Qwen) | forced aligner | `Qwen/Qwen3-ForcedAligner-0.6B` | local |
-| `fusealign` (Zyphra) | forced aligner | [FuseAlign](https://github.com/Zyphra/fusealign-multilingual) (`fusealign_hub` at `fc17172`), checkpoint `Zyphra/fusealign` `fusealign-multilingual-ns4-step60000` (multilingual noisy student), bf16 on CUDA | local |
+| `fusealign` (Zyphra) | forced aligner | [FuseAlign](https://github.com/Zyphra/fusealign-multilingual) (`fusealign_hub` at `3f11097`), checkpoint `Zyphra/zyphra-fusealign-v2` `fusealign-multilingual-v2` (multilingual noisy student fine-tuned on Dutch), bf16 on CUDA | local |
 | `ctc_segmentation` | forced aligner | `wav2vec2-base-960h` + CTC segmentation | local |
 | `nemo_fa` (NVIDIA) | forced aligner | NeMo `stt_en_conformer_ctc_large` + Viterbi | local |
 | `mms_fa` (Meta) | forced aligner | torchaudio `MMS_FA` (wav2vec2 trained on MMS data) + CTC Viterbi | local |
