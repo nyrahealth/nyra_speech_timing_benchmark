@@ -27,7 +27,7 @@ nyra-timing run --dataset timit --model mfa --num-samples 50 --out results/ --sa
 | `nemo_fa` | forced aligner | `stt_en_conformer_ctc_large` | `nemo_toolkit[asr]` |
 | `ctc_segmentation` | forced aligner | `wav2vec2-base-960h` | `torchaudio`, `ctc-segmentation` |
 | `qwen_fa` | forced aligner | `Qwen/Qwen3-ForcedAligner-0.6B` | `qwen-asr` |
-| `fusealign` | forced aligner | `Zyphra/fusealign` (`fusealign-multilingual-ns4-step60000`) | `fusealign-hub` (git, pinned in the `fusealign` extra) |
+| `fusealign` | forced aligner | `Zyphra/zyphra-fusealign-v2` (`fusealign-multilingual-v2`) | `fusealign-hub` (git, pinned in the `fusealign` extra) |
 | `mfa` | forced aligner | `english_mfa` | MFA binary + `english_mfa` model/dict |
 | `mfa_widebeam` | forced aligner | `english_mfa`, beam 400 / retry beam 4000 | MFA binary + `english_mfa` model/dict |
 | `mfa_arpa` | forced aligner | `english_us_arpa` | MFA binary + `english_us_arpa` model/dict |
@@ -70,7 +70,7 @@ dependency only fails when that model is requested (with a clear message).
 - **`fusealign`**: needs `transformers` ≥ 4.57 (Dia's text encoder) and `torch` ≥ 2.5.
   Use a dedicated venv (the runs here: Python 3.12, torch/torchaudio 2.8.0,
   transformers 4.57.3) and `pip install -e '.[fusealign]'`. The first load downloads
-  the 1.34 GB checkpoint from `Zyphra/fusealign`. Clips over 30 s (only in
+  the 1.34 GB checkpoint from `Zyphra/zyphra-fusealign-v2`. Clips over 30 s (only in
   FluencyBank) use the package's long-form path, which runs Whisper large-v3 for
   anchors.
 - **`whisperx`**: PyTorch ≥2.6 defaults `torch.load(weights_only=True)`, which
