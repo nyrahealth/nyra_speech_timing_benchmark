@@ -83,7 +83,7 @@ All 30 rows, more metrics and the second test set are in the [leaderboard](#-lea
 
 | Date | What changed |
 | --- | --- |
-| 18 Dec 2026 | FuseAlign re-evaluated with its v2 checkpoint (`fusealign-multilingual-v2`): 89.2 Acc@50ms on Buckeye (83.2 with `ns4-step60000`), 87.2 on TIMIT (80.6). Not yet run on FluencyBank. |
+| 18 Dec 2026 | FuseAlign re-evaluated with its v2 checkpoint (`fusealign-multilingual-v2`): 89.2 Acc@50ms on Buckeye (83.2 with `ns4-step60000`), 87.2 on TIMIT (80.6), 79.9 on FluencyBank (82.2). |
 | 7 Dec 2026 | `granite_speech_4.1_2b_plus` (IBM Granite Speech 4.1 2B Plus) added on all three test sets: 80.0 Acc@50ms on TIMIT, 27.7 on Buckeye, where its word times drift on clips longer than a few seconds. |
 | 7 Dec 2026 | Leaderboard split into forced aligners and ASR systems. Cohere Transcribe 2.0 and 2.0 Nano added, each as forced aligner (88.0 and 87.3 Acc@50ms on Buckeye) and as ASR system (89.5 and 89.3, the best ASR systems so far). |
 | 4 Dec 2026 | `mai_transcribe_2.5` (Microsoft MAI-Transcribe-2.5 via OpenRouter) added on all three test sets: 82.4 Acc@50ms on Buckeye, the best ASR system so far. |
@@ -166,6 +166,7 @@ processes one clip. Column definitions are in
 <!-- table:fluency_bank_stutter-fa -->
 | System | Deployment | Word recall | MAE (ms) | mIoU | Acc@25ms | Acc@50ms | Acc@100ms | Acc@200ms | Speed (× real time) |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `fusealign` (Zyphra) | local | 100.0 | 61.0 | 79.9 | 57.2 | 79.9 | 88.4 | 93.1 | 752× |
 | `cohere_transcribe_2_nano_fa` (Cohere) | local | 100.0 | 65.8 | 75.4 | 41.6 | 73.5 | 86.7 | 92.2 | 209× |
 | `cohere_transcribe_2_fa` (Cohere) | local | 100.0 | 66.0 | 75.2 | 40.0 | 72.9 | 87.1 | 92.7 | 140× |
 | `nyra_fa` (nyra labs) | local | 99.9 | 73.7 | 74.3 | 34.4 | 70.4 | 87.3 | 93.2 | 600× |
@@ -182,8 +183,6 @@ processes one clip. Column definitions are in
 | `ctc_segmentation` | local | 100.0 | 208.8 | 50.4 | 7.3 | 25.5 | 48.3 | 66.6 | 582× |
 | `nemo_fa` (NVIDIA) | local | 100.0 | 124.2 | 41.7 | 4.9 | 18.1 | 49.0 | 81.4 | 91× |
 <!-- /table -->
-
-`fusealign` v2 has not been run on FluencyBank yet.
 
 **🗣️ ASR systems**
 
