@@ -1,10 +1,15 @@
-"""Olign 1.0 forced alignment (Olewave, hosted API).
+"""Olign forced alignment (Olewave, hosted API, v1 endpoint).
 
 ``POST https://api.olewave.com/olign/v1`` with multipart ``audio`` and
 ``transcript`` submits a job (``202 {"job_id"}``); ``GET .../v1/<job_id>`` is
 polled until ``state`` is ``done``, when ``result.words[]`` holds ``word``,
 ``begin`` and ``end`` in seconds. Reads ``OLIGN_KEY`` (or ``OLIGN_API_KEY``)
 from the environment. See https://github.com/olewave/olign-client.
+
+The endpoint serves the current Olign release, which is 1.3.1 since 21 December
+2026. Every answer names its service version in the ``x-olign-*`` response
+headers. They are kept as ``_versions`` with the raw predictions, so a saved run
+shows which release produced it.
 
 The reference is sent as space-joined words without non-speech event tokens
 (Buckeye ``laughter``), which are excluded from scoring. A transcript word Olign

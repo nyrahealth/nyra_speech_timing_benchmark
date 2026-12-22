@@ -58,7 +58,7 @@ LABELS = {
     "fusealign": "`fusealign` (Zyphra)",
     "mwa_buckeye": "`mwa_buckeye` (MLSpeech)",
     "mwa_timit": "`mwa_timit` (MLSpeech)",
-    "olign_v1": "`olign_v1.2.2` (Olewave)",
+    "olign_v1": "`olign_v1.3.1` (Olewave)",
     "nemo_fa": "`nemo_fa` (NVIDIA)",
     "canary": "`canary` (NVIDIA)",
     "cohere_transcribe_2_nano_fa": "`cohere_transcribe_2_nano_fa` (Cohere)",
@@ -332,7 +332,7 @@ THEMES = {
 }
 SHORT_LABELS = {"mfa": "mfa", "mfa_widebeam": "mfa wide", "mfa_arpa": "mfa arpa",
                 "mfa_arpa_widebeam": "mfa arpa wide", "elevenlabs_fa": "Cue",
-                "olign_v1": "olign_v1.2.2"}
+                "olign_v1": "olign_v1.3.1"}
 OWN = {"nyra_fa", "crisperwhisper_2.0_large"}
 
 
