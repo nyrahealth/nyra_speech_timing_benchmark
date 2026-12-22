@@ -402,7 +402,7 @@ Exact definitions are in [Metric definitions](#-metric-definitions).
 | `cohere_transcribe_2_fa` (Cohere) | forced aligner | Cohere Transcribe 2.0 (pre-release checkpoint), aligning the reference transcript | local |
 | `cohere_transcribe_2_nano_fa` (Cohere) | forced aligner | Cohere Transcribe 2.0 Nano (pre-release checkpoint), aligning the reference transcript | local |
 | Cue (ElevenLabs) | forced aligner | ElevenLabs `POST /v1/forced-alignment` (`--model elevenlabs_fa`) | hosted API |
-| `olign_v1.2.2` (Olewave) | forced aligner | [Olign](https://github.com/olewave/olign-client) v1 API, service version 1.2.2 (`--model olign_v1`) | hosted API |
+| `olign_v1.3.1` (Olewave) | forced aligner | [Olign](https://github.com/olewave/olign-client) v1 API, service version 1.3.1 (`--model olign_v1`) | hosted API |
 | `crisperwhisper_2.0_large` (nyra labs) | ASR system | `nyralabs/CrisperWhisper2.0_large` | local |
 | `whisperx` | ASR system | WhisperX, `large-v3-turbo` + wav2vec2 alignment | local |
 | `canary` (NVIDIA) | ASR system | `nvidia/canary-1b-v2` | local |
