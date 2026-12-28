@@ -8,6 +8,7 @@ pip install -e .
 pip install -e ".[noise]"      # noise rendering / robustness runs
 pip install -e ".[whisperx]"   # optional: built-in WhisperX adapter
 pip install -e ".[fusealign]"  # optional: FuseAlign adapter
+pip install -e ".[ciada]"      # optional: Ciada adapter
 ```
 
 Noise rendering additionally uses `soundfile` and `scipy`.
@@ -28,6 +29,7 @@ nyra-timing run --dataset timit --model mfa --num-samples 50 --out results/ --sa
 | `ctc_segmentation` | forced aligner | `wav2vec2-base-960h` | `torchaudio`, `ctc-segmentation` |
 | `qwen_fa` | forced aligner | `Qwen/Qwen3-ForcedAligner-0.6B` | `qwen-asr` |
 | `fusealign` | forced aligner | `Zyphra/zyphra-fusealign-v2` (`fusealign-multilingual-v2`) | `fusealign-hub` (git, pinned in the `fusealign` extra) |
+| `ciada` | forced aligner | inside the package (21 MB, CPU) | `ciada` (pinned in the `ciada` extra) |
 | `mfa` | forced aligner | `english_mfa` | MFA binary + `english_mfa` model/dict |
 | `mfa_widebeam` | forced aligner | `english_mfa`, beam 400 / retry beam 4000 | MFA binary + `english_mfa` model/dict |
 | `mfa_arpa` | forced aligner | `english_us_arpa` | MFA binary + `english_us_arpa` model/dict |
@@ -38,7 +40,7 @@ nyra-timing run --dataset timit --model mfa --num-samples 50 --out results/ --sa
 | `mwa_buckeye` / `mwa_timit` | forced aligner | Multilingual-Word-Aligner, `buckeye` / `timit` model | MWA checkout in a separate venv (see below) |
 
 **Forced aligners** (`nemo_fa`, `ctc_segmentation`, `qwen_fa`, `mfa`,
-`nyra_fa`, `mms_fa`, `fusealign`, `mwa_*`) consume the
+`nyra_fa`, `mms_fa`, `fusealign`, `ciada`, `mwa_*`) consume the
 ground-truth words and only predict their timings; the `run` command passes the
 reference text automatically. **Free ASR** models (`whisperx`, `canary`, `granite_speech_plus`, `nemotron_transcribe`,
 `crisperwhisper`) emit their own words, which are then text-aligned to the

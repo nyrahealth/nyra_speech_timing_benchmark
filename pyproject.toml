@@ -18,6 +18,7 @@ nemo = ["nemo_toolkit[asr]"]
 ctc = ["torchaudio", "ctc-segmentation"]
 qwen = ["qwen-asr"]
 fusealign = ["fusealign-hub @ git+https://github.com/Zyphra/fusealign-multilingual.git@3f11097be1323b0432020c754d148212dd9ed2d7", "soundfile"]
+ciada = ["ciada==0.2.0"]
 
 [project.scripts]
 nyra-timing = "nyra_timing_benchmark.cli:main"

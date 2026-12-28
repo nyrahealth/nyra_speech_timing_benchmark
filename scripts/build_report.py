@@ -56,6 +56,7 @@ LABELS = {
     "qwen_fa": "`qwen_fa` (Qwen)",
     "mms_fa": "`mms_fa` (Meta)",
     "fusealign": "`fusealign` (Zyphra)",
+    "ciada": "`ciada` (Bill Sun)",
     "mwa_buckeye": "`mwa_buckeye` (MLSpeech)",
     "mwa_timit": "`mwa_timit` (MLSpeech)",
     "olign_v1": "`olign_v1.2.2` (Olewave)",
